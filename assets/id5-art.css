@@ -1,6 +1,11 @@
-/* 先算再玩 · 守夜人 · 雪鸽
-   微博用户 @若这苦痛是命运谱写的赠礼 公开分享的约稿同人 2D 插画
-   （帖主注明可自取、除商用和自印外随意；非官方美术）；
+/* 先算再玩 · 第五人格同人画廊
+   6 张公开分享的约稿 / 同人 2D 插画，均非官方美术、非 AI、非实拍：
+   1) 守夜人   @若这苦痛是命运谱写的赠礼（除商用和自印外随意）
+   2) 园丁     @匹马貂裘（除商用外随意使用）
+   3) 小女孩   @·RUM（买断公开稿件，除自印商用随意）
+   4) 入殓师   @别舟FUNE 优化 / 原版授权 @将注销22（水印已关，除商用外取用随意）
+   5) 佣兵     @约瑟夫美神降临（除商用外请随意）
+   6) 约瑟夫   @Aotsuki__（除商用、二改、自印之外随意）
    版权归原作者及画师，本站仅作非商业展示。
    《第五人格》名称、商标、角色与游戏美术归网易及权利方所有。 */
 
@@ -56,6 +61,72 @@
 }
 .id5-art-credit a{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
 
+/* 多角色画廊：3 列错落版面。第一行 园丁竖图 + 小女孩横图；第二行 3 张 Q 版。 */
+.id5-art-grid{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px; margin-top:20px; align-items:stretch;
+}
+.id5-art-card{
+  position:relative; margin:0; overflow:hidden;
+  display:flex; flex-direction:column;
+  border:1px solid var(--line); border-radius:16px;
+  background:var(--panel);
+  box-shadow:0 12px 28px rgba(0,0,0,.16);
+}
+:root[data-theme="light"] .id5-art-card{box-shadow:0 10px 24px rgba(76,48,16,.09)}
+.id5-art-media{position:relative; overflow:hidden; background:var(--panel);}
+.id5-art-media img{
+  position:absolute; inset:0; display:block;
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .35s ease;
+}
+.id5-art-card:hover .id5-art-media img{transform:scale(1.02)}
+.id5-art-card.is-portrait .id5-art-media{aspect-ratio:2 / 3}
+.id5-art-card.is-square .id5-art-media{aspect-ratio:1 / 1}
+.id5-art-card.is-landscape{grid-column:span 2}
+.id5-art-card.is-landscape .id5-art-media{flex:1 1 auto; min-height:260px}
+.id5-art-card.is-landscape figcaption{flex:0 0 auto}
+.id5-art-card figcaption{
+  display:flex; flex-direction:column; gap:7px; flex:1 1 auto;
+  padding:16px 18px 17px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb),.08), transparent 55%),
+    var(--panel);
+  color:var(--text);
+}
+.id5-art-card strong{
+  font-family:"Songti SC","STSong","Noto Serif SC",serif;
+  font-size:clamp(17px,1.65vw,22px); line-height:1.3; letter-spacing:.06em;
+  font-weight:800; color:var(--text-strong);
+}
+.id5-art-card .id5-art-tag{font-size:10.5px; padding:3px 8px; letter-spacing:.06em}
+.id5-art-card .id5-art-desc{font-size:12.5px; line-height:1.72; max-width:none}
+.id5-art-card .id5-art-credit{
+  margin-top:4px; padding-top:9px; max-width:none;
+  font-size:10.8px; line-height:1.58;
+}
+.id5-art-foot{
+  margin:16px 2px 0; font-size:11.5px; line-height:1.75; color:var(--muted-2);
+}
+.id5-art-foot a{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+
+@media (max-width:900px){
+  .id5-art-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+  .id5-art-card.is-portrait{
+    grid-column:span 2; display:grid;
+    grid-template-columns:minmax(0,40%) minmax(0,1fr);
+  }
+  .id5-art-card.is-portrait figcaption{justify-content:center}
+  .id5-art-card.is-landscape{grid-column:span 2}
+  .id5-art-card.is-landscape .id5-art-media{flex:none; min-height:0; aspect-ratio:16 / 10}
+  .id5-art-card.is-final{
+    grid-column:span 2; display:grid;
+    grid-template-columns:minmax(0,42%) minmax(0,1fr);
+  }
+  .id5-art-card.is-final .id5-art-media{aspect-ratio:1 / 1; height:100%}
+  .id5-art-card.is-final figcaption{justify-content:center}
+}
+
 @media (max-width:760px){
   .id5-feature{grid-template-columns:1fr}
   .id5-feature img{
@@ -71,4 +142,20 @@
   .id5-feature figcaption strong{font-size:21px; color:var(--text-strong)}
   .id5-art-desc{font-size:13px; line-height:1.75}
   .id5-art-credit{font-size:11px; line-height:1.6}
+}
+
+@media (max-width:620px){
+  .id5-art-grid{grid-template-columns:1fr; gap:14px; margin-top:16px}
+  .id5-art-card{border-radius:14px}
+  .id5-art-card.is-portrait,
+  .id5-art-card.is-landscape,
+  .id5-art-card.is-final{grid-column:auto; display:flex}
+  .id5-art-card.is-portrait figcaption{justify-content:flex-start}
+  .id5-art-card.is-landscape .id5-art-media{aspect-ratio:16 / 10}
+  .id5-art-card.is-final .id5-art-media{aspect-ratio:1 / 1; height:auto}
+  .id5-art-card.is-final figcaption{justify-content:flex-start}
+  .id5-art-card figcaption{padding:14px 15px 16px; gap:6px}
+  .id5-art-card strong{font-size:19px}
+  .id5-art-card .id5-art-desc{font-size:12px; line-height:1.7}
+  .id5-art-card .id5-art-credit{font-size:10.5px; line-height:1.58}
 }
