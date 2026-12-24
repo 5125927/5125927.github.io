@@ -151,7 +151,7 @@
       <div class="field">
         <label for="pulls">准备再抽多少抽 <span class="hint">按单抽 96 回声计</span></label>
         <div class="input-row">
-          <input type="number" id="pulls" min="0" max="1000" step="1" value="60" inputmode="numeric">
+          <input type="number" id="pulls" min="0" max="1000" step="1" value="100" inputmode="numeric">
           <span class="unit">抽</span>
         </div>
         <div class="chips" aria-label="常用抽数">
@@ -169,20 +169,20 @@
     <section class="card" aria-label="计算结果" aria-live="polite">
       <h2>计算结果</h2>
       <div class="result-top">
-        <div class="prob" id="probBig">0%</div>
-        <span class="verdict" id="verdict">未开始</span>
+        <div class="prob" id="probBig">25%</div>
+        <span class="verdict mid" id="verdict">看运气</span>
       </div>
-      <p class="prob-label" id="probLabel">在已抽 0 抽的基础上，再抽 60 抽，至少出一件稀世（金）的概率。</p>
-      <div class="bar" aria-hidden="true"><i id="probBar"></i></div>
+      <p class="prob-label" id="probLabel">在已抽 0 抽的基础上，再抽 100 抽，至少出一件稀世（金）的概率。</p>
+      <div class="bar" aria-hidden="true"><i id="probBar" style="width:25%"></i></div>
 
       <div class="stats">
         <div class="stat"><span>距离保底还差</span><b id="statToPity">200 抽</b><small id="statToPitySub">约 19,200 回声</small></div>
-        <div class="stat"><span>本轮计划花费</span><b id="statNowCost">5,760 回声</b><small id="statNowCostSub">约 ¥576</small></div>
+        <div class="stat"><span>本轮计划花费</span><b id="statNowCost">9,600 回声</b><small id="statNowCostSub">约 ¥960</small></div>
         <div class="stat"><span>到保底共需</span><b id="statPityCost">19,200 回声</b><small id="statPityCostSub">约 ¥1,920</small></div>
       </div>
 
-      <p class="note" id="expectedText"></p>
-      <p class="note" id="pityNote"></p>
+      <p class="note" id="expectedText">按这个模型估算，从当前 <b>0</b> 抽继续，平均还要约 <b>143</b> 抽才会出金（含硬保底）。</p>
+      <p class="note" id="pityNote">如果没出，抽完后离硬保底还会剩 <b>100</b> 抽。</p>
 
       <details>
         <summary>口径与公式（点开看）</summary>

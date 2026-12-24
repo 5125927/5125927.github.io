@@ -141,7 +141,7 @@
       <div class="field">
         <label for="target">目标步数 <span class="hint">想走到第几格</span></label>
         <div class="input-row">
-          <input type="number" id="target" min="0" max="4968" step="1" value="1528" inputmode="numeric">
+          <input type="number" id="target" min="0" max="4968" step="1" value="600" inputmode="numeric">
           <span class="unit">格</span>
         </div>
         <div class="chips" aria-label="常用目标">
@@ -179,7 +179,7 @@
         <div class="field">
           <label for="dailyWins">每天平均赢几场 <span class="hint">前 3 场有额外分</span></label>
           <div class="input-row">
-            <input type="number" id="dailyWins" min="0" max="24" step="1" value="3" inputmode="numeric">
+            <input type="number" id="dailyWins" min="0" max="24" step="1" value="6" inputmode="numeric">
             <span class="unit">场</span>
           </div>
         </div>
@@ -193,7 +193,7 @@
             <span><b>每日签到：1 个四面骰</b><small>登录即领，按剩余天数计</small></span>
           </label>
           <label class="check">
-            <input type="checkbox" id="monthlyOn">
+            <input type="checkbox" id="monthlyOn" checked>
             <span><b>四面骰爱好者（月卡）：3 个四面骰/天</b><small>60 回声/30 天，按覆盖剩余天数向上取整算费</small></span>
           </label>
           <label class="check">
@@ -209,17 +209,17 @@
     <section class="card" aria-label="计算结果" aria-live="polite">
       <h2>计算结果</h2>
       <div class="result-top">
-        <div class="prob" id="probBig">0%</div>
-        <span class="verdict" id="verdict">未计算</span>
+        <div class="prob" id="probBig">98.3%</div>
+        <span class="verdict high" id="verdict">基本稳了</span>
       </div>
-      <p class="prob-label" id="probLabel">达到目标步数的概率。</p>
-      <div class="bar" aria-hidden="true"><i id="probBar"></i></div>
+      <p class="prob-label" id="probLabel">从当前 0 步出发，按剩余 30 天算，达到 600 格的概率约 98.3%。</p>
+      <div class="bar" aria-hidden="true"><i id="probBar" style="width:98.3%"></i></div>
 
       <div class="stats">
-        <div class="stat"><span>预计最终步数</span><b id="statExpected">0 格</b><small id="statExpectedSub">按平均骰点算</small></div>
-        <div class="stat"><span>预计新增步数</span><b id="statAdded">0 步</b><small id="statAddedSub">保底 0 / 欧皇 0</small></div>
-        <div class="stat"><span>四面骰总数</span><b id="statFour">0 个</b><small id="statFourSub">现有 + 每日获取</small></div>
-        <div class="stat"><span>预计花费</span><b id="statCost">0 回声</b><small id="statCostSub">约 ¥0</small></div>
+        <div class="stat"><span>预计最终步数</span><b id="statExpected">638 格</b><small id="statExpectedSub">平均新增 638 步</small></div>
+        <div class="stat"><span>预计新增步数</span><b id="statAdded">638 步</b><small id="statAddedSub">保底 255 / 欧皇 1,020</small></div>
+        <div class="stat"><span>四面骰总数</span><b id="statFour">255 个</b><small id="statFourSub">每日约 8.5 个 × 30 天</small></div>
+        <div class="stat"><span>预计花费</span><b id="statCost">60 回声</b><small id="statCostSub">约 ¥6</small></div>
       </div>
 
       <p class="note" id="breakdown"></p>
