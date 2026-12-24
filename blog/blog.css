@@ -55,6 +55,8 @@ tr:last-child td{border-bottom:0}
 .post-card h2{margin:6px 0 6px; font-size:20px; line-height:1.4}
 .post-card p{margin:0; color:var(--muted-2); font-size:14px}
 .post-card .more{margin-top:12px; font-size:12px; color:var(--accent)}
+.sec-title{font-size:15px; color:var(--muted); margin:28px 0 12px; letter-spacing:.5px}
+.sec-title:first-of-type{margin-top:0}
 .back{margin-top:30px; font-size:14px}
 .back a{color:var(--accent)}
 footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px; position:relative; z-index:1}

@@ -1,6 +1,6 @@
 # 先算再玩 · 先算
 
-作者：欧阳。个人站，纯静态多页面（`index.html` + `tools/*.html` + `ctf/*.html` + `data/*.js`），无外部依赖、无统计脚本、无字体 CDN。两条主线：第五人格场外工具 / CTF 与网络安全笔记。
+作者：欧阳。个人站，纯静态多页面（`index.html` + `tools/*.html` + `blog/*.html` + `ctf/*.html` + `support.html` + `404.html` + `data/*.js`），无外部依赖、无统计脚本、无字体 CDN。两条主线：第五人格场外工具 / CTF 与网络安全笔记。
 
 线上地址：<https://5125927.github.io/>
 
@@ -10,13 +10,14 @@
 
 ## 目录
 
-- `index.html`：首页（首页一句话 / 第五人格游戏工具 / CTF 笔记 / 博客 / 关于）
+- `index.html`：首页（首页一句话 / 第五人格场外工具与数据 / CTF / 网络安全 / 更多记录 / 关于）
 - `ctf/index.html`：CTF 栏目（按公开比赛归档；只发公开赛与脱敏原创复盘，内部/校内/培训题不发）
 - `ctf/jixin-2026-finals.html`：2026 冀信杯总决赛 6 题完整 writeup（图片隐写 / PHP POP 链 / Windows EVTX / WinRM 加密流量 / MQTT OTA / 固件保留区）
 - `ctf/jixin-2026-qualifier.html`：2026 冀信杯选拔赛（初赛）9 题复盘（8 题有结果 + mirage 止损记录）
 - `ctf/why-ctf-notes.html`：栏目说明（为什么按比赛写、公开边界、哪些题不发）
 - `ctf/resources.html`：CTF 资源推荐（练题平台 / 学习知识库 / 常用工具 / 公开 Writeup 与归档，含冀信杯 2024 公开复盘外链；站外链接）
 - `ctf/ctf.css`：CTF 栏目样式（复用全站主题变量，无硬编码配色）
+- `tools/index.html`：第五人格 Hub（场外计算工具 6 个 + 机制与数据笔记 4 篇；顶部导航「第五人格」入口）
 - `tools/treasure.html`：第五人格抽珍宝概率估算（200 / 250 抽保底、回声花费、出货概率）
 - `tools/calc-treasure.js`：抽珍宝计算逻辑（可独立测试）
 - `tools/dice.html`：第五人格推理之径步数估算（每日签到 / 三胜 / 月卡 / 二十面骰）
@@ -25,17 +26,19 @@
 - `tools/skills.html`：第五人格技能与机制数值查询（293 条，搜索 / 阵营 / 类别筛选、来源和冲突口径）
 - `tools/zone.html`：第五人格区选概率查询（9 张排位图、1311 场公开样本，监管区选热图 + 求生 4 人区选组合，支持联动筛选）
 - `tools/hud.html`：本机 HUD 连接页（连接 `127.0.0.1:8765`，查看识屏与录屏状态、开关对局录屏；令牌只存浏览器本机存储）
-- `blog/index.html`：博客列表（6 篇独立文章）
+- `blog/index.html`：博客列表（6 篇独立文章，按「第五人格」与「站点与工具」分组）
 - `blog/*.html`：发刊词、HUD 连接页、区选概率、角色卡与技能库、抽珍宝保底、做工具三条规矩（共 6 篇）
 - `blog/blog.css`：博客列表与文章共用样式（纯本地 CSS，无外部依赖）
 - `theme.css`：全站配色变量与主题切换控件样式（暖墨黑暗色 / 暖宣纸亮色）
 - `theme.js`：三模式主题切换（自动跟随系统 / 白天 / 黑夜），在 `<head>` 同步加载避免闪烁
 - `support.html`：支持我页面（免费支持已开放，B 站充电 / 爱发电打赏入口待开通；不放收款码）
 - `404.html`：GitHub Pages 自定义 404 页（根路径引用主题资源与首页）
-- `robots.txt` / `sitemap.xml`：搜索引擎抓取与 20 个页面站点地图
+- `robots.txt` / `sitemap.xml`：搜索引擎抓取与 21 个页面站点地图
 - `data/characters.json` / `data/characters.js`：90 个角色的静态数据与浏览器包装
 - `data/mechanics.json` / `data/mechanics.js`：293 条技能与机制数值的静态数据与浏览器包装
 - `data/zones.json` / `data/zones.js`：1311 场匿名区选样本（仅地图、监管名、监管区号、4 个求生区号）
+- `assets/avatar/`：第二版头像「算字骰子」派生图（`avatar-1024.jpg` / `avatar-512.jpg`、`avatar-180.png`、`avatar-64.png`、`avatar-32.png`）
+- `docs/先算再玩-社交资料包.md`：B 站简介、账号名候选与爱发电文案草稿，注册/开通时直接取用
 - `LICENSE`：MIT 协议
 - `.nojekyll`：告诉 GitHub Pages 不要走 Jekyll
 - `README.md`：本文件
@@ -67,12 +70,27 @@ git push -u origin main
 - `theme.js` 在 `<head>` 中先于页面样式同步执行，主题属性在首屏绘制前写入 `<html data-theme="...">`，避免先白后黑的闪烁；`<meta name="theme-color">` 也会随主题更新。
 - 所有页面颜色统一走 `theme.css` 的语义变量，区选热力图与角色卡阵营色单独适配亮色，不依赖硬编码十六进制色值。
 
+## 头像与品牌图标
+
+- 第二版头像定为「算字骰子」（暖墨黑底 + 琥珀金「算」字与骰子），源图 2048×2048；站点派生图放 `assets/avatar/`。
+- `avatar-1024.jpg` / `avatar-512.jpg`：高清头像与分享图；`avatar-180.png`：`apple-touch-icon`；`avatar-64.png` / `avatar-32.png`：页头 mark 与 favicon。
+- 全站 22 个 HTML 已统一接文件型 favicon 与 `apple-touch-icon`；21 个公开页补 `og:image` / `twitter:image`（绝对地址 `https://5125927.github.io/assets/avatar/avatar-1024.jpg`），404 也保留 `og:image` 作为兜底。
+- 页头品牌 mark 由文字「算」改成头像图；`theme.css` 统一 `.mark img` 的填充与圆角规则，三模式主题与 390px 移动端头部布局已复验。
+
 ## 免费路线与支持我
 
 - 当前不买独立域名，站点统一使用免费地址 <https://5125927.github.io/>（GitHub Pages 托管、HTTPS、仓库均 0 元）。
 - 免费支持入口已上线在 `support.html`：分享给朋友、GitHub Star、关注「先算再玩」；全站页脚和首页关于区都有「支持我」链接。
 - B 站充电 / 爱发电打赏入口暂未开通，页面上明确标注「暂未开通」；以后只加平台官方外链按钮，不放收款码、不接私下转账。
-- 每个页面已补 `canonical`、`og:url`、`og:site_name`、`og:locale` 与 `twitter:card`；`sitemap.xml` 收录首页、6 个工具页、7 个博客页、CTF 栏目 5 页与支持页共 20 个 URL。
+- 每个页面已补 `canonical`、`og:url`、`og:site_name`、`og:locale` 与 `twitter:card`；本轮又补了 `og:image` / `twitter:image`、`apple-touch-icon` 与文件型 favicon；`sitemap.xml` 收录首页、第五人格 Hub、6 个工具页、7 个博客页、CTF 栏目 5 页与支持页共 21 个 URL。
+
+## 信息架构（两大主线）
+
+- 顶部导航全站 22 页统一为「第五人格」→ `tools/index.html`、「CTF 笔记」→ CTF 栏目、「博客」→ 博客列表；主题切换与 GitHub 入口保持原样。
+- 首页两大主线明确为「第五人格 · 场外工具与数据」与「CTF / 网络安全 · 按比赛归档」；卡片标签固定为「第五人格 / 工具」「CTF Writeup」「站外资源」「栏目说明」；原博客区降为「更多记录」次级入口。
+- `tools/index.html` 第五人格 Hub 分两组：场外计算工具（抽珍宝、推理之径、角色卡、技能数值、区选概率、本机 HUD）与机制与数据笔记（角色技能、抽珍宝保底、区选概率、HUD 连接 4 篇）。
+- `ctf/index.html` 保留按比赛归档顺序，新增「按方向找」锚点索引：Misc、Web、应急响应、流量分析、IoT / 固件、Crypto、Pwn、Reverse；每条链接标注总决赛 `c` 或选拔赛 `q`。
+- `blog/index.html` 按「第五人格」（4 篇）与「站点与工具」（2 篇）分组。
 
 ## 自定义域名（暂缓，等有收入再买）
 
@@ -127,5 +145,6 @@ git push -u origin main
 - [x] 第二批 CTF 笔记 7 篇：SM4 长度侧信道、二次剩余与 RSA 泄露、ret2shellcode、ret2plt、变量覆盖、滚动 XOR、自定义 base64（公开脱敏版）
 - [x] 新增 CTF 资源推荐页：公开源站外链，区分练题 / 学习 / 工具 / 题解归档，附合规与使用建议
 - [ ] 后续 CTF 笔记：继续从本地题解库挑选，先本地验证、脱敏后再上线
-- [ ] 等主人选定头像后替换站点 favicon 与页头 mark
+- [x] 第二版头像「算字骰子」上线：全站 22 页 favicon、apple-touch-icon、og:image 与页头 mark 同步换新（素材在 `assets/avatar/`）
+- [x] 信息架构收口：顶部导航统一为第五人格 Hub / CTF 笔记 / 博客；首页双主线与固定标签、CTF 按方向索引、博客分组同步落地
 - [ ] B 站充电 / 爱发电账号开通后，把两个外链按钮填进 `support.html`（只放平台外链，不放收款码）

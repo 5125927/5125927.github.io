@@ -15,16 +15,24 @@
 <meta property="og:url" content="https://5125927.github.io/ctf/">
 <meta property="og:site_name" content="先算再玩">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://5125927.github.io/assets/avatar/avatar-1024.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="先算再玩头像：琥珀金色算字与骰子">
+<meta name="twitter:image" content="https://5125927.github.io/assets/avatar/avatar-1024.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8aa3c' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/avatar/avatar-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/avatar/avatar-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/avatar/avatar-180.png">
 <link rel="stylesheet" href="ctf.css">
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="../index.html"><span class="mark">算</span><span>先算再玩<small>欧阳 · 游戏与安全</small></span></a>
+    <a class="brand" href="../index.html"><span class="mark"><img src="../assets/avatar/avatar-64.png" alt="" width="32" height="32"></span><span>先算再玩<small>欧阳 · 游戏与安全</small></span></a>
     <nav class="links">
-      <a href="../index.html#tools">游戏工具</a>
+      <a href="../tools/index.html">第五人格</a>
       <a href="index.html">CTF 笔记</a>
       <a href="../blog/index.html">博客</a>
       <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
@@ -36,11 +44,72 @@
   <p class="crumb"><a href="../index.html">首页</a> / CTF 笔记</p>
   <span class="kicker">CTF · 按比赛归档</span>
   <h1>按比赛看，才看得出当时怎么想。</h1>
-  <p class="lead">这里不再按“题型摘要”堆文章，而是按比赛整理完整 writeup：先写现场看到什么、第一反应是什么，再写卡在哪、怎么把证据串起来、最后怎么复核。只发公开赛事里自己做过的题；内部/校内/培训题、赛题原件和完整攻击脚本不发。网上找到的 writeup 只做外链推荐，不搬运全文。</p>
+  <p class="lead">这里不再按“题型摘要”堆文章，而是按比赛整理完整 writeup：先写现场看到什么、第一反应是什么，再写卡在哪、怎么把证据串起来、最后怎么复核。只发公开赛事里自己做过的题；内部/校内/培训题、赛题原件和完整攻击脚本不发。网上找到的 writeup 只做外链推荐，不搬运全文。下面先给按方向找的索引，再保留按比赛顺序的完整复盘。</p>
   <div class="cat-row">
-    <span class="cat">Misc</span><span class="cat">Web</span><span class="cat">应急响应</span><span class="cat">流量分析</span><span class="cat">IoT / 固件</span><span class="cat">Crypto</span><span class="cat">Pwn</span><span class="cat">Reverse</span>
+    <a class="cat" href="#dir-misc">Misc</a><a class="cat" href="#dir-web">Web</a><a class="cat" href="#dir-ir">应急响应</a><a class="cat" href="#dir-traffic">流量分析</a><a class="cat" href="#dir-iot">IoT / 固件</a><a class="cat" href="#dir-crypto">Crypto</a><a class="cat" href="#dir-pwn">Pwn</a><a class="cat" href="#dir-reverse">Reverse</a>
   </div>
   <div class="callout"><p><strong>公开边界：</strong>Flag、靶场地址、账号、口令、token、真实 IP 与完整 payload 不上站；保留思路、结构、事件 ID、踩坑和本地复现方法。站内只出现品牌「先算再玩」与作者别名「欧阳」。</p></div>
+
+  <h2 class="sec-title" id="by-direction">按方向找</h2>
+  <div class="dir-index">
+    <section class="dir-card" id="dir-misc">
+      <h3>Misc</h3>
+      <div class="dir-links">
+        <a href="jixin-2026-finals.html#c01">总决赛 c01 · 星空图隐形字</a>
+        <a href="jixin-2026-qualifier.html#q03">选拔赛 q03 · 雨过天晴</a>
+        <a href="jixin-2026-qualifier.html#q05">选拔赛 q05 · 位平面</a>
+        <a href="jixin-2026-qualifier.html#q06">选拔赛 q06 · cybertronix</a>
+        <a href="jixin-2026-qualifier.html#q07">选拔赛 q07 · GPS 轨迹</a>
+      </div>
+    </section>
+    <section class="dir-card" id="dir-web">
+      <h3>Web</h3>
+      <div class="dir-links">
+        <a href="jixin-2026-finals.html#c02">总决赛 c02 · PHP POP 链</a>
+      </div>
+    </section>
+    <section class="dir-card" id="dir-ir">
+      <h3>应急响应</h3>
+      <div class="dir-links">
+        <a href="jixin-2026-finals.html#c03">总决赛 c03 · Windows EVTX</a>
+      </div>
+    </section>
+    <section class="dir-card" id="dir-traffic">
+      <h3>流量分析</h3>
+      <div class="dir-links">
+        <a href="jixin-2026-finals.html#c04">总决赛 c04 · WinRM 外传</a>
+        <a href="jixin-2026-finals.html#c05">总决赛 c05 · MQTT OTA</a>
+        <a href="jixin-2026-qualifier.html#q08">选拔赛 q08 · Webshell 流量</a>
+      </div>
+    </section>
+    <section class="dir-card" id="dir-iot">
+      <h3>IoT / 固件</h3>
+      <div class="dir-links">
+        <a href="jixin-2026-finals.html#c05">总决赛 c05 · MQTT OTA</a>
+        <a href="jixin-2026-finals.html#c06">总决赛 c06 · 固件保留区</a>
+      </div>
+    </section>
+    <section class="dir-card" id="dir-crypto">
+      <h3>Crypto</h3>
+      <div class="dir-links">
+        <a href="jixin-2026-qualifier.html#q01">选拔赛 q01 · RSA 交叉对</a>
+      </div>
+    </section>
+    <section class="dir-card" id="dir-pwn">
+      <h3>Pwn</h3>
+      <div class="dir-links">
+        <a href="jixin-2026-qualifier.html#q02">选拔赛 q02 · 静态 ELF</a>
+      </div>
+    </section>
+    <section class="dir-card" id="dir-reverse">
+      <h3>Reverse</h3>
+      <div class="dir-links">
+        <a href="jixin-2026-qualifier.html#q04">选拔赛 q04 · PE CrackMe</a>
+        <a href="jixin-2026-qualifier.html#q09">选拔赛 q09 · mirage 止损</a>
+      </div>
+    </section>
+  </div>
+  <p class="dir-note">以上条目都来自 2026 冀信杯：c 开头为总决赛，q 开头为选拔赛（初赛）。同一题可能跨两个方向，例如 c05「MQTT OTA」同时归入流量分析与 IoT / 固件；下面仍按比赛顺序保留完整复盘。</p>
 
   <h2 class="sec-title">公开赛 · 2026</h2>
   <div class="post-list">

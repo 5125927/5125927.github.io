@@ -132,6 +132,10 @@
 ::selection{background:rgba(var(--accent-rgb),.28); color:var(--text-strong)}
 .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
 
+/* 页头品牌头像 mark */
+.mark{overflow:hidden; flex:0 0 auto}
+.mark img{width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block}
+
 /* 页眉里的三模式切换控件 */
 .theme-pick{position:relative; display:inline-flex; align-items:center; flex:0 0 auto}
 .theme-select{

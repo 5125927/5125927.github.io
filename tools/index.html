@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0c09">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<title>第五人格 · 场外工具与数据 · 先算再玩</title>
+<meta name="description" content="先算再玩的第五人格栏目：抽珍宝、推理之径、角色卡、技能数值、区选概率、本机 HUD 等场外工具，以及机制与数据笔记。只做场外计算与复盘。">
+<meta property="og:title" content="第五人格 · 场外工具与数据 · 先算再玩">
+<meta property="og:description" content="第五人格场外计算工具与机制数据笔记：不碰客户端，只做场外计算、数据整理和复盘。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://5125927.github.io/tools/">
+<meta property="og:url" content="https://5125927.github.io/tools/">
+<meta property="og:site_name" content="先算再玩">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://5125927.github.io/assets/avatar/avatar-1024.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="先算再玩头像：琥珀金色算字与骰子">
+<meta name="twitter:image" content="https://5125927.github.io/assets/avatar/avatar-1024.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/avatar/avatar-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/avatar/avatar-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/avatar/avatar-180.png">
+<style>
+  :root{--max:1060px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:var(--decor-bg);
+    background-size:auto, auto, 44px 44px, 44px 44px;
+  }
+  .wrap{position:relative; z-index:1; max-width:var(--max); margin:0 auto; padding:0 22px}
+  a{color:inherit; text-decoration:none}
+  header{position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:var(--header-bg); border-bottom:1px solid var(--header-line)}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+  .mark{
+    width:32px; height:32px; border-radius:9px; display:grid; place-items:center;
+    background:var(--mark-grad); color:var(--mark-ink); font-weight:900; font-size:18px;
+  }
+  .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:4px}
+  .links{display:flex; align-items:center; gap:22px; font-size:14px; color:var(--nav-text)}
+  .links a:hover{color:var(--accent)}
+  .gh{display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border:1px solid var(--line); border-radius:999px; font-size:13px; color:var(--text)}
+  .gh:hover{border-color:var(--accent); color:var(--accent)}
+  main{padding:34px 0 64px}
+  .crumb{font-size:13px; color:var(--muted); margin:0 0 18px}
+  .crumb a{color:var(--accent)}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:1.5px; color:var(--accent); border:1px solid rgba(var(--accent-rgb),.3); background:rgba(var(--accent-rgb),.06); padding:5px 11px; border-radius:999px}
+  h1{font-size:clamp(36px,6.5vw,60px); line-height:1.12; margin:16px 0 14px; letter-spacing:1px}
+  .lead{font-size:clamp(15.5px,2vw,18px); color:var(--control-text); max-width:760px; margin:0 0 22px}
+  .hub-actions{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 10px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:11px; font-weight:700; font-size:13.5px; border:1px solid var(--line); transition:.18s}
+  .btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+  .btn.primary:hover{filter:brightness(1.08); transform:translateY(-1px)}
+  .btn.ghost:hover{border-color:var(--accent); color:var(--accent)}
+  section{padding:38px 0 4px; scroll-margin-top:78px}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px 16px; margin-bottom:16px; flex-wrap:wrap}
+  h2{font-size:26px; margin:0; letter-spacing:.5px}
+  .sec-head p{margin:0; color:var(--muted); font-size:13px}
+  .sec-head p a{color:var(--accent)}
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+  .card{
+    background:var(--card-bg);
+    border:1px solid var(--line); border-radius:var(--radius); padding:20px;
+  }
+  a.tool{display:block; transition:border-color .18s, transform .18s}
+  a.tool:hover{border-color:var(--accent); transform:translateY(-2px)}
+  a.tool:hover h3{color:var(--accent)}
+  .tool h3{margin:10px 0 8px; font-size:17px; line-height:1.45}
+  .tool p{margin:0 0 16px; color:var(--muted-2); font-size:14px; min-height:44px}
+  .tag{display:inline-block; font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+  .tag.live{color:var(--accent); border-color:rgba(var(--accent-rgb),.35); background:rgba(var(--accent-rgb),.07)}
+  .tool-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--muted)}
+  .cta{margin:36px 0 0; padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:14px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .cta p{margin:0; font-size:14px; color:var(--text-body)}
+  .cta a{display:inline-block; padding:8px 14px; border-radius:10px; background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:var(--on-accent); font-weight:800; font-size:13px}
+  footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:12px}
+  .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr}
+    .links a:not(.gh){display:none}
+    .nav{height:58px}
+    h1{font-size:clamp(32px,9vw,44px)}
+    .sec-head{gap:4px 16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="mark"><img src="../assets/avatar/avatar-64.png" alt="" width="32" height="32"></span>
+      <span>先算再玩<small>欧阳 · 游戏与安全</small></span>
+    </a>
+    <nav class="links">
+      <a href="index.html" aria-current="page">第五人格</a>
+      <a href="../ctf/index.html">CTF 笔记</a>
+      <a href="../blog/index.html">博客</a>
+      <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / 第五人格</p>
+  <span class="kicker">第五人格 · 场外工具与数据</span>
+  <h1>先算清楚，再进庄园。</h1>
+  <p class="lead">这里把第五人格里能摊开算的东西整理成场外工具：抽珍宝、推理之径、角色卡、技能数值、区选概率，还有本机 HUD 连接。只做场外计算、数据整理和复盘，不碰游戏客户端，不读内存，也不提供外挂或自动操作。</p>
+  <div class="hub-actions">
+    <a class="btn primary" href="#calc">场外计算工具</a>
+    <a class="btn ghost" href="#notes">机制与数据笔记</a>
+    <a class="btn ghost" href="../ctf/index.html">CTF / 网络安全 →</a>
+  </div>
+
+  <section id="calc">
+    <div class="sec-head">
+      <h2>场外计算工具</h2>
+      <p>6 个工具 · 打开即用 · 不采集数据</p>
+    </div>
+    <div class="grid">
+      <a class="card tool" href="treasure.html">
+        <span class="tag live">第五人格 / 工具</span>
+        <h3>抽珍宝概率估算</h3>
+        <p>按当前保底与预算，算出货概率和期望花费；200 / 250 抽保底与官方锚点都写在页面里。</p>
+        <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="dice.html">
+        <span class="tag live">第五人格 / 工具</span>
+        <h3>推理之径步数估算</h3>
+        <p>按每日签到、三胜、月卡和二十面骰，估算赛季结束前能不能走到目标格。</p>
+        <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="characters.html">
+        <span class="tag live">第五人格 / 工具</span>
+        <h3>角色卡随机抽取</h3>
+        <p>90 个角色，求生者 / 监管者分池，支持锁定、排除；抽取历史只存在浏览器本机。</p>
+        <div class="tool-foot"><span>网页抽卡 · 90 角色</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="skills.html">
+        <span class="tag live">第五人格 / 工具</span>
+        <h3>技能与机制数值查询</h3>
+        <p>293 条技能、CD、开局冷却与基础机制数值，带来源链接、置信度和冲突口径。</p>
+        <div class="tool-foot"><span>网页查询 · 293 条</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="zone.html">
+        <span class="tag live">第五人格 / 工具</span>
+        <h3>区选概率查询</h3>
+        <p>1311 场公开样本、9 张排位图：监管区选热图与求生 4 人常见组合，小样本会提醒。</p>
+        <div class="tool-foot"><span>网页查询 · 非官方样本</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="hud.html">
+        <span class="tag live">第五人格 / 工具</span>
+        <h3>本机 HUD 连接</h3>
+        <p>连接 127.0.0.1:8765，查看识屏和对局录屏状态，点一下开始或停止录屏；令牌只存本机。</p>
+        <div class="tool-foot"><span>本地连接 · 需 HUD 运行</span><span>打开 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="sec-head">
+      <h2>机制与数据笔记</h2>
+      <p>4 篇 · 口径、数据来源与上线记录 · <a href="../blog/index.html">全部记录 →</a></p>
+    </div>
+    <div class="grid">
+      <a class="card tool" href="../blog/characters-skills.html">
+        <span class="tag">第五人格 / 笔记</span>
+        <h3>角色卡与技能机制库上线：90 个角色、293 条数值</h3>
+        <p>把角色、外在特质和技能 CD 搬上网页；能查来源，口径冲突不硬压成一个数。</p>
+        <div class="tool-foot"><span>机制与数据</span><span>阅读 →</span></div>
+      </a>
+      <a class="card tool" href="../blog/treasure-pity.html">
+        <span class="tag">第五人格 / 笔记</span>
+        <h3>第五人格抽珍宝：保底到底怎么算</h3>
+        <p>把概率摊开算一遍，看看“垫了多少抽”到底有没有意义。</p>
+        <div class="tool-foot"><span>机制与数据</span><span>阅读 →</span></div>
+      </a>
+      <a class="card tool" href="../blog/zone-probability.html">
+        <span class="tag">第五人格 / 笔记</span>
+        <h3>区选概率页上线：1311 场样本能看出什么</h3>
+        <p>9 张排位图的监管区选热图和求生 4 人区选组合；样本少时自动平滑并提醒。</p>
+        <div class="tool-foot"><span>机制与数据</span><span>阅读 →</span></div>
+      </a>
+      <a class="card tool" href="../blog/hud-connect.html">
+        <span class="tag">第五人格 / 笔记</span>
+        <h3>HUD 本机连接页上线：网页里开关对局录屏</h3>
+        <p>公开页只做界面，读屏与录屏仍在本机 id5-assist；接口只监听 127.0.0.1:8765。</p>
+        <div class="tool-foot"><span>机制与数据</span><span>阅读 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <div class="cta"><p>工具和笔记都只是场外辅助，判断还是以对局和官方口径为准。</p><a href="../index.html">回首页</a></div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 先算再玩 · 作者：欧阳</span>
+    <span>托管于 GitHub Pages · 不采集数据 · <a href="../support.html" style="color:var(--accent)">支持我</a></span>
+  </div>
+</footer>
+</body>
+</html>
