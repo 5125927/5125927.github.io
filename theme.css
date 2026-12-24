@@ -1,0 +1,159 @@
+/* 先算再玩 · 三模式配色系统（自动 / 白天 / 黑夜）
+   脚本会把解析后的主题写到 <html data-theme="dark|light">，模式写到 data-theme-mode="auto|light|dark"。 */
+:root{
+  color-scheme:dark;
+  --bg:#0f0c09; --bg-rgb:15,12,9;
+  --panel:#18130e; --panel-rgb:24,19,14;
+  --panel-2:#14100c; --panel2-rgb:20,16,12;
+  --surface:#120f0b; --surface-rgb:18,15,11;
+  --surface-2:#13100c;
+  --input-bg:#110d0a;
+  --track-bg:#0e0b09;
+  --line:#2b2319; --line-rgb:43,35,25;
+  --text:#f7f3ea; --text-rgb:247,243,234;
+  --text-strong:#fffaf0;
+  --text-body:#e6dccb;
+  --muted:#c9bda8;
+  --muted-2:#cbbda7;
+  --muted-3:#b3a690;
+  --nav-text:#d6c9b6;
+  --control-text:#e0d5c4;
+  --label-text:#d9cdba;
+  --accent:#e8aa3c; --accent-rgb:232,170,60;
+  --accent-2:#ffd27a; --accent-2-rgb:255,210,122;
+  --accent-deep:#c98b2e;
+  --accent-soft-text:#d6b782;
+  --on-accent:#241506;
+  --on-tint:#fff1d6;
+  --mark-ink:#241506;
+  --mark-grad:linear-gradient(135deg,#e8aa3c,#c98b2e);
+  --ok:#a8c06a; --ok-rgb:168,192,106;
+  --danger:#e07a5f; --danger-rgb:224,122,95;
+  --warn-text:#d4b37a;
+  --code-text:#f0dfbd;
+  --survivor:#d6c9b6; --survivor-rgb:214,201,182;
+  --hunter:#ffd27a; --hunter-rgb:255,210,122;
+  --toast-bg:#f7f3ea; --toast-text:#110d0a;
+  --header-bg:rgba(15,12,9,.78);
+  --header-line:rgba(43,35,25,.8);
+  --card-bg:linear-gradient(180deg, rgba(24,19,14,.94), rgba(20,16,12,.94));
+  --char-card-bg:linear-gradient(165deg,#1a1510 0%,#120f0b 75%);
+  --panel-soft:rgba(24,19,14,.55);
+  --panel-soft-2:rgba(24,19,14,.7);
+  --decor-bg:
+    radial-gradient(700px 380px at 82% -8%, rgba(232,170,60,.13), transparent 65%),
+    radial-gradient(560px 320px at 8% 18%, rgba(255,210,122,.07), transparent 70%),
+    linear-gradient(rgba(255,247,232,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,247,232,.025) 1px, transparent 1px);
+  --board-bg:
+    radial-gradient(260px 200px at 30% 35%, rgba(232,170,60,.07), transparent 70%),
+    linear-gradient(135deg, rgba(184,168,143,.06), rgba(15,12,9,.4));
+  --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9bda8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --switch-knob:#a89a85;
+  --dot-idle:#948673;
+  --btn-bg:#1d1711;
+  --danger-btn-bg:#4f2a21;
+  --danger-btn-line:#6b3a2e;
+  --danger-btn-text:#fbe9e2;
+  --msg-ok-text:#ffeccb;
+  --msg-warn-text:#fde8b0;
+  --msg-error-text:#f3d0c4;
+  --zone-zero-rgb:184,168,143;
+  --zone-text:#fff1d6;
+  --zone-subtext:#f0e6d2;
+  --radius:16px;
+  --max:1060px;
+}
+
+/* 白天：暖宣纸底 + 近白卡片 + 深琥珀墨色 */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f2e8; --bg-rgb:247,242,232;
+  --panel:#fffdf8; --panel-rgb:255,253,248;
+  --panel-2:#f1e9da; --panel2-rgb:241,233,218;
+  --surface:#f4eee2; --surface-rgb:244,238,226;
+  --surface-2:#f0e8d9;
+  --input-bg:#fffdf8;
+  --track-bg:#e8dece;
+  --line:#ddcfb9; --line-rgb:221,207,185;
+  --text:#2b2116; --text-rgb:43,33,22;
+  --text-strong:#1a130b;
+  --text-body:#3f3324;
+  --muted:#6f604c;
+  --muted-2:#655744;
+  --muted-3:#6a5b47;
+  --nav-text:#4d3f2e;
+  --control-text:#3d3223;
+  --label-text:#4f4130;
+  --accent:#965606; --accent-rgb:150,86,6;
+  --accent-2:#7d4a06; --accent-2-rgb:125,74,6;
+  --accent-deep:#7f4904;
+  --accent-soft-text:#855109;
+  --on-accent:#fffaf0;
+  --on-tint:#6d4306;
+  --mark-ink:#241506;
+  --mark-grad:linear-gradient(135deg,#d19025,#b0741a);
+  --ok:#4d7a35; --ok-rgb:77,122,53;
+  --danger:#b0452b; --danger-rgb:176,69,43;
+  --warn-text:#7a4b0c;
+  --code-text:#7a4b0c;
+  --survivor:#6c5b45; --survivor-rgb:108,91,69;
+  --hunter:#8f5408; --hunter-rgb:143,84,8;
+  --toast-bg:#2b2116; --toast-text:#fffaf0;
+  --header-bg:rgba(247,242,232,.88);
+  --header-line:rgba(190,170,138,.65);
+  --card-bg:linear-gradient(180deg, rgba(255,253,248,.98), rgba(251,247,239,.98));
+  --char-card-bg:linear-gradient(165deg,#fffdf8 0%,#f7f1e6 75%);
+  --panel-soft:rgba(255,253,248,.82);
+  --panel-soft-2:rgba(255,253,248,.85);
+  --decor-bg:
+    radial-gradient(700px 380px at 82% -8%, rgba(150,86,6,.09), transparent 65%),
+    radial-gradient(560px 320px at 8% 18%, rgba(196,130,44,.08), transparent 70%),
+    linear-gradient(rgba(90,66,35,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90,66,35,.055) 1px, transparent 1px);
+  --board-bg:
+    radial-gradient(260px 200px at 30% 35%, rgba(150,86,6,.09), transparent 70%),
+    linear-gradient(135deg, rgba(150,120,80,.10), rgba(255,253,248,.72));
+  --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f604c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --switch-knob:#8c7d68;
+  --dot-idle:#9b8b76;
+  --btn-bg:#fffdf8;
+  --danger-btn-bg:#f7e2db;
+  --danger-btn-line:#d9a899;
+  --danger-btn-text:#7f2a18;
+  --msg-ok-text:#6b4307;
+  --msg-warn-text:#6d4508;
+  --msg-error-text:#8f2f1a;
+  --zone-zero-rgb:150,133,110;
+  --zone-text:#2b2116;
+  --zone-subtext:#33261a;
+}
+
+::selection{background:rgba(var(--accent-rgb),.28); color:var(--text-strong)}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+/* 页眉里的三模式切换控件 */
+.theme-pick{position:relative; display:inline-flex; align-items:center; flex:0 0 auto}
+.theme-select{
+  font:inherit; font-size:12.5px; font-weight:600; line-height:1.3;
+  width:auto; max-width:none; flex:0 0 auto;
+  color:var(--control-text); background:var(--input-bg);
+  border:1px solid var(--line); border-radius:999px;
+  padding:6px 24px 6px 11px; cursor:pointer;
+  appearance:none; -webkit-appearance:none; outline:none;
+  transition:border-color .15s, color .15s, background-color .15s;
+}
+.theme-select:hover,.theme-select:focus-visible{border-color:var(--accent); color:var(--accent)}
+.theme-select:focus-visible{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.16)}
+.theme-pick::after{
+  content:""; position:absolute; right:10px; top:50%; width:5px; height:5px;
+  border-right:1.5px solid var(--muted); border-bottom:1.5px solid var(--muted);
+  transform:translateY(-70%) rotate(45deg); pointer-events:none;
+}
+
+@media (max-width:520px){
+  .brand small{display:none}
+  .nav{gap:8px}
+  .links{gap:8px}
+  .theme-select{padding:6px 21px 6px 9px; font-size:12px}
+}

@@ -22,6 +22,8 @@
 - `blog/index.html`：博客列表（6 篇独立文章）
 - `blog/*.html`：发刊词、HUD 连接页、区选概率、角色卡与技能库、抽珍宝保底、做工具三条规矩（共 6 篇）
 - `blog/blog.css`：博客列表与文章共用样式（纯本地 CSS，无外部依赖）
+- `theme.css`：全站配色变量与主题切换控件样式（暖墨黑暗色 / 暖宣纸亮色）
+- `theme.js`：三模式主题切换（自动跟随系统 / 白天 / 黑夜），在 `<head>` 同步加载避免闪烁
 - `data/characters.json` / `data/characters.js`：90 个角色的静态数据与浏览器包装
 - `data/mechanics.json` / `data/mechanics.js`：293 条技能与机制数值的静态数据与浏览器包装
 - `data/zones.json` / `data/zones.js`：1311 场匿名区选样本（仅地图、监管名、监管区号、4 个求生区号）
@@ -45,6 +47,16 @@ git push -u origin main
 
 3. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main` / 目录 `/ (root)`，保存。
 4. 几分钟后访问 `https://5125927.github.io`。
+
+## 配色模式（自动 / 白天 / 黑夜）
+
+- 页眉右侧的下拉框可随时切换三档：
+  - **自动**：跟随系统 `prefers-color-scheme`，系统切换深浅色时页面实时跟随。
+  - **白天**：暖宣纸底 + 近白卡片 + 深琥珀墨色，适合亮环境和打印截图。
+  - **黑夜**：暖墨黑底 + 象牙白文字 + 琥珀金主色，即原站配色。
+- 选择保存在浏览器 `localStorage` 的 `xs-theme-mode`，全站页面共用，跨标签同步；首次访问默认「自动」。
+- `theme.js` 在 `<head>` 中先于页面样式同步执行，主题属性在首屏绘制前写入 `<html data-theme="...">`，避免先白后黑的闪烁；`<meta name="theme-color">` 也会随主题更新。
+- 所有页面颜色统一走 `theme.css` 的语义变量，区选热力图与角色卡阵营色单独适配亮色，不依赖硬编码十六进制色值。
 
 ## 以后绑定 xiansuan.fun
 
@@ -87,5 +99,6 @@ git push -u origin main
 - [x] 本机 HUD 连接页与本机 API（127.0.0.1:8765，录屏开关）
 - [x] 博客文章改为独立页面（`blog/`，6 篇 + 列表页）
 - [x] 品牌展示统一：主品牌「先算再玩」、简称「先算」、作者名「欧阳」
+- [x] 全站配色三模式：自动跟随系统 / 白天（暖宣纸）/ 黑夜（暖墨黑）
 - [ ] 注册 `xiansuan.fun` 并绑定
 - [ ] 加“支持我”入口（只挂 B 站充电 / 爱发电，不在站内放收款码）
