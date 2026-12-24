@@ -8,12 +8,12 @@
 <meta property="og:title" content="第五人格抽珍宝概率计算器 · 先算再玩">
 <meta property="og:description" content="抽之前先算一笔：距离保底、预算花费、出货概率。">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310161f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235eead4' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8aa3c' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#0b0f14; --panel:#111823; --panel-2:#0f1620; --line:#1f2a39;
-    --text:#e7eef7; --muted:#8ea0b5; --accent:#5eead4; --accent-2:#fbbf24;
-    --danger:#fb7185; --ok:#4ade80; --radius:16px; --max:1060px;
+    --bg:#0f0c09; --panel:#18130e; --panel-2:#14100c; --line:#2b2319;
+    --text:#f7f3ea; --muted:#c9bda8; --accent:#e8aa3c; --accent-2:#ffd27a;
+    --danger:#e07a5f; --ok:#a8c06a; --radius:16px; --max:1060px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -25,70 +25,70 @@
   body::before{
     content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
     background:
-      radial-gradient(700px 380px at 82% -8%, rgba(94,234,212,.13), transparent 65%),
-      radial-gradient(560px 320px at 8% 18%, rgba(251,191,36,.07), transparent 70%),
-      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      radial-gradient(700px 380px at 82% -8%, rgba(232,170,60,.13), transparent 65%),
+      radial-gradient(560px 320px at 8% 18%, rgba(255,210,122,.07), transparent 70%),
+      linear-gradient(rgba(255,247,232,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,247,232,.025) 1px, transparent 1px);
     background-size:auto, auto, 44px 44px, 44px 44px;
   }
   a{color:inherit; text-decoration:none}
   .wrap{position:relative; z-index:1; max-width:var(--max); margin:0 auto; padding:0 22px}
-  header{position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(11,15,20,.74); border-bottom:1px solid rgba(31,42,57,.8)}
+  header{position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(15,12,9,.74); border-bottom:1px solid rgba(43,35,25,.8)}
   .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
   .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
-  .mark{width:32px; height:32px; border-radius:9px; display:grid; place-items:center; background:linear-gradient(135deg,#5eead4,#2dd4bf); color:#04201c; font-weight:900; font-size:18px}
+  .mark{width:32px; height:32px; border-radius:9px; display:grid; place-items:center; background:linear-gradient(135deg,#e8aa3c,#c98b2e); color:#241506; font-weight:900; font-size:18px}
   .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:4px}
-  .links{display:flex; align-items:center; gap:18px; font-size:14px; color:#c5d2e1}
+  .links{display:flex; align-items:center; gap:18px; font-size:14px; color:#d6c9b6}
   .links a:hover{color:var(--accent)}
   .gh{padding:6px 11px; border:1px solid var(--line); border-radius:999px; font-size:13px}
   main{padding:28px 0 58px}
   .crumb{font-size:13px; color:var(--muted); margin:0 0 18px}
   .crumb a{color:var(--accent)}
-  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:1.3px; color:var(--accent); border:1px solid rgba(94,234,212,.3); background:rgba(94,234,212,.06); padding:4px 10px; border-radius:999px}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:1.3px; color:var(--accent); border:1px solid rgba(232,170,60,.3); background:rgba(232,170,60,.06); padding:4px 10px; border-radius:999px}
   h1{font-size:clamp(30px,5vw,48px); line-height:1.16; margin:14px 0 8px; letter-spacing:.5px}
-  .lead{color:#b8c8d9; margin:0 0 26px; font-size:15px}
+  .lead{color:#cbbda7; margin:0 0 26px; font-size:15px}
   .layout{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.92fr); gap:18px; align-items:start}
-  .card{background:linear-gradient(180deg, rgba(17,24,35,.94), rgba(15,22,32,.94)); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .card{background:linear-gradient(180deg, rgba(24,19,14,.94), rgba(20,16,12,.94)); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
   h2{font-size:16px; margin:0 0 16px; letter-spacing:.3px}
   .field{margin-bottom:18px}
-  .field > label, .field-label{display:block; font-size:13px; color:#c7d4e3; margin-bottom:8px; font-weight:600}
+  .field > label, .field-label{display:block; font-size:13px; color:#d9cdba; margin-bottom:8px; font-weight:600}
   .hint{font-size:12px; color:var(--muted); font-weight:400; margin-left:5px}
   .segmented{display:grid; grid-template-columns:1fr 1fr; gap:8px}
   .segmented button{
-    font:inherit; color:#b8c8d9; background:#0d141d; border:1px solid var(--line); border-radius:11px;
+    font:inherit; color:#cbbda7; background:#14100c; border:1px solid var(--line); border-radius:11px;
     padding:10px 10px; font-size:13px; cursor:pointer; text-align:center; transition:.16s; line-height:1.45;
   }
-  .segmented button b{display:block; color:#e7eef7; font-size:14px; font-weight:700}
-  .segmented button[aria-pressed="true"]{border-color:var(--accent); background:rgba(94,234,212,.09); color:#d7fff8}
+  .segmented button b{display:block; color:#f7f3ea; font-size:14px; font-weight:700}
+  .segmented button[aria-pressed="true"]{border-color:var(--accent); background:rgba(232,170,60,.09); color:#fff1d6}
   .input-row{display:flex; gap:10px; align-items:center}
   input[type="number"]{
-    width:100%; font:inherit; font-size:17px; font-weight:700; color:var(--text); background:#0b1119;
+    width:100%; font:inherit; font-size:17px; font-weight:700; color:var(--text); background:#110d0a;
     border:1px solid var(--line); border-radius:11px; padding:10px 12px; outline:none;
   }
-  input[type="number"]:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(94,234,212,.1)}
+  input[type="number"]:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,170,60,.1)}
   .unit{color:var(--muted); font-size:13px; white-space:nowrap}
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
-  .chip{font:inherit; font-size:12px; color:#c8d6e5; background:#0c131c; border:1px solid var(--line); border-radius:999px; padding:5px 10px; cursor:pointer}
+  .chip{font:inherit; font-size:12px; color:#e0d5c4; background:#120f0b; border:1px solid var(--line); border-radius:999px; padding:5px 10px; cursor:pointer}
   .chip:hover{border-color:var(--accent); color:var(--accent)}
   .result-top{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
   .prob{font-size:clamp(44px,8vw,64px); line-height:1; font-weight:900; color:var(--accent); letter-spacing:-1px}
   .verdict{font-size:12px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
-  .verdict.high{color:var(--ok); border-color:rgba(74,222,128,.35); background:rgba(74,222,128,.08)}
-  .verdict.mid{color:var(--accent-2); border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.08)}
-  .verdict.low{color:var(--danger); border-color:rgba(251,113,133,.35); background:rgba(251,113,133,.08)}
-  .prob-label{font-size:13px; color:#b9c9da; margin:8px 0 16px; min-height:22px}
-  .bar{height:9px; background:#0a1018; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-bottom:18px}
-  .bar > i{display:block; height:100%; width:0; background:linear-gradient(90deg,#2dd4bf,#5eead4); transition:width .25s ease}
+  .verdict.high{color:var(--ok); border-color:rgba(168,192,106,.35); background:rgba(168,192,106,.08)}
+  .verdict.mid{color:var(--accent-2); border-color:rgba(255,210,122,.35); background:rgba(255,210,122,.08)}
+  .verdict.low{color:var(--danger); border-color:rgba(224,122,95,.35); background:rgba(224,122,95,.08)}
+  .prob-label{font-size:13px; color:#d0c2ad; margin:8px 0 16px; min-height:22px}
+  .bar{height:9px; background:#0e0b09; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-bottom:18px}
+  .bar > i{display:block; height:100%; width:0; background:linear-gradient(90deg,#c98b2e,#e8aa3c); transition:width .25s ease}
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px}
-  .stat{background:#0c131c; border:1px solid var(--line); border-radius:12px; padding:11px}
+  .stat{background:#120f0b; border:1px solid var(--line); border-radius:12px; padding:11px}
   .stat span{display:block; color:var(--muted); font-size:11px; margin-bottom:4px}
   .stat b{display:block; font-size:15px; line-height:1.35}
   .stat small{display:block; color:var(--muted); font-size:11px; margin-top:3px}
   .note{font-size:12px; color:var(--muted); line-height:1.7; margin:12px 0 0}
-  .note b{color:#cbd8e6; font-weight:600}
+  .note b{color:#e6dccb; font-weight:600}
   .note.warn{color:#d4b37a}
   details{margin-top:16px; border-top:1px solid var(--line); padding-top:14px}
-  summary{cursor:pointer; color:#cbd8e6; font-size:13px; font-weight:600}
+  summary{cursor:pointer; color:#e6dccb; font-size:13px; font-weight:600}
   details p, details li{font-size:12px; color:var(--muted); line-height:1.75}
   details ul{margin:8px 0 0; padding-left:18px}
   details a{color:var(--accent)}
