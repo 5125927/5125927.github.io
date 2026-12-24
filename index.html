@@ -72,9 +72,11 @@
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px}
   h2{font-size:26px; margin:0; letter-spacing:.5px}
   .sec-head p{margin:0; color:var(--muted); font-size:13px}
-  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
   .tool h3{margin:10px 0 8px; font-size:17px}
   .tool p{margin:0 0 16px; color:#a9b9ca; font-size:14px; min-height:44px}
+  .tool.plan{grid-column:1/-1}
+  .tool.plan p{min-height:0}
   a.tool{display:block; transition:border-color .18s, transform .18s}
   a.tool:hover{border-color:var(--accent); transform:translateY(-2px)}
   a.tool:hover h3{color:var(--accent)}
@@ -145,7 +147,7 @@
   <section id="tools">
     <div class="sec-head">
       <h2>工具</h2>
-      <p>免费 · 开源 · 不读游戏内存</p>
+      <p>4 个免费工具 · 开源 · 不读游戏内存</p>
     </div>
     <div class="grid">
       <a class="card tool" href="tools/treasure.html">
@@ -160,7 +162,19 @@
         <p>按每日任务和骰子收益，估算能不能拿到目标节点。</p>
         <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
       </a>
-      <article class="card tool">
+      <a class="card tool" href="tools/characters.html">
+        <span class="tag live">可用</span>
+        <h3>第五人格 · 角色卡抽取</h3>
+        <p>90 个角色随机抽 1 张或 4 张，支持求生者/监管者分池、锁定、排除，抽取历史只存本机。</p>
+        <div class="tool-foot"><span>网页抽卡 · 90 角色</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="tools/skills.html">
+        <span class="tag live">可用</span>
+        <h3>第五人格 · 技能与机制数值</h3>
+        <p>293 条技能、CD、开局冷却与基础机制数值，支持搜索和筛选，来源链接与冲突口径一并展示。</p>
+        <div class="tool-foot"><span>网页查询 · 293 条</span><span>打开 →</span></div>
+      </a>
+      <article class="card tool plan">
         <span class="tag">计划中</span>
         <h3>更多游戏工具</h3>
         <p>从第五人格起步，逐步做到各个游戏的数据、概率和复盘工具。</p>
@@ -175,6 +189,13 @@
       <p>复盘、数据、开发日志</p>
     </div>
     <div class="card" style="padding:6px 20px">
+      <article class="post">
+        <time>2026-12-24</time>
+        <div>
+          <h3>角色卡与技能机制库上线：90 个角色、293 条数值</h3>
+          <p>把本地插件里的角色、外在特质和技能 CD 搬上网页；能查来源，口径冲突不硬压成一个数。</p>
+        </div>
+      </article>
       <article class="post">
         <time>2026-12-24</time>
         <div>
