@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUD 本机连接页上线：网页里开关对局录屏 · 欧阳先算</title>
+<meta name="description" content="HUD 本机连接页上线：公开页只做界面，读屏与录屏仍在本机 id5-assist；接口只监听 127.0.0.1:8765。">
+<meta property="og:title" content="HUD 本机连接页上线：网页里开关对局录屏 · 欧阳先算">
+<meta property="og:description" content="HUD 本机连接页上线：公开页只做界面，读屏与录屏仍在本机 id5-assist；接口只监听 127.0.0.1:8765。">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310161f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235eead4' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">算</span><span>欧阳先算<small>先算再玩</small></span></a>
+    <nav class="links">
+      <a href="../index.html#tools">工具</a>
+      <a href="index.html">博客</a>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">博客</a> / HUD 本机连接页上线：网页里开关对局录屏</p>
+  <span class="kicker">开发日志 · 欧阳先算</span>
+  <h1>HUD 本机连接页上线：网页里开关对局录屏</h1>
+  <div class="meta"><span>2026-12-24</span><span>约 4 分钟</span><span class="tag">开发日志</span><span class="tag">本机 HUD</span></div>
+  <article class="article-body">
+<p>把本机 HUD 接到公开网站上，听起来像是要在云上跑一个后端。实际做下来，正好相反：<strong>网页只负责界面，读屏和录屏都留在本机。</strong>这样不用租服务器，也不会把对局画面传到任何地方。</p>
+
+<h2>为什么不把录屏放到云端</h2>
+<p>对局录屏本来就是本机 <code>id5-assist</code> 的 <code>record.Recorder</code> 在写文件，热键 <code>Shift+F8</code> 和顶栏按钮已经能开关。网站需要补的只是“在外面点一下”的交互，而不是再建一套录屏服务。</p>
+<p>所以这次新增的是一个只监听 <code>127.0.0.1:8765</code> 的本地 API：HUD 启动时一起启动，HUD 关闭就一起停。公开页通过浏览器访问回环地址，请求只在本机走。</p>
+
+<h2>四个接口</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>接口</th><th>方法</th><th>用途</th><th>令牌</th></tr></thead>
+<tbody>
+<tr><td><code>/api/health</code></td><td>GET</td><td>检查 HUD 是否在运行</td><td>不需要</td></tr>
+<tr><td><code>/api/status</code></td><td>GET</td><td>录屏状态、当前文件、自动识屏、HUD 浮窗</td><td>需要</td></tr>
+<tr><td><code>/api/records/latest</code></td><td>GET</td><td>最近一条本机录像的文件名、大小和时间</td><td>需要</td></tr>
+<tr><td><code>/api/record/toggle</code></td><td>POST</td><td>开始或停止录屏</td><td>需要</td></tr>
+</tbody>
+</table></div>
+<p>所有状态读写都回到 HUD 的 Tk 主线程队列里处理，避免后台 HTTP 线程直接碰 UI。录好的文件仍然落在本机 <code>id5-assist\records</code>，接口只返回文件名，不返回磁盘路径，也不上传。</p>
+
+<h2>令牌和跨域边界</h2>
+<ul>
+<li>首次运行自动生成随机令牌，写在本地 <code>local_api_token.txt</code>，文件隐藏，并且被 <code>.gitignore</code> 忽略。</li>
+<li>请求需要带 <code>X-ID5-Token</code> 头；页面把令牌存在当前浏览器的 <code>localStorage</code>，不放进 URL，也不写进页面文本。</li>
+<li>跨域只允许 <code>https://5125927.github.io</code>，其他来源拿不到响应头；同时校验 Host，只接受 <code>127.0.0.1</code> / <code>localhost</code>，防 DNS rebinding。</li>
+<li>处理浏览器的 Private Network Access 预检：<code>OPTIONS</code> 返回 204，并带 <code>Access-Control-Allow-Private-Network: true</code>。</li>
+</ul>
+
+<h2>浏览器权限和兜底</h2>
+<p>公开站是 HTTPS，本机接口是 HTTP 回环地址。部分 Chromium 内核浏览器会要求一次「访问本地网络/设备」授权，没放行时会直接拦住请求。页面会明确提示这一点，并保留本机控制页 <code>http://127.0.0.1:8765/</code> 作为兜底：本地页同源访问接口，不依赖跨域，也不需要浏览器放行。</p>
+<div class="callout"><p>本机 API 只控制 HUD 自己的录屏开关和状态查询，不读游戏内存、不操作游戏客户端，也不做自动对局。关掉 HUD 后，连接页会自动显示未连接。</p></div>
+
+<div class="cta"><p>打开连接页：先启动 HUD，再从本机控制页复制令牌。</p><a href="../tools/hud.html">打开 HUD 连接页 →</a></div>
+  </article>
+  <p class="back"><a href="index.html">← 返回博客列表</a></p>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 欧阳先算 · 先算再玩 · 工具开源免费</span>
+    <span>纯前端 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a></span>
+  </div>
+</footer>
+</body>
+</html>

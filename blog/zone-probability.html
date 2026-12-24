@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>区选概率页上线：1311 场样本能看出什么 · 欧阳先算</title>
+<meta name="description" content="第五人格区选概率查询上线：1311 场公开样本、9 张排位图、35 位监管；说明样本清洗、平滑和小样本口径。">
+<meta property="og:title" content="区选概率页上线：1311 场样本能看出什么 · 欧阳先算">
+<meta property="og:description" content="第五人格区选概率查询上线：1311 场公开样本、9 张排位图、35 位监管；说明样本清洗、平滑和小样本口径。">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310161f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235eead4' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">算</span><span>欧阳先算<small>先算再玩</small></span></a>
+    <nav class="links">
+      <a href="../index.html#tools">工具</a>
+      <a href="index.html">博客</a>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">博客</a> / 区选概率页上线：1311 场样本能看出什么</p>
+  <span class="kicker">数据 · 欧阳先算</span>
+  <h1>区选概率页上线：1311 场样本能看出什么</h1>
+  <div class="meta"><span>2026-12-24</span><span>约 4 分钟</span><span class="tag">数据</span><span class="tag">概率</span><span class="tag">第五人格</span></div>
+  <article class="article-body">
+<p>区选页把 1311 场公开对局样本做成了一个可以筛选的静态查询页。它能回答的问题很具体：<strong>在这批样本里，某个监管更常去哪个区，某个求生组合更常怎么分。</strong>它不能回答“这局一定怎么选”。</p>
+
+<h2>样本是怎么来的</h2>
+<p>原始数据是 39 个公开选点助手的 CSV，共整理出 1311 场有效记录，覆盖 9 张排位图和 35 位监管。导出时只保留地图、监管名、监管区号和 4 个求生区号，去掉了记录 ID、视频文件名和备注等原始字段。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>数量</th></tr></thead>
+<tbody>
+<tr><td>有效对局样本</td><td>1311 场</td></tr>
+<tr><td>原始 CSV</td><td>39 个</td></tr>
+<tr><td>排位地图</td><td>9 张</td></tr>
+<tr><td>监管</td><td>35 位</td></tr>
+</tbody>
+</table></div>
+
+<h2>热图和小样本提醒</h2>
+<p>页面按「地图 + 监管」统计区选，向全图先验做 α=6 的平滑，避免某个监管只出现几场时热图忽高忽低。单个监管样本不足 20 场时，会提示样本偏少，只作参考。</p>
+<p>求生 4 人组合按出现次数排序，只列前 8 个；筛选后总样本不足 5 场时，会明确提示不要据此下结论。这些阈值不是“统计显著性”的保证，只是防止把小样本当成规律。</p>
+
+<h2>怎么用比较稳</h2>
+<ul>
+<li><strong>当线索：</strong>先看自己常用监管或常遇监管的区选倾向，再结合 ban/pick、地图和队友习惯判断。</li>
+<li><strong>别当定论：</strong>样本来自玩家自愿提交的记录，存在选择偏差；不同分段、不同赛季的环境也会变。</li>
+<li><strong>看样本数：</strong>同一个百分比，5 场和 200 场的可信度完全不同。页面把样本数放在显眼位置，就是提醒这一点。</li>
+</ul>
+<blockquote><p>这是非官方样本统计，不是官方数据，也不是胜率预测。它适合帮你缩小备选范围，不适合替代实战判断。</p></blockquote>
+
+<div class="cta"><p>自己筛一张图、一位监管看看。</p><a href="../tools/zone.html">打开区选概率查询 →</a></div>
+  </article>
+  <p class="back"><a href="index.html">← 返回博客列表</a></p>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 欧阳先算 · 先算再玩 · 工具开源免费</span>
+    <span>纯前端 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a></span>
+  </div>
+</footer>
+</body>
+</html>
