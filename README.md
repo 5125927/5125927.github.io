@@ -19,7 +19,7 @@
 - `ctf/ctf.css`：CTF 栏目样式（复用全站主题变量，无硬编码配色）
 - `tools/index.html`：第五人格 Hub（场外计算工具 6 个 + 庄园绘卷 2D 插画 + 机制与数据笔记 4 篇；顶部导航「第五人格」入口；含原创庄园手记装饰与 6 个工具徽记）
 - `assets/id5-decor.css`：第五人格栏目原创装饰样式（全部手写 SVG/CSS，不使用官方美术；含页底齿轮水印、工具卡角标、角色卡牌面纹、珍宝与角色页主视觉）
-- `assets/id5-art.css` / `assets/id5-art/`：庄园绘卷原创二创 2D 插画样式与 4 张插画（`manor-night.jpg` 群像、`psychologist.jpg` 心理学家、`bloody-queen.jpg` 红夫人、`reporter.jpg` 记者；非官方美术、不含实拍照片）
+- `assets/id5-art.css` / `assets/id5-art/`：庄园绘卷原创二创 2D 插画样式与 4 张插画（`crimson-mirror.jpg` 红夫人·赤宴镜厅、`psychologist.jpg` 心理学家、`reporter.jpg` 记者、`perfumer.jpg` 调香师；非官方美术、不含实拍照片）
 - `tools/treasure.html`：第五人格抽珍宝概率估算（200 / 250 抽保底、回声花费、出货概率）
 - `tools/calc-treasure.js`：抽珍宝计算逻辑（可独立测试）
 - `tools/dice.html`：第五人格推理之径步数估算（每日签到 / 三胜 / 月卡 / 二十面骰）
