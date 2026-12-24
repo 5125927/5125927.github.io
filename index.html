@@ -70,7 +70,7 @@
   .rule i{font-style:normal; color:var(--accent); font-family:ui-monospace,Consolas,monospace; font-size:12px; padding-top:3px}
   section{padding:42px 0 10px; scroll-margin-top:78px}
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px}
-  h2{font-size:26px; margin:0; letter-spacing:.5px}
+  h2{font-size:26px; margin:0; letter-spacing:.5px; white-space:nowrap}
   .sec-head p{margin:0; color:var(--muted); font-size:13px}
   .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
   .tool h3{margin:10px 0 8px; font-size:17px}
@@ -100,6 +100,7 @@
     .grid{grid-template-columns:1fr}
     .links a:not(.gh){display:none}
     .nav{height:58px}
+    .sec-head{flex-wrap:wrap; gap:4px 16px}
   }
 </style>
 </head>
@@ -147,7 +148,7 @@
   <section id="tools">
     <div class="sec-head">
       <h2>工具</h2>
-      <p>5 个免费工具 · 开源 · 不读游戏内存</p>
+      <p>5 个免费工具 · 本机 HUD 连接页 · 开源 · 不读游戏内存</p>
     </div>
     <div class="grid">
       <a class="card tool" href="tools/treasure.html">
@@ -180,6 +181,12 @@
         <p>1311 场公开样本、9 张排位图：看监管区选热图和求生 4 人常见区选组合，支持按监管和区选联动筛选，小样本会提醒。</p>
         <div class="tool-foot"><span>网页查询 · 非官方样本</span><span>打开 →</span></div>
       </a>
+      <a class="card tool" href="tools/hud.html">
+        <span class="tag live">可用</span>
+        <h3>本机 HUD · 连接与录屏开关</h3>
+        <p>把网页连到本机 id5-assist（仅 127.0.0.1:8765）：查看识屏与对局录屏状态，点一下开始或停止录屏；令牌只存本机浏览器。</p>
+        <div class="tool-foot"><span>本地连接 · 需 HUD 运行</span><span>打开 →</span></div>
+      </a>
       <article class="card tool plan">
         <span class="tag">计划中</span>
         <h3>更多游戏工具</h3>
@@ -195,6 +202,13 @@
       <p>复盘、数据、开发日志</p>
     </div>
     <div class="card" style="padding:6px 20px">
+      <article class="post">
+        <time>2026-12-24</time>
+        <div>
+          <h3>HUD 本机连接页上线：网页里开关对局录屏</h3>
+          <p>公开页只做界面，读屏与录屏仍在本机 id5-assist；接口只监听 127.0.0.1:8765，令牌存本机浏览器。</p>
+        </div>
+      </article>
       <article class="post">
         <time>2026-12-24</time>
         <div>

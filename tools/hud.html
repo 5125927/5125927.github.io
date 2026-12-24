@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUD 本机连接 · 欧阳先算</title>
+<meta name="description" content="欧阳先算 HUD 本机连接页：在浏览器里连接本机 id5-assist 的 127.0.0.1:8765 控制接口，查看对局录屏状态并开关录屏；令牌只保存在本机浏览器。">
+<meta property="og:title" content="HUD 本机连接 · 欧阳先算">
+<meta property="og:description" content="把网页和本机 HUD 连起来：查看状态、开关对局录屏，只走 127.0.0.1。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310161f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235eead4' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#111823; --panel-2:#0f1620; --line:#1f2a39;
+    --text:#e7eef7; --muted:#8ea0b5; --accent:#5eead4; --accent-2:#fbbf24;
+    --danger:#fb7185; --radius:16px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(700px 380px at 82% -8%, rgba(94,234,212,.13), transparent 65%),
+      radial-gradient(560px 320px at 8% 18%, rgba(251,191,36,.07), transparent 70%),
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:auto, auto, 44px 44px, 44px 44px;
+  }
+  a{color:inherit; text-decoration:none}
+  button,input{font:inherit}
+  .wrap{position:relative; z-index:1; max-width:var(--max); margin:0 auto; padding:0 22px}
+  header{position:sticky; top:0; z-index:20; backdrop-filter:blur(12px); background:rgba(11,15,20,.78); border-bottom:1px solid rgba(31,42,57,.8)}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+  .mark{width:32px; height:32px; border-radius:9px; display:grid; place-items:center; background:linear-gradient(135deg,#5eead4,#2dd4bf); color:#04201c; font-weight:900; font-size:18px}
+  .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:4px}
+  .links{display:flex; align-items:center; gap:18px; font-size:14px; color:#c5d2e1}
+  .links a:hover{color:var(--accent)}
+  .gh{padding:6px 11px; border:1px solid var(--line); border-radius:999px; font-size:13px}
+  main{padding:28px 0 58px}
+  .crumb{font-size:13px; color:var(--muted); margin:0 0 18px}
+  .crumb a{color:var(--accent)}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:1.3px; color:var(--accent); border:1px solid rgba(94,234,212,.3); background:rgba(94,234,212,.06); padding:4px 10px; border-radius:999px}
+  h1{font-size:clamp(30px,5vw,48px); line-height:1.16; margin:14px 0 8px; letter-spacing:.5px}
+  .lead{color:#b8c8d9; margin:0 0 22px; font-size:15px; max-width:860px}
+  .stats-strip{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px}
+  .stat-pill{font-size:12px; color:#cbd8e6; background:#0d141d; border:1px solid var(--line); border-radius:999px; padding:5px 11px}
+  .stat-pill b{color:var(--accent); font-weight:700}
+  .panel{background:linear-gradient(180deg, rgba(17,24,35,.94), rgba(15,22,32,.94)); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px}
+  .panel-head{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .panel-head h2{margin:0; font-size:18px; letter-spacing:.3px}
+  .panel-head p{margin:0; font-size:12px; color:var(--muted)}
+  .conn-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .dot{width:10px; height:10px; border-radius:50%; background:#64748b; flex:0 0 auto}
+  .dot.on{background:var(--accent); box-shadow:0 0 0 4px rgba(94,234,212,.13)}
+  .dot.warn{background:var(--accent-2); box-shadow:0 0 0 4px rgba(251,191,36,.12)}
+  .dot.bad{background:var(--danger)}
+  .conn-text{font-size:14px; font-weight:700}
+  .conn-text.on{color:var(--accent)}
+  .conn-text.warn{color:var(--accent-2)}
+  .conn-text.bad{color:#fecaca}
+  .grow{flex:1}
+  label.field-label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+  .token-row{display:flex; gap:8px; flex-wrap:wrap}
+  .token-row input{flex:1; min-width:220px; background:#0b1119; border:1px solid var(--line); color:var(--text); border-radius:11px; padding:10px 12px; font:13px ui-monospace,Consolas,monospace; outline:none}
+  .token-row input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(94,234,212,.1)}
+  .btn{border:1px solid var(--line); border-radius:11px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; background:#162433; color:#e8f4ff; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:.15s; white-space:nowrap}
+  .btn:hover{border-color:var(--accent); color:#e7fffb}
+  .btn.primary{background:linear-gradient(135deg,#4fd1bd,#39b9e8); border-color:transparent; color:#062029; font-weight:800}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.danger{background:#6b252b; border-color:#8b353d; color:#ffe4e4}
+  .btn.ghost{background:#0d141d}
+  .btn:disabled{opacity:.45; cursor:not-allowed; filter:none}
+  .row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .check{display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer; user-select:none}
+  .check input{accent-color:var(--accent)}
+  .hint{font-size:12px; color:var(--muted); margin:10px 0 0}
+  .hint code,.inline-code{font-family:ui-monospace,Consolas,monospace; font-size:12px; background:#0b1119; border:1px solid var(--line); border-radius:6px; padding:1px 5px; color:#c9e9e3}
+  .msg{display:none; margin:12px 0 0; padding:10px 12px; border-radius:11px; border:1px solid var(--line); font-size:13px; line-height:1.65}
+  .msg.show{display:block}
+  .msg.ok{border-color:rgba(94,234,212,.35); background:rgba(94,234,212,.08); color:#ccfbf1}
+  .msg.warn{border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.08); color:#fde8b0}
+  .msg.err{border-color:rgba(251,113,133,.35); background:rgba(251,113,133,.08); color:#fecdd3}
+  .msg.info{border-color:var(--line); background:#0d141d; color:#cbd8e6}
+  .record-cta{width:100%; padding:14px 18px; font-size:16px; border-radius:13px}
+  .record-name{margin-top:10px; font-size:13px; color:#cbd8e6; overflow-wrap:anywhere}
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .kv{background:#0c141d; border:1px solid #1d2e3f; border-radius:11px; padding:10px 12px; min-width:0}
+  .kv .k{font-size:11px; color:var(--muted); margin-bottom:2px}
+  .kv .v{font-size:14px; font-weight:700; overflow-wrap:anywhere}
+  .steps{margin:0; padding-left:22px; color:#cbd8e6; font-size:14px}
+  .steps li{margin:6px 0}
+  .steps code,.about code{font-family:ui-monospace,Consolas,monospace; font-size:12px; background:#0b1119; border:1px solid var(--line); border-radius:6px; padding:1px 5px; color:#c9e9e3}
+  .foot-note{font-size:12px; color:var(--muted); margin:12px 0 0}
+  .foot-note a{color:var(--accent)}
+  footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px}
+  .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+  @media (max-width:720px){
+    .wrap{padding:0 16px}
+    .grid{grid-template-columns:1fr}
+    .links{gap:12px; font-size:13px}
+    main{padding:20px 0 44px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="mark">算</span>
+      <span>欧阳先算<small>先算再玩</small></span>
+    </a>
+    <nav class="links">
+      <a href="../index.html#tools">工具</a>
+      <a href="../index.html#blog">博客</a>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / 工具 / HUD 本机连接</p>
+  <span class="kicker">本机 HUD · 本地连接</span>
+  <h1>把网页和本机 HUD 连起来。</h1>
+  <p class="lead">公开页只负责界面，真正读屏、计时和录屏都在你电脑上的 <code>id5-assist</code> 里。连接只走 <code>127.0.0.1:8765</code>；令牌只保存在当前浏览器，不上传、不入库。需要本机 HUD 正在运行。</p>
+
+  <div class="stats-strip">
+    <span class="stat-pill"><b>127.0.0.1</b> 仅本机回环</span>
+    <span class="stat-pill">令牌本地保存</span>
+    <span class="stat-pill">不读游戏内存</span>
+    <span class="stat-pill">不自动操作</span>
+    <span class="stat-pill">纯静态页</span>
+  </div>
+
+  <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+  <section class="panel" aria-label="连接本机 HUD">
+    <div class="panel-head">
+      <h2>1. 连接本机 HUD</h2>
+      <p>先启动本机 HUD，再复制令牌</p>
+    </div>
+    <div class="conn-row">
+      <span id="connDot" class="dot"></span>
+      <span id="connText" class="conn-text">未检测</span>
+      <span class="grow"></span>
+      <button id="checkBtn" class="btn ghost" type="button">重新检测</button>
+    </div>
+    <label class="field-label" for="tokenInput">本机 API 令牌（从本机控制页复制）</label>
+    <div class="token-row">
+      <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴令牌，只保存在当前浏览器">
+      <button id="showTokenBtn" class="btn ghost" type="button">显示</button>
+      <button id="connectBtn" class="btn primary" type="button">保存并连接</button>
+      <button id="clearBtn" class="btn ghost" type="button">清除令牌</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="check"><input id="remember" type="checkbox" checked> 保存到本机浏览器（不勾选则只保留本标签页会话）</label>
+      <span class="grow"></span>
+      <a class="btn ghost" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">打开本机控制页</a>
+    </div>
+    <p class="hint">本机控制页地址是 <span class="inline-code">http://127.0.0.1:8765/</span>，在「给公开连接页用」里复制令牌。浏览器若弹出「访问本地网络/设备」提示，需要点允许；被网络策略拦截时，直接用本机控制页操作即可。</p>
+  </section>
+
+  <section class="panel" aria-label="对局录屏开关">
+    <div class="panel-head">
+      <h2>2. 对局录屏总开关</h2>
+      <p>等同于 HUD 顶栏「录屏」/ 热键 Shift+F8</p>
+    </div>
+    <button id="toggleBtn" class="btn primary record-cta" type="button" disabled>连接后可开关录屏</button>
+    <div class="record-name" id="recordName">当前没有连接本机 HUD。</div>
+    <p class="hint">开始/停止都由你的点击触发；录好的 mp4 保存在本机 <code>id5-assist\records</code>，不会上传，也不会自动发布。</p>
+  </section>
+
+  <section class="panel" aria-label="当前状态">
+    <div class="panel-head">
+      <h2>3. 当前状态</h2>
+      <p id="lastRefresh">尚未连接</p>
+    </div>
+    <div class="grid">
+      <div class="kv"><div class="k">对局录屏</div><div class="v" id="stRecord">—</div></div>
+      <div class="kv"><div class="k">当前文件</div><div class="v" id="stFile">—</div></div>
+      <div class="kv"><div class="k">自动识屏</div><div class="v" id="stWatch">—</div></div>
+      <div class="kv"><div class="k">HUD 浮窗</div><div class="v" id="stHud">—</div></div>
+      <div class="kv"><div class="k">接口地址</div><div class="v" id="stApi">—</div></div>
+      <div class="kv"><div class="k">最近录像</div><div class="v" id="stLatest">—</div></div>
+      <div class="kv"><div class="k">最近录像信息</div><div class="v" id="stLatestMeta">—</div></div>
+      <div class="kv"><div class="k">令牌保存位置</div><div class="v" id="stToken">本机浏览器</div></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="使用步骤">
+    <div class="panel-head">
+      <h2>怎么用</h2>
+      <p>四步，全程只在本机</p>
+    </div>
+    <ol class="steps">
+      <li>启动本机 HUD（原有启动脚本，例如 <code>启动-仅辅助.vbs</code>），确认浮窗正常出现。</li>
+      <li>打开 <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener" style="color:var(--accent)">本机控制页</a>，点「复制令牌」；也可以直接在那里开关录屏。</li>
+      <li>回到本页粘贴令牌，点「保存并连接」。连接成功后可以关闭本机控制页，只留本页。</li>
+      <li>点「开始录屏 / 停止录屏」。停止后录像在本机 <code>records</code> 目录，最新一条会显示在「最近录像」。</li>
+    </ol>
+    <p class="foot-note">安全边界：本机 API 由 HUD 进程启动，只监听 <code>127.0.0.1:8765</code>；跨域只允许 <code>https://5125927.github.io</code>，其他网页拿不到令牌也读不到状态。关掉 HUD 后本页自动显示未连接。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 欧阳先算 · 先算再玩 · 工具开源免费</span>
+    <span>纯前端 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = 'http://127.0.0.1:8765';
+  var STORE = 'xs_id5_hud_token_v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var token = '';
+  var connected = false;
+  var busy = false;
+  var timer = null;
+
+  function setMsg(text, kind) {
+    var el = $('msg');
+    if (!text) { el.className = 'msg'; el.textContent = ''; return; }
+    el.textContent = text;
+    el.className = 'msg show ' + (kind || 'info');
+  }
+  function fmtBytes(n) {
+    n = Number(n || 0);
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+    return (n / 1073741824).toFixed(2) + ' GB';
+  }
+  function setConn(kind, text) {
+    $('connDot').className = 'dot ' + (kind === 'on' ? 'on' : kind === 'warn' ? 'warn' : kind === 'bad' ? 'bad' : '');
+    $('connText').className = 'conn-text ' + (kind === 'on' ? 'on' : kind === 'warn' ? 'warn' : kind === 'bad' ? 'bad' : '');
+    $('connText').textContent = text;
+  }
+  function resetStatus(message) {
+    connected = false;
+    $('stRecord').textContent = '—'; $('stFile').textContent = '—';
+    $('stWatch').textContent = '—'; $('stHud').textContent = '—';
+    $('stApi').textContent = '—'; $('stLatest').textContent = '—';
+    $('stLatestMeta').textContent = '—';
+    $('recordName').textContent = message || '当前没有连接本机 HUD。';
+    var btn = $('toggleBtn');
+    btn.disabled = true; btn.className = 'btn primary record-cta';
+    btn.textContent = '连接后可开关录屏';
+  }
+  function renderStatus(st) {
+    connected = true;
+    var on = !!st.recording;
+    setConn('on', '已连接本机 HUD（127.0.0.1:' + (st.api_port || 8765) + '）');
+    $('stRecord').textContent = on ? '录制中' : '未录制';
+    $('stRecord').style.color = on ? 'var(--accent-2)' : 'var(--muted)';
+    $('stFile').textContent = on && st.recording_name ? st.recording_name : '—';
+    $('stWatch').textContent = st.watcher_paused ? '已暂停' : '运行中';
+    $('stWatch').style.color = st.watcher_paused ? 'var(--accent-2)' : 'var(--accent)';
+    $('stHud').textContent = st.hud_visible ? '显示中' : '已隐藏';
+    $('stApi').textContent = '127.0.0.1:' + (st.api_port || 8765);
+    $('stToken').textContent = localStorage.getItem(STORE) ? '本机浏览器（localStorage）' : '当前标签页会话';
+    $('lastRefresh').textContent = '已更新 ' + new Date().toLocaleTimeString('zh-CN', {hour12: false});
+    $('recordName').textContent = on && st.recording_name
+      ? '录制中：' + st.recording_name + (st.recording_elapsed_s ? '（已录 ' + Math.round(st.recording_elapsed_s) + ' 秒）' : '')
+      : (on ? '录制中...' : '当前未录制。点下面按钮开始录屏。');
+    var btn = $('toggleBtn');
+    if (!busy) {
+      btn.disabled = false;
+      btn.className = on ? 'btn danger record-cta' : 'btn primary record-cta';
+      btn.textContent = on ? '停止录屏' : '开始录屏';
+    }
+  }
+  async function request(path, opts) {
+    opts = opts || {};
+    var ctl = new AbortController();
+    var t = setTimeout(function () { ctl.abort(); }, 6000);
+    try {
+      var headers = Object.assign({}, opts.headers || {});
+      if (opts.token) headers['X-ID5-Token'] = opts.token;
+      var res = await fetch(API + path, {
+        method: opts.method || 'GET',
+        headers: headers,
+        cache: 'no-store',
+        signal: ctl.signal
+      });
+      var data = null;
+      try { data = await res.json(); } catch (e) { data = {ok: false, error: '返回格式异常（HTTP ' + res.status + '）'}; }
+      return {status: res.status, data: data || {ok: false, error: '空返回'}};
+    } finally {
+      clearTimeout(t);
+    }
+  }
+  function explainError(e) {
+    if (e && e.name === 'AbortError') return '请求超时：确认本机 HUD 正在运行（127.0.0.1:8765 未被其他程序占用）。';
+    return '连不上本机 HUD：确认已启动 HUD；若浏览器弹出「访问本地网络/设备」提示，请点允许。被拦截时可直接用本机控制页 http://127.0.0.1:8765/。';
+  }
+  async function loadLatest(tok) {
+    try {
+      var r = await request('/api/records/latest', {token: tok});
+      if (!r.data.ok) return;
+      var rec = r.data.record;
+      if (rec) {
+        $('stLatest').textContent = rec.name;
+        $('stLatestMeta').textContent = fmtBytes(rec.bytes) + ' · ' + rec.modified;
+      } else {
+        $('stLatest').textContent = '暂无录像';
+        $('stLatestMeta').textContent = '—';
+      }
+    } catch (e) {}
+  }
+  async function refresh(silent) {
+    var tok = $('tokenInput').value.trim() || token;
+    if (!tok) {
+      try {
+        var h = await request('/api/health');
+        if (h.data && h.data.ok) {
+          setConn('warn', '已找到本机 HUD，等待填入令牌');
+          resetStatus('已找到本机 HUD，填好令牌并连接后即可开关录屏。');
+          if (!silent) setMsg('已找到本机 HUD，但还没有令牌。请从本机控制页复制令牌粘贴到上面。', 'warn');
+        } else {
+          setConn('bad', '未连接本机 HUD');
+          resetStatus();
+        }
+      } catch (e) {
+        setConn('bad', '未连接本机 HUD');
+        resetStatus();
+        if (!silent) setMsg(explainError(e), 'err');
+      }
+      return false;
+    }
+    try {
+      var st = await request('/api/status', {token: tok});
+      if (st.status === 401) {
+        setConn('warn', '令牌不对');
+        resetStatus('令牌无效：请从本机控制页重新复制。');
+        if (!silent) setMsg('令牌不对（401）。请打开本机控制页重新复制令牌，再点「保存并连接」。', 'err');
+        return false;
+      }
+      if (!st.data.ok) throw new Error(st.data.error || '状态读取失败');
+      token = tok;
+      renderStatus(st.data);
+      await loadLatest(tok);
+      if (!silent) setMsg('已连接本机 HUD，可以开关录屏了。', 'ok');
+      return true;
+    } catch (e) {
+      setConn('bad', '未连接本机 HUD');
+      resetStatus();
+      if (!silent) setMsg(explainError(e), 'err');
+      return false;
+    }
+  }
+  function saveToken(tok) {
+    token = tok;
+    if ($('remember').checked) {
+      localStorage.setItem(STORE, tok);
+      sessionStorage.removeItem(STORE);
+    } else {
+      sessionStorage.setItem(STORE, tok);
+      localStorage.removeItem(STORE);
+    }
+  }
+  async function onConnect() {
+    var tok = $('tokenInput').value.trim();
+    if (!tok) {
+      setMsg('请先粘贴令牌。令牌在本机控制页 http://127.0.0.1:8765/ 复制。', 'warn');
+      $('tokenInput').focus();
+      return;
+    }
+    if (tok.length < 24) {
+      setMsg('令牌长度不对，请确认完整复制了本机控制页里的令牌。', 'warn');
+      return;
+    }
+    saveToken(tok);
+    setMsg('正在检测本机 HUD...', 'info');
+    await refresh(false);
+  }
+  async function onToggle() {
+    if (!connected || busy) return;
+    busy = true;
+    var btn = $('toggleBtn');
+    btn.disabled = true;
+    btn.textContent = '处理中...';
+    try {
+      var r = await request('/api/record/toggle', {method: 'POST', token: token});
+      if (r.status === 401) {
+        setMsg('令牌失效（401），请重新从本机控制页复制令牌。', 'err');
+      } else if (!r.data.ok) {
+        setMsg('录屏操作失败：' + (r.data.error || '未知错误'), 'err');
+      } else {
+        setMsg(r.data.message || (r.data.recording ? '已开始录屏' : '已停止录屏'), 'ok');
+      }
+    } catch (e) {
+      setMsg(explainError(e), 'err');
+    }
+    busy = false;
+    await refresh(true);
+    if (!busy) {
+      var on = $('stRecord') && $('stRecord').textContent === '录制中';
+      btn.disabled = !connected;
+      btn.className = on ? 'btn danger record-cta' : 'btn primary record-cta';
+      btn.textContent = on ? '停止录屏' : '开始录屏';
+    }
+  }
+  $('showTokenBtn').addEventListener('click', function () {
+    var inp = $('tokenInput');
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    this.textContent = show ? '隐藏' : '显示';
+  });
+  $('connectBtn').addEventListener('click', onConnect);
+  $('checkBtn').addEventListener('click', function () { setMsg('', ''); refresh(false); });
+  $('toggleBtn').addEventListener('click', onToggle);
+  $('clearBtn').addEventListener('click', function () {
+    token = '';
+    $('tokenInput').value = '';
+    localStorage.removeItem(STORE);
+    sessionStorage.removeItem(STORE);
+    setConn('', '未检测');
+    resetStatus();
+    setMsg('已清除本机浏览器里保存的令牌。', 'ok');
+  });
+
+  (function init() {
+    var saved = localStorage.getItem(STORE) || sessionStorage.getItem(STORE) || '';
+    $('remember').checked = !!localStorage.getItem(STORE) || !sessionStorage.getItem(STORE);
+    if (saved) {
+      token = saved;
+      $('tokenInput').value = saved;
+    }
+    refresh(true).then(function (ok) {
+      if (saved && ok) setMsg('已自动连接本机 HUD。', 'ok');
+      if (saved && !ok) refresh(false);
+    });
+    timer = setInterval(function () { if (!document.hidden && !busy) refresh(true); }, 3000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { clearInterval(timer); timer = null; }
+      else if (!timer) { refresh(true); timer = setInterval(function () { if (!document.hidden && !busy) refresh(true); }, 3000); }
+    });
+  })();
+})();
+</script>
+</body>
+</html>

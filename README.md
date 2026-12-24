@@ -18,6 +18,7 @@
 - `tools/characters.html`：第五人格角色卡随机抽取（90 角色、求生/监管分池、锁定/排除、本机历史）
 - `tools/skills.html`：第五人格技能与机制数值查询（293 条，搜索 / 阵营 / 类别筛选、来源和冲突口径）
 - `tools/zone.html`：第五人格区选概率查询（9 张排位图、1311 场公开样本，监管区选热图 + 求生 4 人区选组合，支持联动筛选）
+- `tools/hud.html`：本机 HUD 连接页（连接 `127.0.0.1:8765`，查看识屏与录屏状态、开关对局录屏；令牌只存浏览器本机存储）
 - `data/characters.json` / `data/characters.js`：90 个角色的静态数据与浏览器包装
 - `data/mechanics.json` / `data/mechanics.js`：293 条技能与机制数值的静态数据与浏览器包装
 - `data/zones.json` / `data/zones.js`：1311 场匿名区选样本（仅地图、监管名、监管区号、4 个求生区号）
@@ -71,6 +72,7 @@ git push -u origin main
 - 所有工具纯前端运行，不读取游戏客户端、不读内存、不做自动操作。
 - 角色卡抽取历史、排除名单、历史开关只写入浏览器 `localStorage`（键名 `xs_id5_*`），不上传。
 - 页面不加载第三方统计或广告脚本。
+- 本机 HUD 连接页只请求 `http://127.0.0.1:8765`：令牌保存在当前浏览器 `localStorage`（键名 `xs_id5_hud_token_v1`，未勾选保存时仅存 `sessionStorage`），只发给本机；`id5-assist` 侧只监听 127.0.0.1，跨域仅允许 `https://5125927.github.io`，随机令牌在 `local_api_token.txt`（已被 `.gitignore` 忽略，不入库）。录屏文件留在本机 `records`，不上传。
 
 ## 待办
 
@@ -79,6 +81,7 @@ git push -u origin main
 - [x] 第三个工具页：第五人格角色卡抽取
 - [x] 第四个工具页：第五人格技能与机制数值查询
 - [x] 第五个工具页：区选概率静态查询页（含匿名数据）
+- [x] 本机 HUD 连接页与本机 API（127.0.0.1:8765，录屏开关）
 - [ ] 博客文章改为独立页面
 - [ ] 注册 `xiansuan.fun` 并绑定
 - [ ] 加“支持我”入口（只挂 B 站充电 / 爱发电，不在站内放收款码）
