@@ -24,6 +24,9 @@
 - `blog/blog.css`：博客列表与文章共用样式（纯本地 CSS，无外部依赖）
 - `theme.css`：全站配色变量与主题切换控件样式（暖墨黑暗色 / 暖宣纸亮色）
 - `theme.js`：三模式主题切换（自动跟随系统 / 白天 / 黑夜），在 `<head>` 同步加载避免闪烁
+- `support.html`：支持我页面（免费支持已开放，B 站充电 / 爱发电打赏入口待开通；不放收款码）
+- `404.html`：GitHub Pages 自定义 404 页（根路径引用主题资源与首页）
+- `robots.txt` / `sitemap.xml`：搜索引擎抓取与 15 个页面站点地图
 - `data/characters.json` / `data/characters.js`：90 个角色的静态数据与浏览器包装
 - `data/mechanics.json` / `data/mechanics.js`：293 条技能与机制数值的静态数据与浏览器包装
 - `data/zones.json` / `data/zones.js`：1311 场匿名区选样本（仅地图、监管名、监管区号、4 个求生区号）
@@ -58,13 +61,22 @@ git push -u origin main
 - `theme.js` 在 `<head>` 中先于页面样式同步执行，主题属性在首屏绘制前写入 `<html data-theme="...">`，避免先白后黑的闪烁；`<meta name="theme-color">` 也会随主题更新。
 - 所有页面颜色统一走 `theme.css` 的语义变量，区选热力图与角色卡阵营色单独适配亮色，不依赖硬编码十六进制色值。
 
-## 以后绑定 xiansuan.fun
+## 免费路线与支持我
+
+- 当前不买独立域名，站点统一使用免费地址 <https://5125927.github.io/>（GitHub Pages 托管、HTTPS、仓库均 0 元）。
+- 免费支持入口已上线在 `support.html`：分享给朋友、GitHub Star、关注「先算再玩」；全站页脚和首页关于区都有「支持我」链接。
+- B 站充电 / 爱发电打赏入口暂未开通，页面上明确标注「暂未开通」；以后只加平台官方外链按钮，不放收款码、不接私下转账。
+- 每个页面已补 `canonical`、`og:url`、`og:site_name`、`og:locale` 与 `twitter:card`；`sitemap.xml` 收录首页、6 个工具页、7 个博客页与支持页共 15 个 URL。
+
+## 自定义域名（暂缓，等有收入再买）
+
+`xiansuan.fun` 未注册。独立域名按年付费，目前先用 `github.io` 地址；以后决定购买时按下面步骤绑定：
 
 1. 在域名 DNS 添加记录（按 GitHub Pages 自定义域名提示）：
    - `www` → CNAME → `5125927.github.io`
    - 根域名 → A 记录 → GitHub Pages 的 4 个 IP（185.199.108.153 / .109.153 / .110.153 / .111.153）
 2. 仓库 Settings → Pages → Custom domain 填 `xiansuan.fun`，保存并勾选 Enforce HTTPS。
-3. 仓库根目录会自动生成 `CNAME` 文件。
+3. 仓库根目录会自动生成 `CNAME` 文件，同时更新全站 `canonical` / `og:url` 与 `sitemap.xml`。
 
 ## 公开前隐私检查
 
@@ -100,5 +112,7 @@ git push -u origin main
 - [x] 博客文章改为独立页面（`blog/`，6 篇 + 列表页）
 - [x] 品牌展示统一：主品牌「先算再玩」、简称「先算」、作者名「欧阳」
 - [x] 全站配色三模式：自动跟随系统 / 白天（暖宣纸）/ 黑夜（暖墨黑）
-- [ ] 注册 `xiansuan.fun` 并绑定
-- [ ] 加“支持我”入口（只挂 B 站充电 / 爱发电，不在站内放收款码）
+- [x] 免费发布底座：`robots.txt`、`sitemap.xml`、自定义 `404.html`、全站 canonical / Open Graph 元数据
+- [x] 「支持我」页面与全站入口：免费支持已开放，打赏入口标注「暂未开通」
+- [x] 暂不买域名，先用 `https://5125927.github.io/` 免费地址（等有收入后再考虑 `xiansuan.fun`）
+- [ ] B 站充电 / 爱发电账号开通后，把两个外链按钮填进 `support.html`（只放平台外链，不放收款码）
