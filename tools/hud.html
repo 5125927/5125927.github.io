@@ -161,7 +161,7 @@
       <span class="grow"></span>
       <a class="btn ghost" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">打开本机控制页</a>
     </div>
-    <p class="hint">本机控制页地址是 <span class="inline-code">http://127.0.0.1:8765/</span>，在「给公开连接页用」里复制令牌。浏览器若弹出「访问本地网络/设备」提示，需要点允许；被网络策略拦截时，直接用本机控制页操作即可。</p>
+    <p class="hint">本机控制页地址是 <span class="inline-code">http://127.0.0.1:8765/</span>，在「给公开连接页用」里复制令牌。点「保存并连接」时若浏览器弹出「访问本地网络/设备」提示，请点允许；被网络策略拦截或连不上时，直接用本机控制页操作即可。</p>
   </section>
 
   <section class="panel" aria-label="对局录屏开关">
@@ -278,7 +278,7 @@
   async function request(path, opts) {
     opts = opts || {};
     var ctl = new AbortController();
-    var t = setTimeout(function () { ctl.abort(); }, 6000);
+    var t = setTimeout(function () { ctl.abort(); }, opts.timeout || 6000);
     try {
       var headers = Object.assign({}, opts.headers || {});
       if (opts.token) headers['X-ID5-Token'] = opts.token;
@@ -313,11 +313,11 @@
       }
     } catch (e) {}
   }
-  async function refresh(silent) {
+  async function refresh(silent, timeoutMs) {
     var tok = $('tokenInput').value.trim() || token;
     if (!tok) {
       try {
-        var h = await request('/api/health');
+        var h = await request('/api/health', {timeout: timeoutMs});
         if (h.data && h.data.ok) {
           setConn('warn', '已找到本机 HUD，等待填入令牌');
           resetStatus('已找到本机 HUD，填好令牌并连接后即可开关录屏。');
@@ -334,7 +334,7 @@
       return false;
     }
     try {
-      var st = await request('/api/status', {token: tok});
+      var st = await request('/api/status', {token: tok, timeout: timeoutMs});
       if (st.status === 401) {
         setConn('warn', '令牌不对');
         resetStatus('令牌无效：请从本机控制页重新复制。');
@@ -376,8 +376,8 @@
       return;
     }
     saveToken(tok);
-    setMsg('正在检测本机 HUD...', 'info');
-    await refresh(false);
+    setMsg('正在检测本机 HUD...若浏览器弹出「访问本地网络/设备」权限提示，请点允许。', 'info');
+    await refresh(false, 25000);
   }
   async function onToggle() {
     if (!connected || busy) return;
