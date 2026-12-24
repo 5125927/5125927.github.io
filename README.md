@@ -2,6 +2,8 @@
 
 个人站首版，纯静态，单文件 `index.html`，无外部依赖、无统计脚本、无字体 CDN。
 
+线上地址：<https://5125927.github.io/>
+
 ## 本地预览
 
 双击 `index.html` 即可，或用任意静态服务器。
@@ -12,7 +14,7 @@
 - `.nojekyll`：告诉 GitHub Pages 不要走 Jekyll
 - `README.md`：本文件
 
-## 部署到 GitHub Pages（本地已完成，公开前需确认）
+## 部署到 GitHub Pages（已上线）
 
 1. 在 GitHub 新建 **公开** 仓库 `5125927.github.io`（不要初始化 README）。
 2. 在本目录执行：
