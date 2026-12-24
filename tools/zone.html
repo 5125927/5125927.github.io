@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第五人格区选概率查询 · 欧阳先算</title>
+<meta name="description" content="第五人格区选概率查询：1311 场公开样本、9 张排位图，按地图和监管者查看监管区选热图与求生 4 人区选组合。纯前端、免费开源、非官方数据。">
+<meta property="og:title" content="第五人格区选概率查询 · 欧阳先算">
+<meta property="og:description" content="1311 场公开样本覆盖 9 张排位图，监管区选热图 + 求生 4 人组合一页查。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310161f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235eead4' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#111823; --panel-2:#0f1620; --line:#1f2a39;
+    --text:#e7eef7; --muted:#8ea0b5; --accent:#5eead4; --accent-2:#fbbf24;
+    --danger:#fb7185; --radius:16px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(700px 380px at 82% -8%, rgba(94,234,212,.13), transparent 65%),
+      radial-gradient(560px 320px at 8% 18%, rgba(251,191,36,.07), transparent 70%),
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:auto, auto, 44px 44px, 44px 44px;
+  }
+  a{color:inherit; text-decoration:none}
+  button,input,select{font:inherit}
+  .wrap{position:relative; z-index:1; max-width:var(--max); margin:0 auto; padding:0 22px}
+  header{position:sticky; top:0; z-index:20; backdrop-filter:blur(12px); background:rgba(11,15,20,.78); border-bottom:1px solid rgba(31,42,57,.8)}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+  .mark{width:32px; height:32px; border-radius:9px; display:grid; place-items:center; background:linear-gradient(135deg,#5eead4,#2dd4bf); color:#04201c; font-weight:900; font-size:18px}
+  .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:4px}
+  .links{display:flex; align-items:center; gap:18px; font-size:14px; color:#c5d2e1}
+  .links a:hover{color:var(--accent)}
+  .gh{padding:6px 11px; border:1px solid var(--line); border-radius:999px; font-size:13px}
+  main{padding:28px 0 58px}
+  .crumb{font-size:13px; color:var(--muted); margin:0 0 18px}
+  .crumb a{color:var(--accent)}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:1.3px; color:var(--accent); border:1px solid rgba(94,234,212,.3); background:rgba(94,234,212,.06); padding:4px 10px; border-radius:999px}
+  h1{font-size:clamp(30px,5vw,48px); line-height:1.16; margin:14px 0 8px; letter-spacing:.5px}
+  .lead{color:#b8c8d9; margin:0 0 22px; font-size:15px; max-width:840px}
+  .stats-strip{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px}
+  .stat-pill{font-size:12px; color:#cbd8e6; background:#0d141d; border:1px solid var(--line); border-radius:999px; padding:5px 11px}
+  .stat-pill b{color:var(--accent); font-weight:700}
+  .panel{background:linear-gradient(180deg, rgba(17,24,35,.94), rgba(15,22,32,.94)); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
+  .controls{display:grid; gap:15px; margin-bottom:14px}
+  .filter-row{display:flex; align-items:flex-start; gap:10px}
+  .filter-label{font-size:12px; color:var(--muted); min-width:52px; padding-top:8px}
+  .map-pills{display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:8px; flex:1}
+  .map-pill{
+    border:1px solid var(--line); background:#0c131c; color:#c8d6e5; border-radius:11px;
+    padding:8px 9px; cursor:pointer; text-align:left; transition:.15s; line-height:1.3;
+  }
+  .map-pill b{display:block; font-size:13px; font-weight:700}
+  .map-pill span{display:block; font-size:11px; color:var(--muted); margin-top:2px}
+  .map-pill:hover{border-color:var(--accent)}
+  .map-pill[aria-pressed="true"]{border-color:var(--accent); background:rgba(94,234,212,.1); color:#e7fffb}
+  .map-pill[aria-pressed="true"] span{color:#a7dcd4}
+  .control-row{display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end}
+  .field{flex:1; min-width:200px}
+  .field label{display:block; font-size:12px; color:var(--muted); margin-bottom:5px}
+  .select{
+    width:100%; background:#0b1119; color:var(--text); border:1px solid var(--line); border-radius:11px;
+    padding:10px 34px 10px 12px; font-size:14px; outline:none; appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238ea0b5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center;
+  }
+  .select:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(94,234,212,.1)}
+  .reset-btn{border:1px solid var(--line); background:#0d141d; color:#c8d6e5; border-radius:11px; padding:10px 14px; font-size:13px; cursor:pointer; white-space:nowrap}
+  .reset-btn:hover{border-color:var(--accent); color:var(--accent)}
+  .result-bar{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 10px}
+  .view-title{font-size:16px; font-weight:800}
+  .view-title span{color:var(--muted); font-weight:500; font-size:12px; margin-left:6px}
+  .result-meta{font-size:12px; color:var(--muted)}
+  .notice{display:none; margin:0 0 12px; padding:9px 12px; border-radius:10px; border:1px solid rgba(251,191,36,.3); background:rgba(251,191,36,.07); color:#e5c17a; font-size:12px; line-height:1.65}
+  .notice.show{display:block}
+  .layout{display:grid; grid-template-columns:1.08fr .92fr; gap:16px; align-items:start}
+  .box{background:linear-gradient(180deg, rgba(17,24,35,.94), rgba(15,22,32,.94)); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .box-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .box-head h2{margin:0; font-size:17px; letter-spacing:.3px}
+  .box-head p{margin:0; font-size:11px; color:var(--muted)}
+  .board-shell{background:#0a1017; border:1px solid var(--line); border-radius:13px; padding:10px}
+  .map-board{position:relative; width:100%; border-radius:9px; overflow:hidden; background:
+    radial-gradient(260px 200px at 30% 35%, rgba(94,234,212,.07), transparent 70%),
+    linear-gradient(135deg, rgba(148,163,184,.06), rgba(15,23,42,.4)); border:1px solid rgba(52,72,96,.7)}
+  .board-foot{font-size:10px; color:var(--muted); text-align:right; margin-top:6px; line-height:1.4}
+  .zone-pos{position:absolute; padding:3px}
+  .zone-cell{
+    width:100%; height:100%; border-radius:9px; cursor:pointer; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; padding:2px; border:1px solid rgba(94,234,212,.25);
+    background:rgba(94,234,212,.08); color:var(--text); transition:transform .12s, border-color .12s;
+    font-family:inherit; line-height:1.15; min-width:0; min-height:0;
+  }
+  .zone-cell:hover{transform:translateY(-1px); border-color:var(--accent)}
+  .zone-cell.selected{border-color:var(--accent-2); box-shadow:0 0 0 2px rgba(251,191,36,.35)}
+  .zone-no{font-size:clamp(15px,3vw,24px); font-weight:800}
+  .zone-pct{font-size:clamp(10px,1.6vw,13px); font-weight:700; color:#d5fff8}
+  .zone-n{font-size:10px; color:rgba(214,228,242,.72); margin-top:1px}
+  .zone-cell.zero .zone-pct{color:var(--muted)}
+  .top-zones{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+  .top-zone{font-size:12px; border:1px solid var(--line); background:#0b1119; border-radius:999px; padding:3px 9px; color:#cbd8e6}
+  .top-zone b{color:var(--accent)}
+  .board-hint{font-size:11px; color:var(--muted); margin:9px 0 0; line-height:1.65}
+  .combo-head-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .link-btn{border:0; background:none; color:var(--accent); font-size:12px; cursor:pointer; padding:2px 0}
+  .link-btn:hover{text-decoration:underline}
+  .link-btn[hidden]{display:none}
+  .combo-list{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+  .combo-row{display:grid; grid-template-columns:22px 1fr auto; gap:9px; align-items:center; background:#0b1119; border:1px solid var(--line); border-radius:10px; padding:8px 9px}
+  .combo-rank{font-size:12px; color:var(--muted); font-weight:700; text-align:center}
+  .combo-main{min-width:0}
+  .combo-zones{display:flex; gap:4px; flex-wrap:wrap}
+  .zchip{font-size:12px; font-weight:700; width:26px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:7px; background:rgba(94,234,212,.1); border:1px solid rgba(94,234,212,.28); color:#d5fff8}
+  .combo-bar{height:4px; border-radius:99px; background:#172233; margin-top:6px; overflow:hidden}
+  .combo-bar i{display:block; height:100%; background:linear-gradient(90deg,#2dd4bf,#5eead4); border-radius:99px}
+  .combo-num{text-align:right; white-space:nowrap}
+  .combo-pct{display:block; font-size:14px; font-weight:800; color:var(--accent)}
+  .combo-n{display:block; font-size:11px; color:var(--muted)}
+  .empty{display:none; text-align:center; color:var(--muted); font-size:13px; padding:24px 10px; border:1px dashed var(--line); border-radius:11px; margin-top:10px}
+  .empty.show{display:block}
+  .combo-note{font-size:11px; color:var(--muted); margin:10px 0 0; line-height:1.65}
+  .combo-note.warn{color:#e5c17a}
+  .how-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+  .how-item{background:rgba(17,24,35,.7); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .how-item b{display:block; font-size:13px; color:#e7eef7; margin-bottom:3px}
+  .how-item span{font-size:12px; color:var(--muted); line-height:1.65}
+  .about-box{margin-top:18px; border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; background:rgba(17,24,35,.55)}
+  .about-box summary{cursor:pointer; color:#cbd8e6; font-size:13px; font-weight:600}
+  .about-box p, .about-box li{font-size:12px; color:var(--muted); line-height:1.75}
+  .about-box ul{margin:8px 0 0; padding-left:18px}
+  .about-box a{color:var(--accent)}
+  .formula{font-family:ui-monospace,Consolas,monospace; font-size:11px; color:#b9e7df; background:#0b1119; border:1px solid var(--line); border-radius:7px; padding:3px 7px; display:inline-block; margin-top:3px}
+  footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px}
+  .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .how-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    .links a:not(.gh){display:none}
+    .nav{height:58px}
+  }
+  @media (max-width:560px){
+    .filter-row{flex-direction:column; gap:6px}
+    .filter-label{padding-top:0}
+    .map-pills{grid-template-columns:repeat(3,1fr); width:100%}
+    .map-pill{padding:7px 6px}
+    .map-pill b{font-size:12px}
+    .control-row{gap:9px}
+    .field{min-width:0; flex-basis:100%}
+    .reset-btn{width:100%}
+    .box{padding:13px}
+    .zone-pos{padding:2px}
+    .zone-cell{border-radius:7px}
+    .zone-n{font-size:9px; margin-top:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="mark">算</span>
+      <span>欧阳先算<small>先算再玩</small></span>
+    </a>
+    <nav class="links">
+      <a href="../index.html#tools">工具</a>
+      <a href="../index.html#blog">博客</a>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / 工具 / 第五人格区选概率查询</p>
+  <span class="kicker">第五人格 · 区选概率</span>
+  <h1>区选落在哪，样本说。</h1>
+  <p class="lead">1311 场公开样本覆盖 9 张排位图。选地图、选监管者，查看监管区选热图和求生者 4 人常见区选组合；点击热图格子，还能继续看“监管选这个区”时求生的常见组合。非官方数据，小样本只作参考。</p>
+
+  <div class="stats-strip">
+    <span class="stat-pill"><b id="stripRows">1311</b> 场有效样本</span>
+    <span class="stat-pill"><b>39</b> 个 CSV</span>
+    <span class="stat-pill"><b>9</b> 张排位图</span>
+    <span class="stat-pill"><b id="stripHunters">35</b> 位监管</span>
+    <span class="stat-pill">纯前端 · 免费开源</span>
+    <span class="stat-pill">非官方数据</span>
+  </div>
+
+  <section class="panel controls" aria-label="筛选">
+    <div class="filter-row">
+      <span class="filter-label">地图</span>
+      <div class="map-pills" id="mapPills" role="group" aria-label="地图"></div>
+    </div>
+    <div class="control-row">
+      <div class="field">
+        <label for="hunterSelect">监管者</label>
+        <select class="select" id="hunterSelect" aria-label="监管者"></select>
+      </div>
+      <button type="button" class="reset-btn" id="resetBtn">重置筛选</button>
+    </div>
+  </section>
+
+  <div class="result-bar">
+    <span class="view-title" id="viewTitle">—</span>
+    <span class="result-meta" id="resultMeta"></span>
+  </div>
+  <div class="notice" id="sampleNotice"></div>
+
+  <div class="layout">
+    <section class="box" aria-label="监管区选热图">
+      <div class="box-head">
+        <h2>监管区选热图</h2>
+        <p id="heatMode">原始样本占比</p>
+      </div>
+      <div class="board-shell">
+        <div class="map-board" id="mapBoard"></div>
+        <div class="board-foot">区选方位示意 · 非地图实景</div>
+      </div>
+      <div class="top-zones" id="topZones"></div>
+      <p class="board-hint" id="boardHint"></p>
+    </section>
+
+    <section class="box" aria-label="求生区选组合">
+      <div class="box-head">
+        <h2>求生 4 人区选组合</h2>
+        <div class="combo-head-actions">
+          <button type="button" class="link-btn" id="zoneResetBtn" hidden>取消区选筛选</button>
+        </div>
+      </div>
+      <p style="margin:0 0 2px; font-size:12px; color:var(--muted)" id="comboSub"></p>
+      <div class="combo-list" id="comboList"></div>
+      <div class="empty" id="comboEmpty">这个筛选下没有求生组合样本；换一个监管区选，或点“全部监管”。</div>
+      <p class="combo-note" id="comboNote"></p>
+    </section>
+  </div>
+
+  <div class="how-grid" aria-label="怎么用">
+    <div class="how-item">
+      <b>先看全图，再收窄</b>
+      <span>默认是“全部监管”的本图样本，先看监管最爱选哪几个区，再切具体监管看差异。</span>
+    </div>
+    <div class="how-item">
+      <b>点热图格子联动组合</b>
+      <span>点一个区，右侧只看“监管选了该区”时求生的 4 人区选组合；再点一次取消。</span>
+    </div>
+    <div class="how-item">
+      <b>先看场次，再看百分比</b>
+      <span>单个监管在小图可能只有几场，百分比跳动很大；场次太少时只当线索，不当结论。</span>
+    </div>
+  </div>
+
+  <details class="about-box">
+    <summary>数据口径与来源</summary>
+    <ul>
+      <li>样本来自公开选点助手仓库（<a href="https://github.com/zhou1736948757-cpu/notes" target="_blank" rel="noopener">github.com/zhou1736948757-cpu/notes</a>）的 CSV：39 个文件、有效 1311 场，覆盖 9 张排位图、35 位监管者。页面只保留地图、监管者、监管区号和 4 个求生区号，不保留原视频、记录 ID 与备注。</li>
+      <li>区号按 pkuidv 区号换算（CSV 的 x=行、y=列；湖景村、月亮河公园为 4 列 12 区）。热图方位仅表示区域相对位置，不是地图实景。</li>
+      <li>选“全部监管”时，热图百分比就是本图原始样本占比；选单个监管时，使用平滑概率：该监管 n 场与全图先验按 α=6 融合，避免几场样本直接给出 0% 或 100%。</li>
+      <li><span class="formula">p = n/(n+6) × p该监管 + 6/(n+6) × p全图</span>；格内小字与右侧组合里的场次都是原始场次。</li>
+      <li>求生组合按 4 个区号排序去重后统计频次，只展示前 8 个组合；组合百分比分母是该筛选下的总场次。</li>
+      <li>数据局限：公开视频样本存在选择偏差，不等于官方全部对局；单个监管、单个区选下的样本量往往很小，波动大，只适合作场外参考。数据整理于 2026-12-24，具体以游戏内当前版本为准。</li>
+      <li>页面纯前端运行、不采集数据；源码在 <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a>，MIT 协议。</li>
+    </ul>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 欧阳先算 · 先算再玩 · 工具开源免费</span>
+    <span>纯前端计算 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a></span>
+  </div>
+</footer>
+
+<script src="../data/zones.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.XIANSUAN_ZONES || { meta: {}, maps: [], rows: [] };
+  var MAPS = DB.maps || [];
+  var ROWS = DB.rows || [];
+  var ALPHA = Number(DB.meta && DB.meta.smoothing_alpha) || 6;
+  var state = { mapId: MAPS.length ? MAPS[0].id : 0, hunter: '', zone: '' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var mapPills = $('mapPills');
+  var hunterSelect = $('hunterSelect');
+  var resetBtn = $('resetBtn');
+  var viewTitle = $('viewTitle');
+  var resultMeta = $('resultMeta');
+  var sampleNotice = $('sampleNotice');
+  var heatMode = $('heatMode');
+  var mapBoard = $('mapBoard');
+  var topZones = $('topZones');
+  var boardHint = $('boardHint');
+  var comboSub = $('comboSub');
+  var comboList = $('comboList');
+  var comboEmpty = $('comboEmpty');
+  var comboNote = $('comboNote');
+  var zoneResetBtn = $('zoneResetBtn');
+
+  function currentMap() {
+    return MAPS.find(function (m) { return m.id === state.mapId; }) || MAPS[0];
+  }
+  function rowsForMap(mapId) {
+    return ROWS.filter(function (r) { return r[0] === mapId; });
+  }
+  function hunterCounts(mapId) {
+    var c = {};
+    rowsForMap(mapId).forEach(function (r) {
+      c[r[1]] = (c[r[1]] || 0) + 1;
+    });
+    return Object.keys(c).map(function (k) { return { name: k, n: c[k] }; })
+      .sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name, 'zh-Hans-CN'); });
+  }
+  function computeZoneStats(mapId, hunter) {
+    var m = currentMap();
+    var all = rowsForMap(mapId);
+    var sub = hunter ? all.filter(function (r) { return r[1].indexOf(hunter) !== -1; }) : all;
+    var allCounts = {}, spCounts = {};
+    all.forEach(function (r) { allCounts[r[2]] = (allCounts[r[2]] || 0) + 1; });
+    sub.forEach(function (r) { spCounts[r[2]] = (spCounts[r[2]] || 0) + 1; });
+    var nAll = all.length, nSp = sub.length;
+    var wS = hunter && nSp ? nSp / (nSp + ALPHA) : 0;
+    var zones = m.zones.map(function (z) {
+      var ca = allCounts[z.gid] || 0;
+      var cs = spCounts[z.gid] || 0;
+      var pa = nAll ? ca / nAll : 0;
+      var ps = nSp ? cs / nSp : 0;
+      var p = hunter ? (wS * ps + (1 - wS) * pa) : pa;
+      return { gid: z.gid, x: z.x, y: z.y, w: z.w, h: z.h, p: p, raw: pa, count: hunter ? cs : ca, countAll: ca };
+    });
+    return { nAll: nAll, nSp: nSp, zones: zones, hasHunter: !!hunter };
+  }
+  function computeCombos(mapId, hunter, zoneGid) {
+    var rows = ROWS.filter(function (r) {
+      if (r[0] !== mapId) return false;
+      if (hunter && r[1].indexOf(hunter) === -1) return false;
+      if (zoneGid && r[2] !== zoneGid) return false;
+      return true;
+    });
+    var c = {};
+    rows.forEach(function (r) {
+      var key = r[3].slice().sort(function (a, b) { return Number(a) - Number(b); }).join('-');
+      c[key] = (c[key] || 0) + 1;
+    });
+    var total = rows.length;
+    var arr = Object.keys(c).map(function (k) {
+      return { key: k, gids: k.split('-'), n: c[k], p: total ? c[k] / total : 0 };
+    }).sort(function (a, b) {
+      return b.n - a.n || a.key.localeCompare(b.key, 'en', { numeric: true });
+    });
+    return { total: total, combos: arr.slice(0, 8), unique: arr.length };
+  }
+  function fmtPct(p) {
+    return (p * 100).toFixed(1) + '%';
+  }
+  function buildMapPills() {
+    mapPills.textContent = '';
+    MAPS.forEach(function (m) {
+      var n = rowsForMap(m.id).length;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'map-pill';
+      btn.setAttribute('data-map', String(m.id));
+      btn.setAttribute('aria-pressed', m.id === state.mapId ? 'true' : 'false');
+      var b = document.createElement('b');
+      b.textContent = m.name;
+      var span = document.createElement('span');
+      span.textContent = n + ' 场';
+      btn.appendChild(b); btn.appendChild(span);
+      btn.addEventListener('click', function () {
+        if (state.mapId === m.id) return;
+        state.mapId = m.id;
+        state.hunter = '';
+        state.zone = '';
+        populateHunters();
+        render();
+      });
+      mapPills.appendChild(btn);
+    });
+  }
+  function populateHunters() {
+    var counts = hunterCounts(state.mapId);
+    hunterSelect.textContent = '';
+    var optAll = document.createElement('option');
+    optAll.value = '';
+    optAll.textContent = '全部监管（' + rowsForMap(state.mapId).length + ' 场）';
+    hunterSelect.appendChild(optAll);
+    counts.forEach(function (h) {
+      var opt = document.createElement('option');
+      opt.value = h.name;
+      opt.textContent = h.name + '（' + h.n + ' 场）';
+      hunterSelect.appendChild(opt);
+    });
+    hunterSelect.value = counts.some(function (h) { return h.name === state.hunter; }) ? state.hunter : '';
+    state.hunter = hunterSelect.value;
+  }
+  function renderHeatmap(zstats) {
+    var m = currentMap();
+    mapBoard.textContent = '';
+    mapBoard.style.aspectRatio = String(m.ratio || 1.2);
+    var maxP = 0;
+    zstats.zones.forEach(function (z) { if (z.p > maxP) maxP = z.p; });
+    zstats.zones.forEach(function (z) {
+      var pos = document.createElement('div');
+      pos.className = 'zone-pos';
+      pos.style.left = (z.x * 100).toFixed(4) + '%';
+      pos.style.top = (z.y * 100).toFixed(4) + '%';
+      pos.style.width = (z.w * 100).toFixed(4) + '%';
+      pos.style.height = (z.h * 100).toFixed(4) + '%';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'zone-cell' + (state.zone === z.gid ? ' selected' : '') + (z.p <= 0 ? ' zero' : '');
+      btn.setAttribute('data-zone', z.gid);
+      var t = maxP > 0 ? z.p / maxP : 0;
+      if (z.p > 0) {
+        btn.style.background = 'rgba(94,234,212,' + (0.07 + t * 0.48).toFixed(3) + ')';
+        btn.style.borderColor = 'rgba(94,234,212,' + (0.22 + t * 0.58).toFixed(3) + ')';
+      } else {
+        btn.style.background = 'rgba(148,163,184,.05)';
+        btn.style.borderColor = 'rgba(148,163,184,.18)';
+      }
+      btn.setAttribute('aria-label', z.gid + '区，' + (state.hunter ? '平滑概率 ' : '原始占比 ') + fmtPct(z.p) + '，' + z.count + ' 场' + (state.zone === z.gid ? '，已选中用于组合筛选' : ''));
+      btn.title = z.gid + '区：' + fmtPct(z.p) + '（' + z.count + ' 场' + (state.hunter ? '，全图原始 ' + fmtPct(z.raw) + ' / ' + z.countAll + ' 场' : '') + '）';
+      var no = document.createElement('span');
+      no.className = 'zone-no';
+      no.textContent = z.gid + '区';
+      var pct = document.createElement('span');
+      pct.className = 'zone-pct';
+      pct.textContent = fmtPct(z.p);
+      var n = document.createElement('span');
+      n.className = 'zone-n';
+      n.textContent = z.count + ' 场';
+      btn.appendChild(no); btn.appendChild(pct); btn.appendChild(n);
+      btn.addEventListener('click', function () {
+        state.zone = (state.zone === z.gid) ? '' : z.gid;
+        render();
+      });
+      pos.appendChild(btn);
+      mapBoard.appendChild(pos);
+    });
+    var sorted = zstats.zones.slice().sort(function (a, b) { return b.p - a.p || Number(a.gid) - Number(b.gid); });
+    topZones.textContent = '';
+    sorted.slice(0, 3).forEach(function (z, i) {
+      if (z.p <= 0) return;
+      var span = document.createElement('span');
+      span.className = 'top-zone';
+      span.appendChild(document.createTextNode((i === 0 ? '最常选 ' : i === 1 ? '其次 ' : '第三 ') + z.gid + '区 '));
+      var b = document.createElement('b');
+      b.textContent = fmtPct(z.p);
+      span.appendChild(b);
+      span.appendChild(document.createTextNode(' · ' + z.count + ' 场'));
+      topZones.appendChild(span);
+    });
+  }
+  function renderCombos(cstats) {
+    comboList.textContent = '';
+    comboList.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    cstats.combos.forEach(function (c, i) {
+      var row = document.createElement('div');
+      row.className = 'combo-row';
+      var rank = document.createElement('span');
+      rank.className = 'combo-rank';
+      rank.textContent = String(i + 1);
+      row.appendChild(rank);
+      var main = document.createElement('div');
+      main.className = 'combo-main';
+      var zones = document.createElement('div');
+      zones.className = 'combo-zones';
+      c.gids.forEach(function (g) {
+        var chip = document.createElement('span');
+        chip.className = 'zchip';
+        chip.textContent = g;
+        zones.appendChild(chip);
+      });
+      main.appendChild(zones);
+      var bar = document.createElement('div');
+      bar.className = 'combo-bar';
+      var fill = document.createElement('i');
+      fill.style.width = Math.max(1, Math.min(100, c.p * 100)).toFixed(1) + '%';
+      bar.appendChild(fill);
+      main.appendChild(bar);
+      row.appendChild(main);
+      var num = document.createElement('div');
+      num.className = 'combo-num';
+      var pct = document.createElement('span');
+      pct.className = 'combo-pct';
+      pct.textContent = fmtPct(c.p);
+      var n = document.createElement('span');
+      n.className = 'combo-n';
+      n.textContent = c.n + ' 场';
+      num.appendChild(pct); num.appendChild(n);
+      row.appendChild(num);
+      frag.appendChild(row);
+    });
+    comboList.appendChild(frag);
+    comboEmpty.classList.toggle('show', cstats.total === 0);
+    zoneResetBtn.hidden = !state.zone;
+    comboNote.className = 'combo-note';
+    if (cstats.total === 0) {
+      comboNote.textContent = '';
+    } else if (cstats.total < 5) {
+      comboNote.className = 'combo-note warn';
+      comboNote.textContent = '这个筛选只有 ' + cstats.total + ' 场，组合占比波动很大，只当线索，别当定论。';
+    } else {
+      comboNote.textContent = '共 ' + cstats.total + ' 场，' + cstats.unique + ' 种组合；这里只列前 ' + cstats.combos.length + ' 个。';
+    }
+  }
+  function render() {
+    var m = currentMap();
+    document.querySelectorAll('#mapPills [data-map]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-map') === String(state.mapId) ? 'true' : 'false');
+    });
+    hunterSelect.value = state.hunter;
+    var zstats = computeZoneStats(state.mapId, state.hunter);
+    var cstats = computeCombos(state.mapId, state.hunter, state.zone);
+    var label = m.name + ' · ' + (state.hunter || '全部监管') + (state.zone ? ' · 监管选 ' + state.zone + ' 区' : '');
+    viewTitle.textContent = '';
+    viewTitle.appendChild(document.createTextNode(label));
+    var sub = document.createElement('span');
+    sub.textContent = '本图 ' + zstats.nAll + ' 场';
+    viewTitle.appendChild(sub);
+    resultMeta.textContent = (state.hunter ? '该监管 ' + zstats.nSp + ' 场' : '全部监管样本') + (state.zone ? ' · 组合筛选 ' + cstats.total + ' 场' : '');
+    heatMode.textContent = state.hunter ? '平滑概率（α=6）' : '原始样本占比';
+    sampleNotice.classList.toggle('show', !!state.hunter && zstats.nSp > 0 && zstats.nSp < 20);
+    if (state.hunter && zstats.nSp > 0 && zstats.nSp < 20) {
+      sampleNotice.textContent = (zstats.nSp < 10 ? '小样本提醒：' : '样本仍偏少：') + state.hunter + ' 在' + m.name + '只有 ' + zstats.nSp + ' 场。热图百分比已经把该监管样本和全图先验平滑，仍只当线索，别当定论。';
+    } else if (state.hunter && zstats.nSp === 0) {
+      sampleNotice.classList.add('show');
+      sampleNotice.textContent = '该监管在本图没有样本。';
+    }
+    renderHeatmap(zstats);
+    boardHint.textContent = state.hunter
+      ? '平滑概率：该监管 ' + zstats.nSp + ' 场与全图 ' + zstats.nAll + ' 场先验按 α=6 融合；格内小字是该监管的原始场次。点格子筛选右侧求生组合。'
+      : '原始占比：本图 ' + zstats.nAll + ' 场全部监管样本；格内小字是场次。点格子只看“监管选该区”时的求生组合。';
+    comboSub.textContent = m.name + ' · ' + (state.hunter || '全部监管') + (state.zone ? ' · 监管选 ' + state.zone + ' 区' : '') + ' · ' + cstats.total + ' 场';
+    renderCombos(cstats);
+  }
+
+  hunterSelect.addEventListener('change', function () {
+    state.hunter = hunterSelect.value;
+    state.zone = '';
+    render();
+  });
+  zoneResetBtn.addEventListener('click', function () {
+    state.zone = '';
+    render();
+  });
+  resetBtn.addEventListener('click', function () {
+    state.mapId = MAPS.length ? MAPS[0].id : 0;
+    state.hunter = '';
+    state.zone = '';
+    populateHunters();
+    render();
+  });
+
+  $('stripRows').textContent = String(ROWS.length);
+  $('stripHunters').textContent = String(new Set(ROWS.map(function (r) { return r[1]; })).size);
+  buildMapPills();
+  populateHunters();
+  render();
+})();
+</script>
+</body>
+</html>
