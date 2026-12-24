@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f0c09">
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../assets/id5-decor.css">
 <script src="../theme.js"></script>
 <title>第五人格 · 场外工具与数据 · 先算再玩</title>
 <meta name="description" content="先算再玩的第五人格栏目：抽珍宝、推理之径、角色卡、技能数值、区选概率、本机 HUD 等场外工具，以及机制与数据笔记。只做场外计算与复盘。">
@@ -95,8 +96,10 @@
     .sec-head{gap:4px 16px}
   }
 </style>
+<meta name="robots" content="index, follow, noai, noimageai">
+<link rel="license" href="../license.html">
 </head>
-<body>
+<body class="id5-page id5-hub">
 <header>
   <div class="wrap nav">
     <a class="brand" href="../index.html">
@@ -115,13 +118,70 @@
 
 <main class="wrap">
   <p class="crumb"><a href="../index.html">首页</a> / 第五人格</p>
-  <span class="kicker">第五人格 · 场外工具与数据</span>
-  <h1>先算清楚，再进庄园。</h1>
-  <p class="lead">这里把第五人格里能摊开算的东西整理成场外工具：抽珍宝、推理之径、角色卡、技能数值、区选概率，还有本机 HUD 连接。只做场外计算、数据整理和复盘，不碰游戏客户端，不读内存，也不提供外挂或自动操作。</p>
-  <div class="hub-actions">
-    <a class="btn primary" href="#calc">场外计算工具</a>
-    <a class="btn ghost" href="#notes">机制与数据笔记</a>
-    <a class="btn ghost" href="../ctf/index.html">CTF / 网络安全 →</a>
+  <div class="id5-hero">
+    <div class="id5-hero-copy">
+      <span class="kicker">第五人格 · 场外工具与数据</span>
+      <h1>先算清楚，再进庄园。</h1>
+      <p class="lead">这里把第五人格里能摊开算的东西整理成场外工具：抽珍宝、推理之径、角色卡、技能数值、区选概率，还有本机 HUD 连接。只做场外计算、数据整理和复盘，不碰游戏客户端，不读内存，也不提供外挂或自动操作。</p>
+      <div class="hub-actions">
+        <a class="btn primary" href="#calc">场外计算工具</a>
+        <a class="btn ghost" href="#notes">机制与数据笔记</a>
+        <a class="btn ghost" href="../ctf/index.html">CTF / 网络安全 →</a>
+      </div>
+    </div>
+    <div class="id5-hero-art" aria-hidden="true">
+      <svg class="id5-art" viewBox="0 0 340 320">
+        <circle cx="170" cy="156" r="138" class="a-halo"/>
+        <circle cx="170" cy="156" r="126" class="a-fine" stroke-dasharray="2 9"/>
+        <g transform="rotate(-16 104 166)">
+          <rect x="64" y="72" width="84" height="146" rx="8" class="a-card"/>
+          <rect x="72" y="80" width="68" height="130" rx="4" class="a-fine"/>
+          <path d="M106 102l17 28-17 28-17-28z" class="a-fine"/>
+          <circle cx="106" cy="130" r="6" class="a-fine"/>
+        </g>
+        <g transform="rotate(15 236 166)">
+          <rect x="192" y="68" width="84" height="146" rx="8" class="a-card"/>
+          <rect x="200" y="76" width="68" height="130" rx="4" class="a-fine"/>
+          <path d="M234 96l19 25-19 25-19-25z" class="a-fine"/>
+          <path d="M234 108v26M221 121h26" class="a-fine"/>
+        </g>
+        <ellipse cx="170" cy="156" rx="82" ry="108" class="a-card" fill-opacity=".62"/>
+        <ellipse cx="170" cy="156" rx="72" ry="96" class="a-line"/>
+        <ellipse cx="170" cy="156" rx="60" ry="82" class="a-fine"/>
+        <g class="a-fill">
+          <circle cx="170" cy="44" r="2.8"/><circle cx="170" cy="268" r="2.8"/>
+          <circle cx="84" cy="156" r="2.2"/><circle cx="256" cy="156" r="2.2"/>
+        </g>
+        <circle cx="170" cy="136" r="15" class="a-line"/>
+        <path d="M162 147l-7 40h30l-7-40" class="a-line"/>
+        <path d="M170 190v24" class="a-fine"/>
+        <g transform="translate(170 250)">
+          <circle r="21" class="a-line"/>
+          <circle r="8" class="a-line"/>
+          <path d="M0-30v9M0 21v9M-30 0h9M21 0h9M-21-21l7 7M14 14l7 7M21-21l-7 7M-14 14l-7 7" class="a-line"/>
+          <circle r="3" class="a-fill"/>
+        </g>
+        <path d="M66 52l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" class="a-soft"/>
+        <path d="M276 58l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="a-fine"/>
+        <path d="M282 226l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" class="a-soft"/>
+        <g class="a-fine">
+          <path d="M52 258c16-8 24-22 26-38"/>
+          <path d="M64 246c-10-2-16-8-18-16 10 0 17 5 20 13"/>
+          <path d="M70 236c10-3 17-9 20-18-9 1-16 6-20 13"/>
+          <circle cx="46" cy="258" r="9"/>
+          <path d="M46 250c4 3 4 8 0 12-4-4-4-9 0-12z"/>
+        </g>
+        <path d="M102 296h136" class="a-fine"/>
+        <path d="M170 288l8 8-8 8-8-8z" class="a-fill"/>
+      </svg>
+      <span class="id5-art-ribbon">庄园手记</span>
+    </div>
+  </div>
+  <div class="id5-marquee" aria-label="庄园小物装饰">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>密码机 · 齿轮</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4.6 6.5L12 21 7.4 9.5z"/><path d="M7.4 9.5h9.2M12 3v18"/></svg>珍宝 · 星芒</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="9" height="14" rx="1.5" transform="rotate(-8 8.5 11)"/><rect x="10" y="5" width="9" height="14" rx="1.5" transform="rotate(8 14.5 12)"/><path d="M14 10l2 3-2 3-2-3z"/></svg>角色卡 · 牌面</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M12 13l3 2M10 4h4M12 4v2M8 21h8"/></svg>推理之径 · 怀表</span>
   </div>
 
   <section id="calc">
@@ -132,36 +192,42 @@
     <div class="grid">
       <a class="card tool" href="treasure.html">
         <span class="tag live">第五人格 / 工具</span>
+        <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7l9 13-9 21-9-21z"/><path d="M6 20h36M15 20l9 21 9-21M24 7v34"/></svg>
         <h3>抽珍宝概率估算</h3>
         <p>按当前保底与预算，算出货概率和期望花费；200 / 250 抽保底与官方锚点都写在页面里。</p>
         <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
       </a>
       <a class="card tool" href="dice.html">
         <span class="tag live">第五人格 / 工具</span>
+        <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="14"/><path d="M24 26V16M24 26l7 4M20 9h8M24 9v3M17 40h14M24 40v3"/></svg>
         <h3>推理之径步数估算</h3>
         <p>按每日签到、三胜、月卡和二十面骰，估算赛季结束前能不能走到目标格。</p>
         <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
       </a>
       <a class="card tool" href="characters.html">
         <span class="tag live">第五人格 / 工具</span>
+        <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="20" height="29" rx="3" transform="rotate(-8 20 24)"/><rect x="18" y="11" width="20" height="29" rx="3" transform="rotate(8 28 25)"/><path d="M28 21l5 7-5 7-5-7z"/></svg>
         <h3>角色卡随机抽取</h3>
         <p>90 个角色，求生者 / 监管者分池，支持锁定、排除；抽取历史只存在浏览器本机。</p>
         <div class="tool-foot"><span>网页抽卡 · 90 角色</span><span>打开 →</span></div>
       </a>
       <a class="card tool" href="skills.html">
         <span class="tag live">第五人格 / 工具</span>
+        <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11c6-1 11 0 16 4 5-4 10-5 16-4v24c-6-1-11 0-16 4-5-4-10-5-16-4z"/><path d="M24 15v24M13 18c3 0 6 1 8 3M13 24c3 0 6 1 8 3M35 18c-3 0-6 1-8 3M35 24c-3 0-6 1-8 3"/></svg>
         <h3>技能与机制数值查询</h3>
         <p>293 条技能、CD、开局冷却与基础机制数值，带来源链接、置信度和冲突口径。</p>
         <div class="tool-foot"><span>网页查询 · 293 条</span><span>打开 →</span></div>
       </a>
       <a class="card tool" href="zone.html">
         <span class="tag live">第五人格 / 工具</span>
+        <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6"/><path d="M31 17l-4 10-10 4 4-10z"/></svg>
         <h3>区选概率查询</h3>
         <p>1311 场公开样本、9 张排位图：监管区选热图与求生 4 人常见组合，小样本会提醒。</p>
         <div class="tool-foot"><span>网页查询 · 非官方样本</span><span>打开 →</span></div>
       </a>
       <a class="card tool" href="hud.html">
         <span class="tag live">第五人格 / 工具</span>
+        <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="24" rx="4"/><path d="M12 35l-3 6M36 35l3 6M17 23c4-5 10-5 14 0-4 5-10 5-14 0z"/><circle cx="24" cy="23" r="3"/></svg>
         <h3>本机 HUD 连接</h3>
         <p>连接 127.0.0.1:8765，查看识屏和对局录屏状态，点一下开始或停止录屏；令牌只存本机。</p>
         <div class="tool-foot"><span>本地连接 · 需 HUD 运行</span><span>打开 →</span></div>
@@ -203,11 +269,12 @@
   </section>
 
   <div class="cta"><p>工具和笔记都只是场外辅助，判断还是以对局和官方口径为准。</p><a href="../index.html">回首页</a></div>
+  <p class="id5-source-note">页面装饰为原创 SVG 与 CSS，不使用《第五人格》官方美术素材；《第五人格》名称、商标与游戏美术归网易及权利方所有。查看 <a href="../license.html">使用许可</a>。</p>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 先算再玩 · 作者：欧阳</span>
+    <span>© 2026 先算再玩 · 作者：欧阳 · <a href="../license.html" style="color:var(--accent)">非商业 · 禁止 AI</a></span>
     <span>托管于 GitHub Pages · 不采集数据 · <a href="../support.html" style="color:var(--accent)">支持我</a></span>
   </div>
 </footer>

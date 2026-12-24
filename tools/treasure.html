@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f0c09">
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../assets/id5-decor.css">
 <script src="../theme.js"></script>
 <title>第五人格抽珍宝概率计算器 · 先算再玩</title>
 <meta name="description" content="第五人格抽珍宝概率估算：输入已抽次数与预算抽数，算距离保底、回声花费与出货概率。只用浏览器计算，不上传数据。">
@@ -114,8 +115,10 @@
     .stats{grid-template-columns:1fr 1fr}
   }
 </style>
+<meta name="robots" content="index, follow, noai, noimageai">
+<link rel="license" href="../license.html">
 </head>
-<body>
+<body class="id5-page id5-treasure">
 <header>
   <div class="wrap nav">
     <a class="brand" href="../index.html">
@@ -134,9 +137,34 @@
 
 <main class="wrap">
   <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">第五人格</a> / 第五人格抽珍宝概率</p>
-  <span class="kicker">第五人格 · 概率工具</span>
-  <h1>抽之前，先算这一笔。</h1>
-  <p class="lead">输入你已经垫了多少抽、准备再抽多少抽，算出距离保底、花费和出货概率。只用浏览器计算，不上传数据。</p>
+  <div class="id5-hero">
+    <div class="id5-hero-copy">
+      <span class="kicker">第五人格 · 概率工具</span>
+      <h1>抽之前，先算这一笔。</h1>
+      <p class="lead">输入你已经垫了多少抽、准备再抽多少抽，算出距离保底、花费和出货概率。只用浏览器计算，不上传数据。</p>
+    </div>
+    <div class="id5-hero-art id5-hero-art--small" aria-hidden="true">
+      <svg class="id5-art" viewBox="0 0 240 220">
+        <circle cx="120" cy="110" r="96" class="a-halo"/>
+        <circle cx="120" cy="110" r="86" class="a-fine" stroke-dasharray="2 8"/>
+        <path d="M120 18l7 19 20 1-15 12 5 20-17-11-17 11 5-20-15-12 20-1z" class="a-soft"/>
+        <path d="M60 98c16-21 43-33 60-33s44 12 60 33" class="a-line"/>
+        <rect x="52" y="104" width="136" height="76" rx="10" class="a-card"/>
+        <path d="M52 116c20-32 57-42 68-42s48 10 68 42" class="a-card"/>
+        <path d="M52 116h136M67 141h106M67 162h106" class="a-fine"/>
+        <rect x="104" y="111" width="32" height="34" rx="5" class="a-line"/>
+        <circle cx="120" cy="124" r="4.5" class="a-fill"/>
+        <path d="M120 128v9" class="a-line"/>
+        <path d="M120 46v22M64 70l12 9M176 70l-12 9" class="a-fine"/>
+        <circle cx="120" cy="40" r="3" class="a-fill"/>
+        <circle cx="60" cy="67" r="2.5" class="a-fill"/>
+        <circle cx="180" cy="67" r="2.5" class="a-fill"/>
+        <path d="M38 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="a-fine"/>
+        <path d="M202 142l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" class="a-fine"/>
+      </svg>
+      <span class="id5-art-ribbon">精华 · 手记</span>
+    </div>
+  </div>
 
   <div class="layout">
     <section class="card" aria-label="输入">
@@ -176,7 +204,7 @@
       <p class="note warn">这是场外估算，不是官方逐抽概率表；抽卡量力而行，别拿生活费赌概率。</p>
     </section>
 
-    <section class="card" aria-label="计算结果" aria-live="polite">
+    <section class="card id5-frame" aria-label="计算结果" aria-live="polite">
       <h2>计算结果</h2>
       <div class="result-top">
         <div class="prob" id="probBig">25%</div>
@@ -211,7 +239,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 先算再玩 · 作者：欧阳 · 免费使用</span>
+    <span>© 2026 先算再玩 · 作者：欧阳 · <a href="../license.html" style="color:var(--accent)">非商业 · 禁止 AI</a></span>
     <span>纯前端计算 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a> · <a href="../support.html" style="color:var(--accent)">支持我</a></span>
   </div>
 </footer>

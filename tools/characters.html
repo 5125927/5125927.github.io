@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f0c09">
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../assets/id5-decor.css">
 <script src="../theme.js"></script>
 <title>第五人格角色卡抽取 · 先算再玩</title>
 <meta name="description" content="第五人格角色卡随机抽取：全角色 90 人，支持求生者/监管者筛选、抽 1 张或 4 张、锁定、排除和本机抽取历史。纯前端，不读游戏客户端。">
@@ -144,8 +145,10 @@
     .char-card{min-height:0}
   }
 </style>
+<meta name="robots" content="index, follow, noai, noimageai">
+<link rel="license" href="../license.html">
 </head>
-<body>
+<body class="id5-page id5-characters">
 <header>
   <div class="wrap nav">
     <a class="brand" href="../index.html">
@@ -164,9 +167,35 @@
 
 <main class="wrap">
   <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">第五人格</a> / 第五人格角色卡抽取</p>
-  <span class="kicker">第五人格 · 角色卡</span>
-  <h1>今天，抽到谁？</h1>
-  <p class="lead">从 90 个角色里随机抽 1 张或 4 张。支持求生者/监管者分池、锁定、排除，以及只存在本机浏览器的抽取历史。</p>
+  <div class="id5-hero">
+    <div class="id5-hero-copy">
+      <span class="kicker">第五人格 · 角色卡</span>
+      <h1>今天，抽到谁？</h1>
+      <p class="lead">从 90 个角色里随机抽 1 张或 4 张。支持求生者/监管者分池、锁定、排除，以及只存在本机浏览器的抽取历史。</p>
+    </div>
+    <div class="id5-hero-art id5-hero-art--small" aria-hidden="true">
+      <svg class="id5-art" viewBox="0 0 240 220">
+        <circle cx="120" cy="110" r="96" class="a-halo"/>
+        <circle cx="120" cy="110" r="86" class="a-fine" stroke-dasharray="2 8"/>
+        <g transform="rotate(-13 88 112)">
+          <rect x="42" y="38" width="88" height="144" rx="10" class="a-card"/>
+          <rect x="51" y="47" width="70" height="126" rx="5" class="a-fine"/>
+          <path d="M86 74l20 29-20 29-20-29z" class="a-soft"/>
+          <circle cx="86" cy="103" r="7" class="a-fine"/>
+        </g>
+        <g transform="rotate(12 154 108)">
+          <rect x="112" y="44" width="88" height="144" rx="10" class="a-card"/>
+          <rect x="121" y="53" width="70" height="126" rx="5" class="a-fine"/>
+          <path d="M156 68l22 29-22 29-22-29z" class="a-line"/>
+          <path d="M156 82v30M141 97h30" class="a-fine"/>
+        </g>
+        <path d="M120 20l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" class="a-fill"/>
+        <path d="M34 176l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" class="a-fine"/>
+        <path d="M204 42l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="a-fine"/>
+      </svg>
+      <span class="id5-art-ribbon">角色 · 牌面</span>
+    </div>
+  </div>
 
   <div class="layout">
     <section class="card" aria-label="抽取设置">
@@ -211,7 +240,7 @@
       <p class="note warn">只做随机选角，不代表强度排行；不读游戏客户端，不碰内存，不做自动操作。</p>
     </section>
 
-    <section class="card" aria-label="抽取结果" aria-live="polite">
+    <section class="card id5-frame" aria-label="抽取结果" aria-live="polite">
       <div class="result-head">
         <h2>抽取结果</h2>
         <button type="button" class="link-btn" id="copyBtn" hidden>复制结果</button>
@@ -235,14 +264,14 @@
       <li>角色池共 90 人：求生者 54 人、监管者 36 人；整理自 <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI</a> 角色页，抓取版本 S46（2026-12-23）。</li>
       <li>角色名、外在特质和基础数值仅作场外查询；具体以游戏内当前版本为准。技能与 CD 细节见 <a href="skills.html">技能与机制查询</a>。</li>
       <li>抽取历史只写入当前浏览器的 localStorage，不上传；关掉“记录抽取历史”后不再新增记录，已有记录可手动清空。</li>
-      <li>站点不读取游戏客户端、不读内存、不提供外挂和自动脚本。源码开源在 <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a>。</li>
+      <li>站点不读取游戏客户端、不读内存、不提供外挂和自动脚本。源码公开在 <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a>（非商业 · 禁止 AI 许可）。</li>
     </ul>
   </details>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 先算再玩 · 作者：欧阳 · 免费使用</span>
+    <span>© 2026 先算再玩 · 作者：欧阳 · <a href="../license.html" style="color:var(--accent)">非商业 · 禁止 AI</a></span>
     <span>纯前端计算 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a> · <a href="../support.html" style="color:var(--accent)">支持我</a></span>
   </div>
 </footer>

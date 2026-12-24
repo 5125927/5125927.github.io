@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f0c09">
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../assets/id5-decor.css">
 <script src="../theme.js"></script>
 <title>第五人格区选概率查询 · 先算再玩</title>
-<meta name="description" content="第五人格区选概率查询：1311 场公开样本、9 张排位图，按地图和监管者查看监管区选热图与求生 4 人区选组合。纯前端、免费开源、非官方数据。">
+<meta name="description" content="第五人格区选概率查询：1311 场公开样本、9 张排位图，按地图和监管者查看监管区选热图与求生 4 人区选组合。纯前端、非商业许可、非官方数据。">
 <meta property="og:title" content="第五人格区选概率查询 · 先算再玩">
 <meta property="og:description" content="1311 场公开样本覆盖 9 张排位图，监管区选热图 + 求生 4 人组合一页查。">
 <meta property="og:type" content="website">
@@ -170,8 +171,10 @@
     .zone-n{font-size:9px; margin-top:0}
   }
 </style>
+<meta name="robots" content="index, follow, noai, noimageai">
+<link rel="license" href="../license.html">
 </head>
-<body>
+<body class="id5-page">
 <header>
   <div class="wrap nav">
     <a class="brand" href="../index.html">
@@ -199,7 +202,7 @@
     <span class="stat-pill"><b>39</b> 个 CSV</span>
     <span class="stat-pill"><b>9</b> 张排位图</span>
     <span class="stat-pill"><b id="stripHunters">35</b> 位监管</span>
-    <span class="stat-pill">纯前端 · 免费开源</span>
+    <span class="stat-pill">纯前端 · 非商业许可</span>
     <span class="stat-pill">非官方数据</span>
   </div>
 
@@ -275,14 +278,14 @@
       <li><span class="formula">p = n/(n+6) × p该监管 + 6/(n+6) × p全图</span>；格内小字与右侧组合里的场次都是原始场次。</li>
       <li>求生组合按 4 个区号排序去重后统计频次，只展示前 8 个组合；组合百分比分母是该筛选下的总场次。</li>
       <li>数据局限：公开视频样本存在选择偏差，不等于官方全部对局；单个监管、单个区选下的样本量往往很小，波动大，只适合作场外参考。数据整理于 2026-12-24，具体以游戏内当前版本为准。</li>
-      <li>页面纯前端运行、不采集数据；源码在 <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a>，MIT 协议。</li>
+      <li>页面纯前端运行、不采集数据；源码在 <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a>，采用非商业 · 禁止 AI 源可见许可。</li>
     </ul>
   </details>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 先算再玩 · 作者：欧阳 · 免费使用</span>
+    <span>© 2026 先算再玩 · 作者：欧阳 · <a href="../license.html" style="color:var(--accent)">非商业 · 禁止 AI</a></span>
     <span>纯前端计算 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a> · <a href="../support.html" style="color:var(--accent)">支持我</a></span>
   </div>
 </footer>

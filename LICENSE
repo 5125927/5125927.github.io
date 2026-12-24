@@ -1,21 +1,66 @@
-MIT License
+先算再玩 · 非商业 · 禁止 AI 许可 1.0
+XIANSUAN ZAIWAN Source-Available Noncommercial No-AI License 1.0
 
-Copyright (c) 2026 欧阳 (5125927)
+Copyright (c) 2026 欧阳 (5125927). All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+重要提示：本许可限制商业使用与 AI 使用，不属于 OSI 认可的开源许可证，也不是自由软件许可证。本仓库公开可见，仅表示源码可查看（source-available），不代表可以自由商用、再发布或用于 AI。作者保留全部未明示授予的权利。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+一、定义
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. “本站”指本仓库中的页面、样式、脚本、数据、文章、文档、图片、SVG 装饰及其他由作者创作的内容。
+2. “商业使用”包括但不限于：销售、出租、付费下载、付费课程/社群/专栏使用、广告或赞助变现、商业引流、企业或机构内部部署、SaaS/托管服务、代运营、打包进商品或服务，以及其他以直接或间接取得经济利益为目的的使用。
+3. “AI 使用”包括但不限于：将本站内容用于人工智能或机器学习系统的抓取、收集、数据挖掘、预训练、训练、微调、继续训练、对齐、强化学习、蒸馏、评估、基准测试、数据集或语料库构建、向量数据库/嵌入/RAG/知识库构建、自动摘要洗稿、批量改写、翻译搬运，或生成替代性文章、页面、工具与数据集。
+
+二、有限许可
+
+在遵守本许可全部条件的前提下，作者允许自然人出于个人、非商业的学习与研究目的：
+1. 通过浏览器访问本站页面；
+2. 在本地克隆或下载本仓库副本，用于个人非商业阅读、学习与测试；
+3. 在注明“先算再玩 · 欧阳”及原文链接的前提下，简短引用少量原文并附上评论。
+
+上述许可为非排他、不可转让、可终止的有限许可，不是开源许可。超出上述范围的使用，须事先取得作者书面授权。
+
+三、保留作者全部商业权利
+
+作者保留本站的全部著作权、商业开发权和商业授权权。未经作者事先书面同意，任何个人或组织不得对本站进行商业使用。作者本人对本站的创作与使用不受本许可限制。
+
+四、禁止 AI 使用
+
+未经作者事先书面同意，任何个人或组织不得以任何形式将本站全部或部分内容用于 AI 使用，无论该使用是商业还是非商业、模型是开源还是闭源、部署在本地还是云端。具体禁止：
+1. 使用爬虫、机器人、自动化脚本或第三方接口抓取、批量下载、镜像本站内容，用于 AI 使用；
+2. 将本站内容纳入任何 AI/ML 训练集、语料库、数据集、向量库、知识库、检索增强生成（RAG）系统或模型评测集；
+3. 使用 AI 工具对本站内容进行批量改写、洗稿、拼接、翻译、扩写并发布，或制作替代性页面、工具、课程与内容产品；
+4. 向任何第三方提供本站内容，用于上述用途。
+
+常规搜索引擎为建立索引和向用户展示搜索摘要所需的正常抓取不在此限；但不得将因此获得的内容用于训练、微调或生成式 AI 检索。作者已在 robots.txt 与页面 meta 中声明拒绝主流 AI 爬虫；这些声明是许可条款的辅助表达，不改变本许可的约束力。
+
+五、禁止的再发布行为
+
+未经作者事先书面同意，不得：
+1. 公开部署、镜像本站或其中实质部分；
+2. 再分发、出售、转许可、出租源码或打包派生作品；
+3. 删除、遮盖或修改作者署名、版权声明、本许可文本或来源链接；
+4. 以任何方式暗示本站获得《第五人格》官方、网易或任何第三方的认可、赞助或授权。
+
+六、第三方内容与游戏权利
+
+1. 《第五人格》的名称、商标、角色、游戏美术、游戏内文本与官方数据等，归网易及其关联公司或原权利人所有。本站是非官方、粉丝向的场外工具与个人笔记，不使用官方原版美术素材；页面中的庄园风装饰为作者原创的 SVG/CSS 图形，仅用于营造复古手记氛围。
+2. 站外链接、第三方项目与第三方数据归其各自权利人，按其各自许可使用。本站引用的事实、链接与公开数据不改变其原始权利归属；如需商业使用第三方内容，请自行核实授权。
+3. 本站没有引入第三方字体、统计脚本或广告脚本；如后续引入任何第三方素材，将在相关文件或页面单独注明许可与署名。
+
+七、旧版本说明
+
+在本许可发布之前已公开的版本（包括 Git 提交 ce640df 及更早版本）按当时随附的 MIT License 发布。已依 MIT License 授予的权利不可撤回，本许可仅适用于当前版本及后续版本。
+
+八、终止与免责
+
+1. 违反本许可的任何使用行为均自动终止相应许可；是否恢复须由作者以书面形式决定。
+2. 本站按“现状”提供，不附带任何明示或默示的担保。在适用法律允许的最大范围内，作者不对因使用本站内容产生的任何损失承担责任。
+3. 本许可为作者自行拟定的许可条款，不构成法律意见；涉及具体商业合作、维权或跨境使用时，请咨询执业律师。
+
+九、联系与授权
+
+商业授权、转载许可、内容合作或其他例外使用，请通过 GitHub 联系作者：
+https://github.com/5125927
+
+完整条款以仓库根目录 LICENSE 文件为准；站内中文说明见 license.html。

@@ -17,7 +17,8 @@
 - `ctf/why-ctf-notes.html`：栏目说明（为什么按比赛写、公开边界、哪些题不发）
 - `ctf/resources.html`：CTF 资源推荐（练题平台 / 学习知识库 / 常用工具 / 公开 Writeup 与归档，含冀信杯 2024 公开复盘外链；站外链接）
 - `ctf/ctf.css`：CTF 栏目样式（复用全站主题变量，无硬编码配色）
-- `tools/index.html`：第五人格 Hub（场外计算工具 6 个 + 机制与数据笔记 4 篇；顶部导航「第五人格」入口）
+- `tools/index.html`：第五人格 Hub（场外计算工具 6 个 + 机制与数据笔记 4 篇；顶部导航「第五人格」入口；含原创庄园手记装饰与 6 个工具徽记）
+- `assets/id5-decor.css`：第五人格栏目原创装饰样式（全部手写 SVG/CSS，不使用官方美术；含页底齿轮水印、工具卡角标、角色卡牌面纹、珍宝与角色页主视觉）
 - `tools/treasure.html`：第五人格抽珍宝概率估算（200 / 250 抽保底、回声花费、出货概率）
 - `tools/calc-treasure.js`：抽珍宝计算逻辑（可独立测试）
 - `tools/dice.html`：第五人格推理之径步数估算（每日签到 / 三胜 / 月卡 / 二十面骰）
@@ -31,15 +32,16 @@
 - `blog/blog.css`：博客列表与文章共用样式（纯本地 CSS，无外部依赖）
 - `theme.css`：全站配色变量与主题切换控件样式（暖墨黑暗色 / 暖宣纸亮色）
 - `theme.js`：三模式主题切换（自动跟随系统 / 白天 / 黑夜），在 `<head>` 同步加载避免闪烁
-- `support.html`：支持我页面（免费支持已开放，B 站充电 / 爱发电打赏入口待开通；不放收款码）
 - `404.html`：GitHub Pages 自定义 404 页（根路径引用主题资源与首页）
-- `robots.txt` / `sitemap.xml`：搜索引擎抓取与 21 个页面站点地图
+- `robots.txt` / `sitemap.xml`：搜索引擎抓取与 22 个页面站点地图；robots.txt 另显式拒绝主流 AI 爬虫
 - `data/characters.json` / `data/characters.js`：90 个角色的静态数据与浏览器包装
 - `data/mechanics.json` / `data/mechanics.js`：293 条技能与机制数值的静态数据与浏览器包装
 - `data/zones.json` / `data/zones.js`：1311 场匿名区选样本（仅地图、监管名、监管区号、4 个求生区号）
 - `assets/avatar/`：第二版头像「算字骰子」派生图（`avatar-1024.jpg` / `avatar-512.jpg`、`avatar-180.png`、`avatar-64.png`、`avatar-32.png`）
 - `docs/先算再玩-社交资料包.md`：B 站简介、账号名候选与爱发电文案草稿，注册/开通时直接取用
-- `LICENSE`：MIT 协议
+- `support.html`：支持我页面（公开访问，免费支持已开放，B 站充电 / 爱发电打赏入口待开通；不放收款码）
+- `license.html`：中文版使用许可说明（非商业 · 禁止 AI；保留作者全部商用权利）
+- `LICENSE`：先算再玩 · 非商业 · 禁止 AI 源可见许可 1.0（不是 OSI 开源协议；旧版 MIT 不撤回）
 - `.nojekyll`：告诉 GitHub Pages 不要走 Jekyll
 - `README.md`：本文件
 
@@ -74,7 +76,7 @@ git push -u origin main
 
 - 第二版头像定为「算字骰子」（暖墨黑底 + 琥珀金「算」字与骰子），源图 2048×2048；站点派生图放 `assets/avatar/`。
 - `avatar-1024.jpg` / `avatar-512.jpg`：高清头像与分享图；`avatar-180.png`：`apple-touch-icon`；`avatar-64.png` / `avatar-32.png`：页头 mark 与 favicon。
-- 全站 22 个 HTML 已统一接文件型 favicon 与 `apple-touch-icon`；21 个公开页补 `og:image` / `twitter:image`（绝对地址 `https://5125927.github.io/assets/avatar/avatar-1024.jpg`），404 也保留 `og:image` 作为兜底。
+- 全站 23 个 HTML 已统一接文件型 favicon 与 `apple-touch-icon`；22 个公开页补 `og:image` / `twitter:image`（绝对地址 `https://5125927.github.io/assets/avatar/avatar-1024.jpg`），404 也保留 `og:image` 作为兜底。
 - 页头品牌 mark 由文字「算」改成头像图；`theme.css` 统一 `.mark img` 的填充与圆角规则，三模式主题与 390px 移动端头部布局已复验。
 
 ## 免费路线与支持我
@@ -82,15 +84,34 @@ git push -u origin main
 - 当前不买独立域名，站点统一使用免费地址 <https://5125927.github.io/>（GitHub Pages 托管、HTTPS、仓库均 0 元）。
 - 免费支持入口已上线在 `support.html`：分享给朋友、GitHub Star、关注「先算再玩」；全站页脚和首页关于区都有「支持我」链接。
 - B 站充电 / 爱发电打赏入口暂未开通，页面上明确标注「暂未开通」；以后只加平台官方外链按钮，不放收款码、不接私下转账。
-- 每个页面已补 `canonical`、`og:url`、`og:site_name`、`og:locale` 与 `twitter:card`；本轮又补了 `og:image` / `twitter:image`、`apple-touch-icon` 与文件型 favicon；`sitemap.xml` 收录首页、第五人格 Hub、6 个工具页、7 个博客页、CTF 栏目 5 页与支持页共 21 个 URL。
+- 每个页面已补 `canonical`、`og:url`、`og:site_name`、`og:locale` 与 `twitter:card`；本轮又补了 `og:image` / `twitter:image`、`apple-touch-icon` 与文件型 favicon；`sitemap.xml` 收录首页、第五人格 Hub、6 个工具页、7 个博客页、CTF 栏目 5 页、支持页与许可页共 22 个 URL。
 
 ## 信息架构（两大主线）
 
-- 顶部导航全站 22 页统一为「第五人格」→ `tools/index.html`、「CTF 笔记」→ CTF 栏目、「博客」→ 博客列表；主题切换与 GitHub 入口保持原样。
+- 顶部导航全站 23 页统一为「第五人格」→ `tools/index.html`、「CTF 笔记」→ CTF 栏目、「博客」→ 博客列表；主题切换与 GitHub 入口保持原样。
 - 首页两大主线明确为「第五人格 · 场外工具与数据」与「CTF / 网络安全 · 按比赛归档」；卡片标签固定为「第五人格 / 工具」「CTF Writeup」「站外资源」「栏目说明」；原博客区降为「更多记录」次级入口。
 - `tools/index.html` 第五人格 Hub 分两组：场外计算工具（抽珍宝、推理之径、角色卡、技能数值、区选概率、本机 HUD）与机制与数据笔记（角色技能、抽珍宝保底、区选概率、HUD 连接 4 篇）。
 - `ctf/index.html` 保留按比赛归档顺序，新增「按方向找」锚点索引：Misc、Web、应急响应、流量分析、IoT / 固件、Crypto、Pwn、Reverse；每条链接标注总决赛 `c` 或选拔赛 `q`。
 - `blog/index.html` 按「第五人格」（4 篇）与「站点与工具」（2 篇）分组。
+
+## 第五人格栏目装饰（原创）
+
+- 全部图形为手写 SVG/CSS，不使用《第五人格》官方原图、角色立绘或珍宝素材；相关名称与游戏美术归网易及权利方所有。
+- `tools/index.html`：首屏加入庄园手记主视觉（椭圆镜框、钥匙孔、齿轮、纸牌、玫瑰）、四枚「庄园小物」标签与六个工具卡徽记。
+- `tools/treasure.html`：首屏加入原创珍宝匣与星芒徽记，结果卡加四角线框；`tools/characters.html`：首屏加入双牌面徽记，角色卡加入牌背纹与宋体角色名。
+- `tools/dice.html`、`skills.html`、`zone.html`、`hud.html` 共用固定齿轮水印、标题星饰与统一底纹；全部装饰跟随三模式主题变量。
+- 装饰说明写在 `tools/index.html` 底部与 `license.html`，避免被误认为官方素材或官方合作。
+
+## 使用许可（非开源，保留商用权并禁止 AI）
+
+- 当前版本采用「先算再玩 · 非商业 · 禁止 AI 源可见许可 1.0」，`LICENSE` 是完整条款，`license.html` 是中文说明页。
+- **不是 OSI 开源协议**：限制商业使用和 AI 使用，因此只能算 source-available（源码可查看），不能对外称“开源”。
+- 作者保留全部商业权利：别人收费、广告/赞助、付费社群/课程、企业部署、SaaS、代运营、打包售卖等，都必须事先取得作者书面授权。
+- 非商业个人使用仅允许浏览、个人学习与本地测试；公开镜像部署、再分发、去署名均禁止。
+- 禁止 AI 使用：抓取、预训练、训练、微调、蒸馏、评测、数据集/语料/向量库、RAG/知识库、AI 洗稿/批量改写/翻译搬运，商业与非商业一律适用。
+- 辅助措施：全站 23 个 HTML 加 `robots` meta 的 `noai, noimageai` 与 `rel="license"`；`robots.txt` 保留普通搜索引擎收录，同时明确 Disallow GPTBot、ClaudeBot、CCBot、PerplexityBot、Bytespider 等 AI 爬虫。
+- **旧版本例外**：`ce640df` 及更早版本当时以 MIT 发布，已授出的 MIT 权利不能撤回；新许可只覆盖当前及后续版本。`license.html` 与 `LICENSE` 均已写明。
+- 这些是许可声明与抓取信号，不是技术拦截；匿名抓取或模型训练仍可能发生，维权需按实际情况取证。
 
 ## 自定义域名（暂缓，等有收入再买）
 
@@ -145,6 +166,8 @@ git push -u origin main
 - [x] 第二批 CTF 笔记 7 篇：SM4 长度侧信道、二次剩余与 RSA 泄露、ret2shellcode、ret2plt、变量覆盖、滚动 XOR、自定义 base64（公开脱敏版）
 - [x] 新增 CTF 资源推荐页：公开源站外链，区分练题 / 学习 / 工具 / 题解归档，附合规与使用建议
 - [ ] 后续 CTF 笔记：继续从本地题解库挑选，先本地验证、脱敏后再上线
-- [x] 第二版头像「算字骰子」上线：全站 22 页 favicon、apple-touch-icon、og:image 与页头 mark 同步换新（素材在 `assets/avatar/`）
+- [x] 第二版头像「算字骰子」上线：全站 favicon、apple-touch-icon、og:image 与页头 mark 同步换新（素材在 `assets/avatar/`）
 - [x] 信息架构收口：顶部导航统一为第五人格 Hub / CTF 笔记 / 博客；首页双主线与固定标签、CTF 按方向索引、博客分组同步落地
+- [x] 第五人格栏目原创装饰：Hub 主视觉与六卡徽记、珍宝/角色卡页主视觉、全站第五人格页齿轮水印与主题自适应
+- [x] 许可收口：MIT → 非商业 · 禁止 AI 源可见许可，新增 `license.html`、全站 `noai` 元标记、AI 爬虫 Disallow 与旧版 MIT 例外说明
 - [ ] B 站充电 / 爱发电账号开通后，把两个外链按钮填进 `support.html`（只放平台外链，不放收款码）
