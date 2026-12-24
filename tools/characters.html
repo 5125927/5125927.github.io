@@ -106,10 +106,11 @@
   .char-card.hunter::before{background:var(--hunter)}
   .char-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
   .badge{font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid rgba(var(--survivor-rgb),.35); color:var(--text-body); background:rgba(var(--survivor-rgb),.08)}
-  .hunter .badge{border-color:rgba(var(--accent-2-rgb),.4); color:var(--hunter); background:rgba(var(--accent-2-rgb),.08)}
+  .hunter .badge, .badge.hunter{border-color:rgba(var(--accent-2-rgb),.4); color:var(--hunter); background:rgba(var(--accent-2-rgb),.08)}
   .lock-flag{font-size:11px; color:var(--accent)}
   .char-name{font-size:24px; line-height:1.25; font-weight:800; margin:0 0 4px; letter-spacing:.5px}
-  .char-traits{font-size:12px; color:var(--muted-3); margin:0 0 8px; line-height:1.55; min-height:37px}
+  .char-traits{font-size:12px; color:var(--muted-3); margin:0 0 6px; line-height:1.55; min-height:37px}
+  .char-summary{font-size:11px; color:var(--muted); margin:0 0 6px; line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
   .char-meta{font-size:11px; color:var(--muted); margin:0 0 10px; line-height:1.5}
   .char-actions{display:flex; align-items:center; gap:10px; margin-top:auto; flex-wrap:wrap}
   .mini{font-size:12px; padding:4px 9px; border-radius:8px; border:1px solid var(--line); background:var(--input-bg); color:var(--control-text); cursor:pointer}
@@ -124,11 +125,31 @@
   .chip{display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--control-text); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px 8px 4px 10px}
   .chip button{border:0; background:none; color:var(--muted); cursor:pointer; padding:0; font-size:14px; line-height:1}
   .chip button:hover{color:var(--danger)}
+  .how-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+  .how-item{background:var(--panel-soft-2); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .how-item b{display:block; font-size:13px; color:var(--text); margin-bottom:3px}
+  .how-item span{font-size:12px; color:var(--muted); line-height:1.65}
   .about-box{margin-top:18px; border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; background:var(--panel-soft)}
   .about-box summary{cursor:pointer; color:var(--text-body); font-size:13px; font-weight:600}
   .about-box p, .about-box li{font-size:12px; color:var(--muted); line-height:1.75}
   .about-box ul{margin:8px 0 0; padding-left:18px}
   .about-box a{color:var(--accent)}
+  .about-box h3{font-size:12px; margin:12px 0 4px; color:var(--text-body); letter-spacing:.2px}
+  .ref-link-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .ref-link-row a{font-size:12px; border:1px solid rgba(var(--accent-rgb),.35); border-radius:999px; padding:4px 10px; color:var(--accent)}
+  .modal[hidden]{display:none}
+  .modal{position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.58); backdrop-filter:blur(4px)}
+  .modal-panel{position:relative; width:min(660px,100%); max-height:84vh; overflow:auto; background:var(--card-bg); border:1px solid var(--line); border-radius:16px; padding:22px 20px 18px; box-shadow:0 24px 70px rgba(0,0,0,.35)}
+  .modal-close{position:absolute; top:9px; right:11px; width:32px; height:32px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--text-body); font-size:22px; line-height:1; cursor:pointer}
+  .modal-close:hover{border-color:var(--accent); color:var(--accent)}
+  .modal-panel h2{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 28px 8px 0; font-size:24px}
+  .modal-meta{font-size:12px; color:var(--muted); margin:0 0 6px; line-height:1.65}
+  .modal-meta a{color:var(--accent)}
+  .modal-traits{margin-top:14px; border-top:1px solid var(--line); padding-top:12px; display:grid; gap:12px}
+  .modal-trait b{display:block; font-size:13px; color:var(--text); margin-bottom:3px}
+  .modal-trait p{font-size:12px; color:var(--muted); line-height:1.75; margin:0 0 4px}
+  .modal-foot{margin-top:14px; padding-top:10px; border-top:1px solid var(--line); font-size:12px}
+  .modal-foot a{color:var(--accent)}
   footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px}
   .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
   .toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%, 12px); background:var(--toast-bg); color:var(--toast-text); padding:9px 14px; border-radius:10px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.2s; z-index:30}
@@ -137,6 +158,7 @@
     .layout{grid-template-columns:1fr}
     .links a:not(.gh){display:none}
     .nav{height:58px}
+    .how-grid{grid-template-columns:1fr}
   }
   @media (max-width:520px){
     .draw-grid{grid-template-columns:1fr}
@@ -258,13 +280,50 @@
     </section>
   </div>
 
-  <details class="about-box">
-    <summary>数据口径与来源</summary>
+  <div class="how-grid" aria-label="角色卡怎么用">
+    <div class="how-item">
+      <b>抽 1 张或 4 张</b>
+      <span>从当前卡池里按先后顺序随机抽取且不重复：1 张适合单人选角，4 张模拟求生者四人阵容或监管者视角的随机对手。</span>
+    </div>
+    <div class="how-item">
+      <b>锁定与排除</b>
+      <span>锁定会把当前抽到的角色钉在结果里，再抽时只补空位；排除的角色不会进入卡池，可随时恢复。状态只存在当前浏览器。</span>
+    </div>
+    <div class="how-item">
+      <b>卡片信息怎么读</b>
+      <span>卡片先列外在特质名，再给一句特质概述与已录入的移速 / 破译等基础值；点「详情」看完整特质描述与来源，缺失的基础值不猜。</span>
+    </div>
+  </div>
+
+  <details class="about-box" open>
+    <summary>数据口径与来源（点开 / 收起）</summary>
+    <h3>角色池与字段</h3>
     <ul>
       <li>角色池共 90 人：求生者 54 人、监管者 36 人；整理自 <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI</a> 角色页，抓取版本 S46（2026-12-23）。</li>
-      <li>角色名、外在特质和基础数值仅作场外查询；具体以游戏内当前版本为准。技能与 CD 细节见 <a href="skills.html">技能与机制查询</a>。</li>
-      <li>抽取历史只写入当前浏览器的 localStorage，不上传；关掉“记录抽取历史”后不再新增记录，已有记录可手动清空。</li>
-      <li>站点不读取游戏客户端、不读内存、不提供外挂和自动脚本。源码公开在 <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a>（非商业 · 禁止 AI 许可）。</li>
+      <li>每个角色收录角色名、阵营、来源页、外在特质（名称与条件 / 描述）以及已录入的基础数值。基础数值按角色页「其他数据」整理：求生者保留跑动速度、破译时长等，监管者保留移速与板窗眩晕恢复等；不同来源的数值冲突不硬压成一个数。</li>
+      <li>若某个角色只录入了特质、没有可靠基础数值，卡片会显示特质概述而不是编一个数值；可点「详情」打开弹窗查看完整特质，或去 <a href="skills.html">技能与机制查询</a> 搜索该角色。</li>
+    </ul>
+    <h3>抽取规则</h3>
+    <ul>
+      <li>当前卡池 = 所选阵营的全部角色 − 已排除角色；每次从卡池里等概率随机抽取，不重复；4 张抽取默认是 4 个不同角色。</li>
+      <li>锁定角色不计入本次随机，会保留在结果位置；解除全部锁定后重新参与抽取。没有可抽角色时按钮不可用并提示恢复排除项。</li>
+      <li>结果只代表随机选角，不代表强度排行，也不构成对局建议。</li>
+    </ul>
+    <h3>本机存储与隐私</h3>
+    <ul>
+      <li>排除名单保存在 localStorage（键 <code>xs_id5_char_excluded_v1</code>），抽取历史保存在 <code>xs_id5_char_history_v1</code>（最多 30 条），历史开关保存在 <code>xs_id5_char_history_on_v1</code>；全部只在本机浏览器，不上传服务器。</li>
+      <li>关掉“记录抽取历史”后不再新增记录；已有记录可手动清空。清除浏览器站点数据也会一起清空。</li>
+      <li>站点不读取游戏客户端、不读内存、不提供外挂和自动脚本。</li>
+    </ul>
+    <h3>参考与数据来源</h3>
+    <div class="ref-link-row">
+      <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI</a>
+      <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub 源码（非商业 · 禁止 AI）</a>
+      <a href="reference.html#characters">完整口径与参考 →</a>
+    </div>
+    <h3>更新记录</h3>
+    <ul>
+      <li>2026-12-25：补全角色卡基础数值展示（兼容监管者移速 / 板窗眩晕等字段）、卡片特质概述与完整口径说明。</li>
     </ul>
   </details>
 </main>
@@ -276,6 +335,12 @@
   </div>
 </footer>
 <div class="toast" id="toast"></div>
+<div class="modal" id="charModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="关闭角色详情">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
 
 <script src="../data/characters.js"></script>
 <script>
@@ -410,14 +475,122 @@
     historyHint.textContent = state.historyOn ? ('已开启：最多保留 ' + HISTORY_LIMIT + ' 条本机记录') : '未开启：本次抽取不会留下记录';
   }
   function charStats(c) {
+    var s = c.stats || {};
     var parts = [];
-    if (c.stats && c.stats.move_speed_run && typeof c.stats.move_speed_run.value === 'number') {
-      parts.push('移速 ' + c.stats.move_speed_run.value + ' m/s');
+    function val(k) { return s[k] && typeof s[k].value === 'number' ? s[k].value : null; }
+    var run = val('move_speed_run') !== null ? val('move_speed_run') : val('move_speed');
+    if (run !== null) parts.push('移速 ' + run + ' m/s');
+    if (val('move_speed_white') !== null || val('move_speed_black') !== null) {
+      var white = val('move_speed_white'), black = val('move_speed_black');
+      parts.push('移速 白 ' + (white !== null ? white : '—') + ' / 黑 ' + (black !== null ? black : '—') + ' m/s');
     }
-    if (c.stats && c.stats.decode_time && typeof c.stats.decode_time.value === 'number') {
-      parts.push('破译 ' + c.stats.decode_time.value + ' 秒/台');
+    if (val('move_speed_beauty') !== null || val('move_speed_rage') !== null) {
+      var beauty = val('move_speed_beauty'), rage = val('move_speed_rage');
+      parts.push('移速 美人相 ' + (beauty !== null ? beauty : '—') + ' / 般若相 ' + (rage !== null ? rage : '—') + ' m/s');
     }
+    var decode = val('decode_time');
+    if (decode !== null) parts.push('破译 ' + decode + ' 秒/台');
     return parts.join(' · ');
+  }
+  function charSummary(c) {
+    var traits = c.traits || [];
+    for (var i = 0; i < traits.length; i++) {
+      var t = traits[i];
+      if (t && t.name && t.condition && !/^(0|1|2) 阶技能$|外在特质（初始生效）$/.test(t.condition.trim())) {
+        var txt = t.condition.replace(/\s+/g, ' ').trim();
+        if (txt.length > 46) txt = txt.slice(0, 46) + '…';
+        return t.name + '：' + txt;
+      }
+    }
+    return '';
+  }
+  function traitCount(c) {
+    var names = [];
+    (c.traits || []).forEach(function (t) { if (t.name && names.indexOf(t.name) === -1) names.push(t.name); });
+    return names.length;
+  }
+  function openCharModal(c) {
+    var modal = $('charModal');
+    var body = $('modalBody');
+    if (!modal || !body) return;
+    body.textContent = '';
+
+    var h = document.createElement('h2');
+    h.id = 'modalTitle';
+    h.textContent = c.name;
+    var badge = document.createElement('span');
+    badge.className = 'badge' + (c.camp === 'hunter' ? ' hunter' : '');
+    badge.textContent = CAMP_LABEL[c.camp] || c.camp;
+    h.appendChild(badge);
+    body.appendChild(h);
+
+    var statsText = charStats(c);
+    var meta = document.createElement('p');
+    meta.className = 'modal-meta';
+    meta.textContent = statsText || ('基础数值暂未录入；已收录 ' + traitCount(c) + ' 条外在特质');
+    body.appendChild(meta);
+
+    if (c.source) {
+      var src = document.createElement('p');
+      src.className = 'modal-meta';
+      src.appendChild(document.createTextNode('来源：'));
+      var a = document.createElement('a');
+      a.href = c.source;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'BWIKI 角色页 ↗';
+      src.appendChild(a);
+      body.appendChild(src);
+    }
+
+    var list = document.createElement('div');
+    list.className = 'modal-traits';
+    var groups = [];
+    (c.traits || []).forEach(function (t) {
+      if (!t.name) return;
+      var g = groups.find(function (x) { return x.name === t.name; });
+      if (!g) { g = { name: t.name, notes: [] }; groups.push(g); }
+      if (t.condition && g.notes.indexOf(t.condition) === -1) g.notes.push(t.condition);
+    });
+    if (groups.length) {
+      groups.forEach(function (g) {
+        var item = document.createElement('div');
+        item.className = 'modal-trait';
+        var b = document.createElement('b');
+        b.textContent = g.name;
+        item.appendChild(b);
+        (g.notes.length ? g.notes : ['暂无说明']).forEach(function (noteText) {
+          var p = document.createElement('p');
+          p.textContent = noteText;
+          item.appendChild(p);
+        });
+        list.appendChild(item);
+      });
+    } else {
+      var empty = document.createElement('p');
+      empty.className = 'modal-meta';
+      empty.textContent = '该角色暂未收录特质描述。';
+      list.appendChild(empty);
+    }
+    body.appendChild(list);
+
+    var foot = document.createElement('p');
+    foot.className = 'modal-foot';
+    var skillLink = document.createElement('a');
+    skillLink.href = 'skills.html?q=' + encodeURIComponent(c.name);
+    skillLink.textContent = '在技能与数值查询中打开 →';
+    foot.appendChild(skillLink);
+    body.appendChild(foot);
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('modalClose').focus();
+  }
+  function closeCharModal() {
+    var modal = $('charModal');
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
   }
   function renderCard(c) {
     var card = document.createElement('article');
@@ -451,9 +624,18 @@
     traits.textContent = tnames.length ? ('特质：' + tnames.slice(0, 4).join(' · ') + (tnames.length > 4 ? ' +' + (tnames.length - 4) : '')) : '外在特质：暂无数据';
     card.appendChild(traits);
 
+    var summaryText = charSummary(c);
+    if (summaryText) {
+      var summary = document.createElement('p');
+      summary.className = 'char-summary';
+      summary.textContent = summaryText;
+      card.appendChild(summary);
+    }
+
     var meta = document.createElement('p');
     meta.className = 'char-meta';
-    meta.textContent = charStats(c) || '基础数值未录入';
+    var statsText = charStats(c);
+    meta.textContent = statsText || ('基础数值暂未录入 · 已收录 ' + traitCount(c) + ' 条特质，点详情看描述');
     card.appendChild(meta);
 
     var actions = document.createElement('div');
@@ -476,11 +658,12 @@
     excludeBtn.addEventListener('click', function () { excludeName(c.name); });
     actions.appendChild(excludeBtn);
 
-    var link = document.createElement('a');
-    link.className = 'mini link';
-    link.href = 'skills.html?q=' + encodeURIComponent(c.name);
-    link.textContent = '详情 →';
-    actions.appendChild(link);
+    var detailBtn = document.createElement('button');
+    detailBtn.type = 'button';
+    detailBtn.className = 'mini link';
+    detailBtn.textContent = '详情 →';
+    detailBtn.addEventListener('click', function () { openCharModal(c); });
+    actions.appendChild(detailBtn);
     card.appendChild(actions);
 
     return card;
@@ -608,6 +791,13 @@
     renderHistory();
     toast('历史记录已清空');
   });
+
+  var modal = $('charModal');
+  if (modal) {
+    $('modalClose').addEventListener('click', closeCharModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeCharModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeCharModal(); });
+  }
 })();
 </script>
 </body>

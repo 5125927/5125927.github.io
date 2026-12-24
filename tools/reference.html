@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0c09">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../assets/id5-decor.css">
+<script src="../theme.js"></script>
+<title>工具口径与参考 · 第五人格场外工具 · 先算再玩</title>
+<meta name="description" content="先算再玩第五人格场外工具的口径与参考总览：抽珍宝、推理之径、角色卡、技能机制、区选概率与本机 HUD 的功能、公式、数据来源、更新记录和边界说明。">
+<meta property="og:title" content="工具口径与参考 · 先算再玩">
+<meta property="og:description" content="六个第五人格场外工具分别算什么、怎么算、数据从哪来、哪些没算：一页看清。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://5125927.github.io/tools/reference.html">
+<meta property="og:url" content="https://5125927.github.io/tools/reference.html">
+<meta property="og:site_name" content="先算再玩">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://5125927.github.io/assets/avatar/avatar-1024.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="先算再玩头像：琥珀金色算字与骰子">
+<meta name="twitter:image" content="https://5125927.github.io/assets/avatar/avatar-1024.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/avatar/avatar-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/avatar/avatar-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/avatar/avatar-180.png">
+<style>
+  :root{--max:1080px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:var(--decor-bg);
+    background-size:auto, auto, 44px 44px, 44px 44px;
+  }
+  a{color:inherit; text-decoration:none}
+  .wrap{position:relative; z-index:1; max-width:var(--max); margin:0 auto; padding:0 22px}
+  header{position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:var(--header-bg); border-bottom:1px solid var(--header-line)}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+  .mark{width:32px; height:32px; border-radius:9px; display:grid; place-items:center; background:var(--mark-grad); color:var(--mark-ink); font-weight:900; font-size:18px}
+  .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:4px}
+  .links{display:flex; align-items:center; gap:18px; font-size:14px; color:var(--nav-text)}
+  .links a:hover{color:var(--accent)}
+  .gh{padding:6px 11px; border:1px solid var(--line); border-radius:999px; font-size:13px}
+  main{padding:30px 0 60px}
+  .crumb{font-size:13px; color:var(--muted); margin:0 0 18px}
+  .crumb a{color:var(--accent)}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:1.4px; color:var(--accent); border:1px solid rgba(var(--accent-rgb),.3); background:rgba(var(--accent-rgb),.06); padding:4px 10px; border-radius:999px}
+  h1{font-size:clamp(32px,5.5vw,50px); line-height:1.14; margin:14px 0 10px; letter-spacing:.5px}
+  .lead{color:var(--muted-2); margin:0 0 20px; font-size:15px; max-width:820px}
+  .toc{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px}
+  .toc a{font-size:12.5px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--panel-2); color:var(--text-body)}
+  .toc a:hover{border-color:var(--accent); color:var(--accent)}
+  .toc a b{color:var(--accent); margin-right:4px}
+  .overview{background:var(--card-bg); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:26px; overflow-x:auto}
+  .overview h2{font-size:17px; margin:0 0 8px}
+  .table-hint{display:none; font-size:11.5px; color:var(--muted); margin:0 0 8px}
+  table{width:100%; border-collapse:collapse; font-size:13px; min-width:680px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:12px; white-space:nowrap}
+  td b{color:var(--text)}
+  tr:last-child td{border-bottom:0}
+  .ref-card{background:var(--card-bg); border:1px solid var(--line); border-radius:16px; padding:22px 22px 18px; margin-bottom:18px; scroll-margin-top:82px; position:relative}
+  .ref-card::before{content:""; position:absolute; left:0; top:18px; bottom:18px; width:3px; border-radius:0 3px 3px 0; background:linear-gradient(var(--accent-2),var(--accent))}
+  .ref-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px}
+  .ref-head h2{font-size:22px; margin:0; letter-spacing:.4px}
+  .ref-head .meta{font-size:12px; color:var(--muted); margin:0}
+  .ref-head .open{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--accent); border:1px solid rgba(var(--accent-rgb),.35); border-radius:999px; padding:5px 11px; white-space:nowrap}
+  .ref-head .open:hover{background:rgba(var(--accent-rgb),.08)}
+  .ref-lead{font-size:13.5px; color:var(--text-body); margin:0 0 12px}
+  .ref-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 20px}
+  .ref-block h3{font-size:13px; margin:0 0 6px; color:var(--text); letter-spacing:.2px; display:flex; align-items:center; gap:6px}
+  .ref-block h3::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); flex:0 0 auto}
+  .ref-block p, .ref-block li{font-size:12.5px; color:var(--muted); line-height:1.8; margin:0}
+  .ref-block ul{margin:0; padding-left:17px}
+  .ref-block li{margin:3px 0}
+  .ref-block b{color:var(--text-body); font-weight:600}
+  .formula{display:block; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:7px 0; font-size:12px; color:var(--text-body); line-height:1.7; font-family:ui-monospace,Consolas,monospace}
+  .ref-block.full{grid-column:1/-1}
+  .ref-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px}
+  .ref-links a{font-size:12px; border:1px solid rgba(var(--accent-rgb),.35); border-radius:999px; padding:4px 10px; color:var(--accent)}
+  .ref-links a:hover{background:rgba(var(--accent-rgb),.08)}
+  .stamp{display:inline-block; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:1px}
+  .note-box{margin-top:14px; padding:11px 13px; border-radius:10px; border:1px solid rgba(var(--accent-2-rgb),.3); background:rgba(var(--accent-2-rgb),.055); font-size:12.5px; color:var(--warn-text); line-height:1.75}
+  .note-box b{color:var(--text-body)}
+  .changelog{background:var(--card-bg); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:18px; scroll-margin-top:82px}
+  .changelog h2{font-size:20px; margin:0 0 10px}
+  .changelog ul{margin:0; padding-left:18px; font-size:13px; color:var(--muted); line-height:1.9}
+  .changelog b{color:var(--text-body)}
+  .source-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin-top:10px}
+  .source-item{border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--panel-soft)}
+  .source-item b{display:block; font-size:12.5px; color:var(--text); margin-bottom:2px}
+  .source-item span{font-size:12px; color:var(--muted); line-height:1.6; overflow-wrap:anywhere}
+  .source-item a{color:var(--accent)}
+  footer{border-top:1px solid var(--line); padding:24px 0 36px; color:var(--muted); font-size:12px}
+  .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+  @media (max-width:820px){
+    .links a:not(.gh){display:none}
+    .nav{height:58px}
+    .ref-grid{grid-template-columns:1fr}
+    .source-list{grid-template-columns:1fr}
+    .ref-card{padding:19px 17px 16px}
+    .table-hint{display:block}
+  }
+</style>
+<meta name="robots" content="index, follow, noai, noimageai">
+<link rel="license" href="../license.html">
+</head>
+<body class="id5-page">
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="mark"><img src="../assets/avatar/avatar-64.png" alt="" width="32" height="32"></span>
+      <span>先算再玩<small>欧阳 · 游戏与安全</small></span>
+    </a>
+    <nav class="links">
+      <a href="index.html">第五人格</a>
+      <a href="../ctf/index.html">CTF 笔记</a>
+      <a href="../blog/index.html">博客</a>
+      <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">第五人格</a> / 工具口径与参考</p>
+  <span class="kicker">第五人格 · 工具口径与参考</span>
+  <h1>每个数字，先把口径摆出来。</h1>
+  <p class="lead">这一页集中说明五个场外工具和本机 HUD 连接页：分别能算什么、公式怎么来、数据从哪来、哪些没算、最近改了什么。工具页里的折叠说明只放速览，完整版都在这里；具体以游戏内当前版本和官方公告为准。</p>
+
+  <nav class="toc" aria-label="页面目录">
+    <a href="#treasure"><b>01</b>抽珍宝</a>
+    <a href="#dice"><b>02</b>推理之径</a>
+    <a href="#characters"><b>03</b>角色卡</a>
+    <a href="#skills"><b>04</b>技能数值</a>
+    <a href="#zone"><b>05</b>区选概率</a>
+    <a href="#hud"><b>06</b>本机 HUD</a>
+    <a href="#changelog"><b>07</b>更新记录</a>
+    <a href="#sources"><b>08</b>来源清单</a>
+  </nav>
+
+  <section class="overview" aria-label="工具总览">
+    <h2>一眼看全</h2>
+    <p class="table-hint">手机端可左右滑动表格看完整列。</p>
+    <table>
+      <thead><tr><th>工具</th><th>能算什么</th><th>核心口径</th><th>数据 / 来源</th><th>更新</th></tr></thead>
+      <tbody>
+        <tr><td><a href="treasure.html"><b>抽珍宝概率</b></a></td><td>稀世 / 奇珍概率、距保底抽数、期望首金、付费回声</td><td>金 200 / 250 抽保底，50 抽 6.3%、100 抽 25%；紫 60 抽保底，15 抽 10%、30 抽 38%；96 回声/抽</td><td>官方概率公示 + 2025-04-03 维护公告</td><td>2026-12-25</td></tr>
+        <tr><td><a href="dice.html"><b>推理之径步数</b></a></td><td>达标概率、预计 / 保底 / 欧皇步数、月卡与二十面骰花费</td><td>四面骰期望 2.5；胜 500 / 平 400 / 负 300，每日前 3 场胜平额外 500；自然周上限 42,000 / 冲刺 50,400；1000 分换 1 骰</td><td>BWIKI 推理之径 / 演绎积分 + 2026-11-12 维护公告</td><td>2026-12-25</td></tr>
+        <tr><td><a href="characters.html"><b>角色卡抽取</b></a></td><td>1 / 4 张随机抽角、锁定与排除、详情弹窗、本机历史</td><td>卡池 90 人（求生 54 / 监管 36），等概率不重复；状态只存 localStorage</td><td>第五人格 BWIKI，S46（2026-12-23）</td><td>2026-12-25</td></tr>
+        <tr><td><a href="skills.html"><b>技能数值查询</b></a></td><td>搜索 / 阵营 / 类别筛选、CD 与初始冷却、来源与冲突口径</td><td>293 条：角色技能 211、辅助特质 8、手持物 8、天赋机制 17、基础数值 49；冲突并列不硬压</td><td>BWIKI 与公开社区 Wiki，S46（2026-12-23 至 24）</td><td>2026-12-25</td></tr>
+        <tr><td><a href="zone.html"><b>区选概率</b></a></td><td>9 图监管热图、单监管平滑概率、求生 4 人前 8 组合</td><td>有效 1311 场、39 CSV、35 监管；单监管用 α=6 平滑；小样本提醒</td><td>公开选点助手 GitHub 仓库（2026-12-24 整理）</td><td>2026-12-25</td></tr>
+        <tr><td><a href="hud.html"><b>本机 HUD 连接</b></a></td><td>连接本机 HUD、开关对局录屏、看状态与最近录像</td><td>API 仅 127.0.0.1:8765，令牌存本机；3 秒轮询；不读游戏客户端</td><td>本机 id5-assist HUD + 本机控制页令牌</td><td>2026-12-25</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <article class="ref-card" id="treasure">
+    <div class="ref-head">
+      <div>
+        <h2>01 · 抽珍宝概率估算</h2>
+        <p class="meta">网页计算器 · localStorage 不保存抽数 · 更新于 2026-12-25</p>
+      </div>
+      <a class="open" href="treasure.html">打开工具 →</a>
+    </div>
+    <p class="ref-lead">输入珍宝类型、已垫抽数、准备再抽多少、距上次奇珍已抽与免费抽数，得到稀世 / 奇珍概率和花费区间。它回答的是“这点预算值不值得试”，不是官方逐抽概率表。</p>
+    <div class="ref-grid">
+      <div class="ref-block">
+        <h3>功能清单</h3>
+        <ul>
+          <li><b>稀世（金）</b>：本轮至少出一件稀世的概率、距离硬保底还差多少抽、到保底共需回声、从当前垫抽出发的平均剩余抽数（含硬保底）。</li>
+          <li><b>奇珍（紫）</b>：本轮至少出一件奇珍或更高品质的概率、距 60 抽紫保底还差多少抽、到下一件奇珍平均还要多少抽（模型估算）。</li>
+          <li><b>费用</b>：按单抽 96 回声、1 元 = 10 回声折算；“免费 / 活动赠送抽数”只抵扣回声，不影响概率。</li>
+          <li><b>快捷抽数</b>：10 / 30 / 60 / 100 / 200 抽一键填入。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>口径与公式</h3>
+        <ul>
+          <li><b>常规赛季精华</b>：2025-04-03（第 37 赛季精华 3）起 200 抽必出稀世，官方平均单次掉率 0.7%；公示累计 50 抽 6.3%、100 抽 25%。</li>
+          <li><b>记忆珍宝 / 旧赛季</b>：250 抽必出稀世，官方平均单次掉率 0.5%；累计锚点同为 50 抽 6.3%、100 抽 25%。</li>
+          <li><b>奇珍（紫）</b>：前 15 抽累计 10%、前 30 抽累计 38%、第 60 抽必出奇珍或更高，平均单次掉率 2.5%；连续最多获得 2 次相同奇珍时装。</li>
+        </ul>
+        <span class="formula">S金(k) = exp(−a × k^r)；P(再抽 n 抽出金 | 已垫 s 抽) = 1 − S金(s+n) / S金(s)<br>S紫(k) = exp(−a紫 × k^r紫)，第 60 抽强制 100%</span>
+        <ul>
+          <li>用平滑累计风险曲线拟合官方 50 / 100 锚点（紫用 15 / 30 锚点），到硬保底那一抽强制 100%；200 抽池模型隐含平均单次出金率约 0.70%，与官方一致。中间抽数为估算，不是官方逐抽概率。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>未计与边界</h3>
+        <ul>
+          <li>未计重复时装转化碎片、充值渠道折扣、礼包折扣、十连额外保底差异、官方浮动活动赠送；免费 / 活动抽请在输入框手动填。</li>
+          <li>奇珍与稀世分开估算：本轮出稀世也算“奇珍或更高”，但模型不联动重置两套保底计数；游戏内实际以当前版本规则为准。</li>
+          <li>不同珍宝池是否共享保底、联动 / 深渊珍宝的特殊规则，以游戏内公示为准；本页只针对常规赛季精华与记忆珍宝 / 旧赛季。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>参考与延伸阅读</h3>
+        <ul>
+          <li>第五人格官方《宝箱概率公示》（2019-08-07）：15 抽 10%、30 抽 38%、60 抽必出紫、平均 2.5% 等原始口径。</li>
+          <li>BWIKI 第 37 赛季精华 3 页面与 2025-04-03 维护公告：200 抽保底、50 / 100 锚点与 0.7% 平均概率。</li>
+        </ul>
+        <div class="ref-links">
+          <a href="https://id5.163.com/news/update/20190807/26477_827001.html" target="_blank" rel="noopener">官方概率公示 ↗</a>
+          <a href="https://wiki.biligame.com/dwrg/%E7%AC%AC37%E8%B5%9B%E5%AD%A3%E7%B2%BE%E5%8D%8E3" target="_blank" rel="noopener">BWIKI · 第 37 赛季精华 3 ↗</a>
+          <a href="https://www.bilibili.com/opus/1051186421050638336" target="_blank" rel="noopener">2025-04-03 维护公告 ↗</a>
+          <a href="../blog/treasure-pity.html">博客 · 保底怎么算 →</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ref-card" id="dice">
+    <div class="ref-head">
+      <div>
+        <h2>02 · 推理之径步数估算</h2>
+        <p class="meta">网页计算器 · 纯前端精确卷积 · 更新于 2026-12-25</p>
+      </div>
+      <a class="open" href="dice.html">打开工具 →</a>
+    </div>
+    <p class="ref-lead">输入目标格、剩余天数、每日胜 / 平 / 负、现有骰子、签到 / 月卡 / 二十面骰、赛季冲刺和今天周几，算达标概率与花费。周上限不再按 7 天平均，而是按自然周逐日截断。</p>
+    <div class="ref-grid">
+      <div class="ref-block">
+        <h3>功能清单</h3>
+        <ul>
+          <li><b>结果</b>：达到目标格的概率、预计最终 / 新增步数、保底与欧皇步数、四面骰总数、月卡 + 二十面骰总回声。</li>
+          <li><b>骰子</b>：四面骰 1~4 均匀期望 2.5；二十面骰每日 1 个、10 回声；常规 10~20（期望 15），赛季冲刺 15~20（期望 17.5）。</li>
+          <li><b>固定来源</b>：每日签到 1 个；月卡 60 回声/30 天、每天 3 个，按覆盖剩余天数的月卡张数向上取整；推理积分每 1000 分换 1 个四面骰。</li>
+          <li><b>手动补充</b>：“额外赠送四面骰”填活动、角色推演任务、补偿等不固定来源。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>对局积分与自然周</h3>
+        <ul>
+          <li>匹配 / 排位正常对局：胜 500、平 400、负 300 基础分；每日前 3 场胜利或平局每场额外 +500，额外分不占周上限，胜平共享前 3 场名额。</li>
+          <li>基础分周上限：常规 42,000；赛季冲刺期间 50,400。工具按“今天周几”把剩余天数切到自然周，逐日累加并在当天上限截断。</li>
+        </ul>
+        <span class="formula">总积分 = Σ各自然周截断后基础分 + Σ每日额外分<br>四面骰数 = floor(总积分 / 1000)；达标概率 = P(总步数 ≥ 目标)</span>
+        <ul>
+          <li>概率对所有四面骰与二十面骰点数做精确卷积，不是正态近似。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>赛季冲刺</h3>
+        <ul>
+          <li>通常为赛季最后 7 天（维护后至下周四维护前）：单场基础积分 +20%；周上限 42,000 → 50,400；每日前 3 场胜利 / 平局额外分 500 → 1,200；二十面骰最低 15 点。</li>
+          <li>工具把冲刺天数放在剩余天数的末尾，进入冲刺后该自然周上限按 50,400 逐日截断；若当前已处于冲刺，把冲刺天数填成与剩余天数相同。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>假设与边界</h3>
+        <ul>
+          <li>每个自然周从 0 分起算，未计本周已经打过的积分；未计印记 / 协会 / 战队加成、人品值惩罚、灯火折扣月卡。</li>
+          <li>超过 900 个四面骰或 180 个二十面骰的部分做分布截断保护（正常赛季不会触发）；节点仍以游戏内当前赛季页面为准。</li>
+          <li>参考：BWIKI 推理之径 / 演绎积分 / 二十面骰子页面、2026-11-12 维护公告（赛季冲刺 + 二十面骰保底）。</li>
+        </ul>
+        <div class="ref-links">
+          <a href="https://wiki.biligame.com/dwrg/%E6%8E%A8%E7%90%86%E4%B9%8B%E5%BE%84" target="_blank" rel="noopener">BWIKI · 推理之径 ↗</a>
+          <a href="https://wiki.biligame.com/dwrg/%E6%BC%94%E7%BB%8E%E7%A7%AF%E5%88%86" target="_blank" rel="noopener">BWIKI · 演绎积分 ↗</a>
+          <a href="https://www.bilibili.com/opus/1269374440442953730" target="_blank" rel="noopener">2026-11-12 维护公告 ↗</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ref-card" id="characters">
+    <div class="ref-head">
+      <div>
+        <h2>03 · 角色卡随机抽取</h2>
+        <p class="meta">网页抽卡 · 90 角色 · 更新于 2026-12-25</p>
+      </div>
+      <a class="open" href="characters.html">打开工具 →</a>
+    </div>
+    <p class="ref-lead">求生者 54 人、监管者 36 人，支持抽 1 张 / 4 张、锁定、排除和本机历史。卡片不只给名字：列出外在特质名、一句特质概述和已录入的移速 / 破译基础值，点「详情」看完整特质描述与来源。</p>
+    <div class="ref-grid">
+      <div class="ref-block">
+        <h3>功能清单</h3>
+        <ul>
+          <li><b>抽取</b>：从当前卡池等概率、无放回抽取；1 张单人 / 4 张阵容。</li>
+          <li><b>锁定 / 排除</b>：锁定角色占位、再抽只补空位；排除角色不进池，可单个恢复或全部恢复。</li>
+          <li><b>详情弹窗</b>：展示角色来源页、已录入的基础数值、全部外在特质与原文说明，并提供“在技能与数值查询中打开”入口。</li>
+          <li><b>历史</b>：最多保留 30 条，可开关记录、清空或复制本次结果。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>数据口径</h3>
+        <ul>
+          <li>角色池 90 人（求生 54 / 监管 36），整理自 <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI</a> 角色页，抓取版本 S46（2026-12-23）。</li>
+          <li><b>基础数值</b>：按 BWIKI 角色页「其他数据」整理；求生者展示跑动速度、破译时长，监管者展示移速（含宿伞白 / 黑、红蝶美人相 / 般若相）与破译等已录入字段。</li>
+          <li>69 位角色在现有数据中只有特质、没有可靠基础数值：卡片显示“基础数值暂未录入 · 已收录 N 条特质”，不猜数值；特质仍可点详情看完整描述。</li>
+          <li>卡片上的特质概述取首个有实际描述的特质前 46 字；完整文字以详情弹窗或技能数值页为准。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>存储与隐私</h3>
+        <ul>
+          <li>排除名单、历史开关与历史记录仅保存在本机 localStorage；键名分别为 <code>xs_id5_char_excluded_v1</code>、<code>xs_id5_char_history_on_v1</code>、<code>xs_id5_char_history_v1</code>。</li>
+          <li>不上传、不读游戏客户端、不提供外挂；清除浏览器站点数据会同时清空排除与历史。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>参考与延伸阅读</h3>
+        <ul>
+          <li>角色页与基础数值：第五人格 BWIKI 各角色条目；技能机制与数值：本站技能查询页。</li>
+        </ul>
+        <div class="ref-links">
+          <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI ↗</a>
+          <a href="skills.html">技能与机制数值查询 →</a>
+          <a href="../blog/characters-skills.html">博客 · 角色卡与机制库上线 →</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ref-card" id="skills">
+    <div class="ref-head">
+      <div>
+        <h2>04 · 技能与机制数值查询</h2>
+        <p class="meta">网页查询 · 293 条 · 更新于 2026-12-25</p>
+      </div>
+      <a class="open" href="skills.html">打开工具 →</a>
+    </div>
+    <p class="ref-lead">293 条角色技能、辅助特质、手持物、天赋 / 机制与基础数值，支持关键词、阵营、类别过滤和角色横幅带入。能看 CD、开局冷却、持续、充能、来源状态和冲突口径。</p>
+    <div class="ref-grid">
+      <div class="ref-block">
+        <h3>功能与字段</h3>
+        <ul>
+          <li><b>字段</b>：CD（秒）、开局冷却（秒）、持续（秒）、充能次数、充能时间（秒）、数值文本、说明、来源状态、来源链接、口径冲突。</li>
+          <li><b>筛选</b>：搜索匹配角色 / 技能 / 关键词；阵营分监管 / 求生 / 基础；类别分角色技能 211、辅助特质 8、手持物 8、天赋·机制 17、基础数值 49。</li>
+          <li><b>列表</b>：每页 45 条，点「加载更多」继续；角色链接 <code>?q=角色名</code> 会带入过滤并显示角色横幅。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>来源与状态</h3>
+        <ul>
+          <li><b>Wiki 原文</b>：BWIKI 页面原文；<b>社区 Wiki</b>：公开社区资料；<b>社区实测</b>：玩家实测整理；<b>待复核</b>：口径待确认；<b>估算</b>：按规则推算，不作为官方定论。</li>
+          <li>来源数值冲突时用浅色提示框并列展示“口径冲突”，不擅自压成一个数；未录入的数值显示缺失。</li>
+          <li>27 条基础数值在资料页没有独立说明，卡片会显示“原文未单列说明；数值见上方”，不把空白当错误。</li>
+        </ul>
+      </div>
+      <div class="ref-block full">
+        <h3>参考与延伸阅读</h3>
+        <ul>
+          <li>数据整理自第五人格 BWIKI 与公开社区 Wiki（2026-12-23 至 2026-12-24，S46 版本）；具体数值与判定以游戏内当前版本为准。</li>
+        </ul>
+        <div class="ref-links">
+          <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI ↗</a>
+          <a href="https://wiki.biligame.com/dwrg/%E5%A4%A9%E8%B5%8B" target="_blank" rel="noopener">BWIKI · 天赋 ↗</a>
+          <a href="https://wiki.biligame.com/dwrg/%E8%BE%85%E5%8A%A9%E7%89%B9%E8%B4%A8" target="_blank" rel="noopener">BWIKI · 辅助特质 ↗</a>
+          <a href="../blog/characters-skills.html">博客 · 90 个角色、293 条数值 →</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ref-card" id="zone">
+    <div class="ref-head">
+      <div>
+        <h2>05 · 区选概率查询</h2>
+        <p class="meta">网页查询 · 非官方样本 · 更新于 2026-12-25</p>
+      </div>
+      <a class="open" href="zone.html">打开工具 →</a>
+    </div>
+    <p class="ref-lead">用公开视频整理的 1311 场排位样本，查看 9 张地图的监管区选热图和求生 4 人区选组合。它不是官方全部对局数据，只适合场外参考和复盘。</p>
+    <div class="ref-grid">
+      <div class="ref-block">
+        <h3>功能清单</h3>
+        <ul>
+          <li><b>地图与监管筛选</b>：9 张排位图、35 位监管；默认“全部监管”，也可切到单个监管或点热图区号联动右侧组合。</li>
+          <li><b>热图</b>：格内显示各区百分比与原始场次；区号按 pkuidv 换算，方位只表示相对位置，不是地图实景。</li>
+          <li><b>组合</b>：同一局 4 个求生区号排序去重后统计，只展示前 8 个组合；分母是该筛选下的总场次。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>平滑公式与样本</h3>
+        <ul>
+          <li>样本来自公开选点助手仓库的 CSV：39 个文件、有效 1311 场，页面只保留地图、监管、监管区号和 4 个求生区号，不保留原视频、记录 ID 与备注。</li>
+          <li>“全部监管”直接显示原始占比；单监管使用 α=6 的平滑，把该监管 n 场与全图先验融合，避免几场样本直接给出 0% 或 100%。</li>
+        </ul>
+        <span class="formula">p = n/(n+6) × p该监管 + 6/(n+6) × p全图</span>
+        <ul>
+          <li>格内小字与组合里的场次始终是原始场次；单个监管在某图少于 20 场提示“样本仍偏少”，少于 10 场提示“小样本提醒”，无样本时明确提示。</li>
+        </ul>
+      </div>
+      <div class="ref-block full">
+        <h3>边界与参考</h3>
+        <ul>
+          <li>公开视频样本存在选择偏差（热门监管 / 地图 / 高手局更易被录），不等于官方全部对局；单个监管、单个区选下往往只有几场到几十场，波动大。数据整理于 2026-12-24；版本或排位池调整后旧样本不会自动代表新环境。</li>
+        </ul>
+        <div class="ref-links">
+          <a href="https://github.com/zhou1736948757-cpu/notes" target="_blank" rel="noopener">原始 CSV 仓库 ↗</a>
+          <a href="https://wiki.biligame.com/dwrg/%E5%9C%B0%E5%9B%BE" target="_blank" rel="noopener">BWIKI · 地图 ↗</a>
+          <a href="../blog/zone-probability.html">博客 · 1311 场样本能看出什么 →</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ref-card" id="hud">
+    <div class="ref-head">
+      <div>
+        <h2>06 · 本机 HUD 连接页</h2>
+        <p class="meta">本地连接 · 需本机 HUD 运行 · 更新于 2026-12-25</p>
+      </div>
+      <a class="open" href="hud.html">打开工具 →</a>
+    </div>
+    <p class="ref-lead">在公开网页上连接自己电脑的 HUD（127.0.0.1:8765），查看识屏与对局录屏状态，点一下开始或停止录屏。所有控制发生在本机，录像留在本机。</p>
+    <div class="ref-grid">
+      <div class="ref-block">
+        <h3>功能与接口</h3>
+        <ul>
+          <li>连接后页面每 3 秒轮询状态，页面切后台时暂停、回前台恢复；断线或关掉 HUD 自动显示未连接并禁用录屏按钮。</li>
+          <li><b>GET /api/health</b>：无需令牌，探活本机 HUD；<b>GET /api/status</b>：返回 recording、recording_name、recording_elapsed_s、watcher_paused、hud_visible、api_port。</li>
+          <li><b>GET /api/records/latest</b>：返回最近录像 name / bytes / modified；<b>POST /api/record/toggle</b>：切换录屏，等价于 HUD 顶栏录屏或 Shift+F8。</li>
+          <li>请求头 <code>X-ID5-Token</code>（至少 24 位）；令牌错误 / 缺失返回 401。</li>
+        </ul>
+      </div>
+      <div class="ref-block">
+        <h3>令牌、安全与边界</h3>
+        <ul>
+          <li>勾选“保存到本机浏览器”时令牌存 localStorage（键 <code>xs_id5_hud_token_v1</code>），否则存 sessionStorage；点「清除令牌」同时清两处并断开连接。</li>
+          <li>本机 API 只监听 127.0.0.1:8765，跨域只允许 https://5125927.github.io；令牌不经过本站服务器、不上传、不写日志。</li>
+          <li>只做场外控制面板：不读游戏客户端、不读内存、不改游戏数据、不提供自动操作或绕过对局规则；录像保存在本机 <code>id5-assist\records</code>，不上传、不自动发布。</li>
+          <li>未做公网远程连接、多设备同步、云存档、自动剪辑；浏览器若弹「访问本地网络 / 设备」请点允许，被策略拦截时直接用本机控制页。</li>
+        </ul>
+      </div>
+      <div class="ref-block full">
+        <h3>使用方式与参考</h3>
+        <ul>
+          <li>启动本机 HUD → 打开本机控制页 http://127.0.0.1:8765/ 复制令牌 → 回本页粘贴并连接 → 点开始 / 停止录屏。令牌长度不对或 401 时回本机控制页重新复制。</li>
+        </ul>
+        <div class="ref-links">
+          <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">本机控制页（需 HUD 运行）↗</a>
+          <a href="../blog/hud-connect.html">博客 · HUD 本机连接说明 →</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="changelog" id="changelog">
+    <h2>07 · 更新记录</h2>
+    <ul>
+      <li><b>2026-12-25</b>：新增本页“工具口径与参考”；抽珍宝增加奇珍 60 抽保底、免费抽数；推理之径增加平局 / 失败、赛季冲刺、自然周上限、额外赠送四面骰；角色卡补全基础数值展示与详情弹窗；技能页补字段说明与空说明回退文案；区选页补样本阈值与边界；HUD 页补接口字段、存储、故障排查与安全边界。</li>
+      <li><b>2026-12-24</b>：第五人格 Hub 扩充六张公开分享的同人画廊；新增区选概率查询页（1311 场、39 CSV、9 图、35 监管）。</li>
+      <li><b>2026-12-23</b>：角色卡与技能机制库上线（90 角色、293 条数值）；抽珍宝、推理之径、HUD 连接页上线；全站接入自动 / 白天 / 黑夜主题。</li>
+    </ul>
+  </section>
+
+  <section class="changelog" id="sources">
+    <h2>08 · 来源清单与许可</h2>
+    <div class="source-list">
+      <div class="source-item"><b>第五人格官方 · 宝箱概率公示</b><span><a href="https://id5.163.com/news/update/20190807/26477_827001.html" target="_blank" rel="noopener">id5.163.com/news/update/20190807/26477_827001.html</a></span></div>
+      <div class="source-item"><b>第五人格 BWIKI</b><span><a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">wiki.biligame.com/dwrg/</a> · 推理之径、演绎积分、二十面骰、第 37 赛季精华 3、角色页</span></div>
+      <div class="source-item"><b>2025-04-03 维护公告（200 抽保底）</b><span><a href="https://www.bilibili.com/opus/1051186421050638336" target="_blank" rel="noopener">bilibili.com/opus/1051186421050638336</a></span></div>
+      <div class="source-item"><b>2026-11-12 维护公告（赛季冲刺）</b><span><a href="https://www.bilibili.com/opus/1269374440442953730" target="_blank" rel="noopener">bilibili.com/opus/1269374440442953730</a></span></div>
+      <div class="source-item"><b>公开选点助手 CSV 样本</b><span><a href="https://github.com/zhou1736948757-cpu/notes" target="_blank" rel="noopener">github.com/zhou1736948757-cpu/notes</a>（1311 场有效样本）</span></div>
+      <div class="source-item"><b>本站源码与许可</b><span><a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">github.com/5125927/5125927.github.io</a> · 非商业 · 禁止 AI 源可见许可，详见 <a href="../license.html">使用许可</a></span></div>
+    </div>
+    <div class="note-box"><b>统一边界：</b>所有工具都只做场外计算、公开数据整理和复盘，不碰游戏客户端、不读内存、不写游戏数据、不提供外挂或自动脚本；工具结果为估算或公开样本，具体以游戏内当前版本与官方公告为准。</div>
+    <div class="ref-links" style="margin-top:14px">
+      <a href="index.html">← 回第五人格 Hub</a>
+      <a href="../blog/index.html">机制与数据笔记 →</a>
+      <a href="../support.html">支持我</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 先算再玩 · 作者：欧阳 · <a href="../license.html" style="color:var(--accent)">非商业 · 禁止 AI</a></span>
+    <span>纯前端计算 / 查询 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a> · <a href="../support.html" style="color:var(--accent)">支持我</a></span>
+  </div>
+</footer>
+</body>
+</html>

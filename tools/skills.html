@@ -113,16 +113,24 @@
   .load-btn:hover{border-color:var(--accent); color:var(--accent)}
   .empty{display:none; text-align:center; color:var(--muted); font-size:14px; padding:42px 12px; border:1px dashed var(--line); border-radius:14px}
   .empty.show{display:block}
+  .how-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+  .how-item{background:var(--panel-soft-2); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .how-item b{display:block; font-size:13px; color:var(--text); margin-bottom:3px}
+  .how-item span{font-size:12px; color:var(--muted); line-height:1.65}
   .about-box{margin-top:18px; border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; background:var(--panel-soft)}
   .about-box summary{cursor:pointer; color:var(--text-body); font-size:13px; font-weight:600}
   .about-box p, .about-box li{font-size:12px; color:var(--muted); line-height:1.75}
   .about-box ul{margin:8px 0 0; padding-left:18px}
   .about-box a{color:var(--accent)}
+  .about-box h3{font-size:12px; margin:12px 0 4px; color:var(--text-body); letter-spacing:.2px}
+  .ref-link-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .ref-link-row a{font-size:12px; border:1px solid rgba(var(--accent-rgb),.35); border-radius:999px; padding:4px 10px; color:var(--accent)}
   footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px}
   .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
   @media (max-width:820px){
     .links a:not(.gh){display:none}
     .nav{height:58px}
+    .how-grid{grid-template-columns:1fr}
   }
   @media (max-width:520px){
     .search-row{flex-direction:column; align-items:stretch}
@@ -203,13 +211,55 @@
   <div class="empty" id="emptyState">没有匹配的条目。<br>试试只留一个关键词，或切换“全部”阵营/类别。</div>
   <div class="load-wrap" id="loadWrap" hidden><button type="button" class="load-btn" id="loadMoreBtn">加载更多</button></div>
 
-  <details class="about-box">
-    <summary>数据口径与来源</summary>
+  <div class="how-grid" aria-label="字段与来源说明">
+    <div class="how-item">
+      <b>数值字段怎么读</b>
+      <span><b>CD</b> 为技能冷却秒数，<b>开局</b> 为开局冷却，<b>持续</b> 为效果时长，<b>充能</b> 为可储存次数与单次充能时间；没有的字段显示为空，不用 0 代替。</span>
+    </div>
+    <div class="how-item">
+      <b>来源状态</b>
+      <span>「Wiki 原文」是 BWIKI 页面原文照录；「社区 Wiki / 社区实测」来自公开社区；「待复核 / 估算」提示该条口径有疑问，建议点开来源链接核对。</span>
+    </div>
+    <div class="how-item">
+      <b>口径冲突</b>
+      <span>不同来源数值不一致时，卡片会用浅色提示框并列显示「口径冲突」，不去硬压成一个数；查角色全部特质可点角色卡抽取里的「详情」。</span>
+    </div>
+  </div>
+
+  <details class="about-box" open>
+    <summary>数据口径与来源（点开 / 收起）</summary>
+    <h3>收录范围</h3>
     <ul>
-      <li>共 293 条机制数值：角色技能 211 条、辅助特质 8 条、手持物 8 条、天赋/机制 17 条、基础数值 49 条；另有 90 个角色外在特质用于角色卡片。</li>
-      <li>数据整理自 <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI</a> 与公开社区 Wiki（2026-12-23 至 2026-12-24 整理，S46 版本）。每条保留原始来源链接；来源数值打架时并列展示，不擅自压成一个数。</li>
-      <li>“Wiki 原文 / 社区 Wiki / 社区实测 / 待复核”为来源状态；未录入的数值显示为缺失，不做估算。具体以游戏内当前版本为准。</li>
-      <li>工具只做场外数据查询，不读游戏客户端、不读内存、不做自动操作。角色抽卡见 <a href="characters.html">角色卡抽取</a>，源码在 <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a>。</li>
+      <li>共 293 条机制数值：角色技能 211 条、辅助特质 8 条、手持物 8 条、天赋 / 机制 17 条、基础数值 49 条；另有 90 个角色外在特质用于角色卡片与详情弹窗。</li>
+      <li>覆盖 90 个角色（求生者 54、监管者 36）；每条保留角色 / 阵营 / 类别、数值、说明、来源状态、来源链接与可选的口径冲突行。</li>
+    </ul>
+    <h3>来源与状态</h3>
+    <ul>
+      <li>数据整理自 <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI</a> 与公开社区 Wiki（2026-12-23 至 2026-12-24 整理，S46 版本）。每条尽量保留原始来源链接；链接缺失的条目仍保留来源名称，方便回查。</li>
+      <li><b>Wiki 原文</b>：BWIKI 页面原文；<b>社区 Wiki</b>：公开社区资料；<b>社区实测</b>：玩家实测整理；<b>待复核</b>：来源或口径待确认；<b>估算</b>：由规则推算，不作为官方定论。未录入的数值显示缺失，不猜。</li>
+      <li>27 条基础数值在原资料页没有独立说明，卡片会提示「原文未单列说明；数值见上方」，不把空白当错误。</li>
+    </ul>
+    <h3>搜索与筛选</h3>
+    <ul>
+      <li>搜索同时匹配角色名、技能名、类别与关键词（如“闪现”“擦刀”“密码机”）；阵营筛选分监管 / 求生 / 基础，类别筛选分角色技能 / 辅助特质 / 手持物 / 天赋·机制 / 基础数值。</li>
+      <li>从角色卡页面的「详情」打开时，会带入 <code>?q=角色名</code> 过滤并显示角色横幅；「清空筛选」会同时清掉关键词、阵营、类别与 URL 查询参数。</li>
+      <li>列表每次加载 45 条，点「加载更多」继续；全部展开后按钮隐藏。所有筛选和渲染都在浏览器本地完成。</li>
+    </ul>
+    <h3>边界</h3>
+    <ul>
+      <li>只做场外数据查询，不读游戏客户端、不读内存、不做自动操作；具体数值与判定以游戏内当前版本为准。</li>
+      <li>角色详情见 <a href="characters.html">角色卡抽取</a>，工具口径总览见 <a href="reference.html#skills">工具口径与参考</a>。</li>
+    </ul>
+    <h3>参考与数据来源</h3>
+    <div class="ref-link-row">
+      <a href="https://wiki.biligame.com/dwrg/" target="_blank" rel="noopener">第五人格 BWIKI</a>
+      <a href="https://wiki.biligame.com/dwrg/%E5%A4%A9%E8%B5%8B" target="_blank" rel="noopener">BWIKI · 天赋</a>
+      <a href="https://wiki.biligame.com/dwrg/%E8%BE%85%E5%8A%A9%E7%89%B9%E8%B4%A8" target="_blank" rel="noopener">BWIKI · 辅助特质</a>
+      <a href="reference.html#skills">完整口径与参考 →</a>
+    </div>
+    <h3>更新记录</h3>
+    <ul>
+      <li>2026-12-25：补全字段说明、来源状态图例、搜索规则与基础数值空说明回退文案。</li>
     </ul>
   </details>
 </main>
@@ -393,6 +443,16 @@
       note.className = 'note-line';
       note.textContent = e.note;
       card.appendChild(note);
+    } else if (e.category === '基础数值') {
+      var baseNote = document.createElement('p');
+      baseNote.className = 'note-line';
+      baseNote.textContent = '基础数值条目：整理自资料页「其他数据」，原文未单列说明；数值见上方。';
+      card.appendChild(baseNote);
+    } else if (e.value) {
+      var shortNote = document.createElement('p');
+      shortNote.className = 'note-line';
+      shortNote.textContent = '来源页为摘要条目，原文未单列说明；数值见上方，可点来源链接回查。';
+      card.appendChild(shortNote);
     }
     if (e.alt && e.alt.length) {
       var alt = document.createElement('div');

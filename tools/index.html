@@ -126,6 +126,7 @@
       <p class="lead">这里把第五人格里能摊开算的东西整理成场外工具：抽珍宝、推理之径、角色卡、技能数值、区选概率，还有本机 HUD 连接。只做场外计算、数据整理和复盘，不碰游戏客户端，不读内存，也不提供外挂或自动操作。</p>
       <div class="hub-actions">
         <a class="btn primary" href="#calc">场外计算工具</a>
+        <a class="btn ghost" href="reference.html">工具口径与参考</a>
         <a class="btn ghost" href="#gallery">庄园同人画廊</a>
         <a class="btn ghost" href="#notes">机制与数据笔记</a>
         <a class="btn ghost" href="../ctf/index.html">CTF / 网络安全 →</a>
@@ -196,22 +197,22 @@
         <span class="tag live">第五人格 / 工具</span>
         <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7l9 13-9 21-9-21z"/><path d="M6 20h36M15 20l9 21 9-21M24 7v34"/></svg>
         <h3>抽珍宝概率估算</h3>
-        <p>按当前保底与预算，算出货概率和期望花费；200 / 250 抽保底与官方锚点都写在页面里。</p>
-        <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
+        <p>按当前保底与预算，算出货概率和期望花费；金 200 / 250 抽、紫 60 抽保底、免费抽抵扣与官方锚点都写在页面里。</p>
+        <div class="tool-foot"><span>网页计算器 · 金 / 紫双保底</span><span>打开 →</span></div>
       </a>
       <a class="card tool" href="dice.html">
         <span class="tag live">第五人格 / 工具</span>
         <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="14"/><path d="M24 26V16M24 26l7 4M20 9h8M24 9v3M17 40h14M24 40v3"/></svg>
         <h3>推理之径步数估算</h3>
-        <p>按每日签到、三胜、月卡和二十面骰，估算赛季结束前能不能走到目标格。</p>
-        <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
+        <p>支持每日胜 / 平 / 负、签到、月卡、二十面骰、赛季冲刺与自然周上限，估算赛季结束前能不能走到目标格。</p>
+        <div class="tool-foot"><span>网页计算器 · 冲刺 / 自然周</span><span>打开 →</span></div>
       </a>
       <a class="card tool" href="characters.html">
         <span class="tag live">第五人格 / 工具</span>
         <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="20" height="29" rx="3" transform="rotate(-8 20 24)"/><rect x="18" y="11" width="20" height="29" rx="3" transform="rotate(8 28 25)"/><path d="M28 21l5 7-5 7-5-7z"/></svg>
         <h3>角色卡随机抽取</h3>
-        <p>90 个角色，求生者 / 监管者分池，支持锁定、排除；抽取历史只存在浏览器本机。</p>
-        <div class="tool-foot"><span>网页抽卡 · 90 角色</span><span>打开 →</span></div>
+        <p>90 个角色，求生者 / 监管者分池，支持锁定、排除与完整特质详情弹窗；抽取历史只存在浏览器本机。</p>
+        <div class="tool-foot"><span>网页抽卡 · 90 角色 · 详情弹窗</span><span>打开 →</span></div>
       </a>
       <a class="card tool" href="skills.html">
         <span class="tag live">第五人格 / 工具</span>
@@ -231,8 +232,29 @@
         <span class="tag live">第五人格 / 工具</span>
         <svg class="tool-emblem" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="24" rx="4"/><path d="M12 35l-3 6M36 35l3 6M17 23c4-5 10-5 14 0-4 5-10 5-14 0z"/><circle cx="24" cy="23" r="3"/></svg>
         <h3>本机 HUD 连接</h3>
-        <p>连接 127.0.0.1:8765，查看识屏和对局录屏状态，点一下开始或停止录屏；令牌只存本机。</p>
+        <p>连接 127.0.0.1:8765，查看识屏和对局录屏状态、点一下开始或停止录屏；附接口字段、故障排查与本机令牌说明。</p>
         <div class="tool-foot"><span>本地连接 · 需 HUD 运行</span><span>打开 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="reference">
+    <div class="sec-head">
+      <h2>工具口径与参考</h2>
+      <p>6 个工具 · 公式、来源、边界与更新记录一页看完 · <a href="reference.html">完整口径页 →</a></p>
+    </div>
+    <div class="grid">
+      <a class="card tool" href="reference.html#treasure">
+        <span class="tag">口径 / 概率与进度</span>
+        <h3>抽珍宝 · 推理之径：公式怎么来</h3>
+        <p>金 200 / 250 抽与紫 60 抽保底、50 / 100 抽官方锚点、模拟曲线与硬保底；推理之径的胜平负积分、前 3 场额外分、自然周 42,000 / 冲刺 50,400 上限与精确卷积。</p>
+        <div class="tool-foot"><span>含官方公示与 BWIKI 链接</span><span>看口径 →</span></div>
+      </a>
+      <a class="card tool" href="reference.html#skills">
+        <span class="tag">口径 / 数据与连接</span>
+        <h3>角色 · 技能 · 区选 · HUD：数据从哪来</h3>
+        <p>90 角色 / 293 条数值的 BWIKI 来源与冲突口径；1311 场区选样本与 α=6 平滑；本机 HUD 的 4 个接口、令牌存储、故障排查与安全边界。</p>
+        <div class="tool-foot"><span>含样本阈值与未做事项</span><span>看口径 →</span></div>
       </a>
     </div>
   </section>

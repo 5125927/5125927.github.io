@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../assets/id5-decor.css">
 <script src="../theme.js"></script>
 <title>第五人格抽珍宝概率计算器 · 先算再玩</title>
-<meta name="description" content="第五人格抽珍宝概率估算：输入已抽次数与预算抽数，算距离保底、回声花费与出货概率。只用浏览器计算，不上传数据。">
+<meta name="description" content="第五人格抽珍宝概率估算：金 200 / 250 抽、紫 60 抽保底，输入已垫抽数、预算与免费抽数，算距离保底、回声花费与出货概率。只用浏览器计算，不上传数据。">
 <meta property="og:title" content="第五人格抽珍宝概率计算器 · 先算再玩">
-<meta property="og:description" content="抽之前先算一笔：距离保底、预算花费、出货概率。">
+<meta property="og:description" content="抽之前先算一笔：金 / 紫双保底、距离保底、预算花费与出货概率。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://5125927.github.io/tools/treasure.html">
 <meta property="og:url" content="https://5125927.github.io/tools/treasure.html">
@@ -93,6 +93,14 @@
   .stat span{display:block; color:var(--muted); font-size:11px; margin-bottom:4px}
   .stat b{display:block; font-size:15px; line-height:1.35}
   .stat small{display:block; color:var(--muted); font-size:11px; margin-top:3px}
+  .sub-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:16px 0 8px}
+  .sub-head h3{font-size:14px; margin:0}
+  .sub-head span{font-size:11px; color:var(--muted)}
+  .purple-stats .stat{background:rgba(var(--accent-rgb),.035)}
+  .purple-stats .stat b{color:var(--accent-2)}
+  .formula{display:block; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:8px 0; font-size:12px; color:var(--text-body); line-height:1.7}
+  .ref-link-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .ref-link-row a{font-size:12px; border:1px solid rgba(var(--accent-rgb),.35); border-radius:999px; padding:4px 10px; color:var(--accent)}
   .note{font-size:12px; color:var(--muted); line-height:1.7; margin:12px 0 0}
   .note b{color:var(--text-body); font-weight:600}
   .note.warn{color:var(--warn-text)}
@@ -101,6 +109,7 @@
   details p, details li{font-size:12px; color:var(--muted); line-height:1.75}
   details ul{margin:8px 0 0; padding-left:18px}
   details a{color:var(--accent)}
+  details h3{font-size:12px; margin:12px 0 4px; color:var(--text-body); letter-spacing:.2px}
   footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px}
   .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
   @media (max-width:820px){
@@ -201,6 +210,22 @@
         </div>
       </div>
 
+      <div class="field">
+        <label for="alreadyPurple">距上次奇珍（紫）已抽 <span class="hint">单独计数，60 抽必出</span></label>
+        <div class="input-row">
+          <input type="number" id="alreadyPurple" min="0" max="59" step="1" value="0" inputmode="numeric">
+          <span class="unit">抽</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="freePulls">免费 / 活动赠送抽数 <span class="hint">不花回声，仍计入概率</span></label>
+        <div class="input-row">
+          <input type="number" id="freePulls" min="0" max="1000" step="1" value="0" inputmode="numeric">
+          <span class="unit">抽</span>
+        </div>
+      </div>
+
       <p class="note warn">这是场外估算，不是官方逐抽概率表；抽卡量力而行，别拿生活费赌概率。</p>
     </section>
 
@@ -222,15 +247,55 @@
       <p class="note" id="expectedText">按这个模型估算，从当前 <b>0</b> 抽继续，平均还要约 <b>143</b> 抽才会出金（含硬保底）。</p>
       <p class="note" id="pityNote">如果没出，抽完后离硬保底还会剩 <b>100</b> 抽。</p>
 
-      <details>
-        <summary>口径与公式（点开看）</summary>
+      <div class="purple-block">
+        <div class="sub-head">
+          <h3>奇珍（紫）保底</h3>
+          <span>60 抽必出 · 含稀世</span>
+        </div>
+        <div class="stats purple-stats">
+          <div class="stat"><span>本轮至少出紫概率</span><b id="statPurpleProb">100%</b><small>奇珍或更高品质</small></div>
+          <div class="stat"><span>距紫保底还差</span><b id="statPurpleToPity">60 抽</b><small id="statPurpleCost">约 5,760 回声</small></div>
+          <div class="stat"><span>到下一件奇珍平均</span><b id="statPurpleExpected">36 抽</b><small>模型估算，含 60 抽保底</small></div>
+        </div>
+        <p class="note" id="purpleNote">奇珍按独立保底估算；已抽 0 抽，再抽 100 抽已覆盖 60 抽紫保底。</p>
+      </div>
+
+      <details open>
+        <summary>口径与参考（点开 / 收起）</summary>
+        <h3>功能范围</h3>
         <ul>
-          <li><b>新赛季精华</b>：2025-04-03 起常规赛季精华 200 抽必出稀世，官方平均单次掉率 0.7%，公示累计概率：50 抽 6.3%、100 抽 25%。</li>
-          <li><b>记忆珍宝 / 旧赛季</b>：250 抽必出稀世，官方平均单次掉率 0.5%，公示累计概率同样是 50 抽 6.3%、100 抽 25%。</li>
-          <li><b>估算方式</b>：用平滑递增的累计风险曲线拟合官方 50 抽、100 抽累计概率，到硬保底那一抽强制 100%；50 抽、100 抽与公示一致，中间抽数为估算。代入 200 抽池时，模型隐含平均单次出金率约 0.70%，与官方“平均 0.7%”一致。</li>
-          <li><b>价格</b>：单抽 96 回声、十连 960 回声；按 1 元 = 10 回声折算人民币，未计充值渠道折扣、礼包和免费获取的精华。</li>
-          <li><b>不含</b>：奇珍（紫）保底、重复时装、碎片和活动赠送。</li>
-          <li>参考：<a href="https://id5.163.com/news/update/20190807/26477_827001.html" target="_blank" rel="noopener">第五人格官方概率公示</a> · <a href="https://wiki.biligame.com/dwrg/%E7%AC%AC42%E8%B5%9B%E5%AD%A3%E7%B2%BE%E5%8D%8E2" target="_blank" rel="noopener">BWIKI 概率说明</a></li>
+          <li><b>稀世（金）</b>：按已垫抽数与预算抽数，估算至少出一件稀世的概率、距离硬保底的抽数、到保底共需回声和平均剩余抽数。</li>
+          <li><b>奇珍（紫）</b>：按距上次奇珍的垫抽数，估算本轮至少出一件奇珍或更高品质的概率、距离 60 抽紫保底的抽数与平均抽到奇珍的抽数。</li>
+          <li><b>花费</b>：单抽 96 回声、十连 960 回声；按 1 元 = 10 回声折算人民币；填入免费 / 活动赠送抽数后，只按剩余付费抽数算回声。</li>
+        </ul>
+        <h3>稀世（金）口径</h3>
+        <ul>
+          <li><b>常规赛季精华</b>：2025-04-03（第 37 赛季精华 3）起 200 抽必出稀世；官方平均单次掉率 0.7%，公示累计概率：50 抽 6.3%、100 抽 25%。</li>
+          <li><b>记忆珍宝 / 旧赛季</b>：250 抽必出稀世；官方平均单次掉率 0.5%，公示累计概率同样是 50 抽 6.3%、100 抽 25%。</li>
+          <li><b>估算方式</b>：用平滑累计风险曲线拟合 50 / 100 两个官方锚点，到硬保底那一抽强制 100%。代入 200 抽池时，模型隐含平均单次出金率约 0.70%，与官方口径一致；中间抽数属估算，不是官方逐抽概率表。</li>
+          <li><span class="formula">S金(k) = exp(−a × k^r)；P(已垫 s 抽后再抽 n 抽出金) = 1 − S金(s+n) / S金(s)</span>其中 r 与 a 由 S金(50)=93.7%、S金(100)=75% 解出；s+n 达到 200（或 250）时概率直接记为 100%。</li>
+        </ul>
+        <h3>奇珍（紫）口径</h3>
+        <ul>
+          <li>官方公示：前 15 抽累计 10%、前 30 抽累计 38%、第 60 抽必出奇珍或更高品质，平均单次掉率 2.5%；最多连续获得 2 次相同奇珍时装。</li>
+          <li>本工具用同型风险曲线拟合 15 / 30 两个官方锚点，第 60 抽强制 100%，平均抽到奇珍约 36 抽；已垫抽数按“距上次奇珍或更高品质”单独计数。</li>
+          <li>奇珍与稀世分开估算：本轮出稀世也算“奇珍或更高”，但模型不联动重置两套保底计数；游戏内实际以当前版本规则为准。</li>
+        </ul>
+        <h3>未计与边界</h3>
+        <ul>
+          <li>未计重复时装转化碎片、充值渠道折扣、礼包折扣、官方额外活动赠送、十连额外保底差异（如十连至少独特）；免费抽数请在输入框手动填写。</li>
+          <li>不同珍宝池是否共享保底、联动 / 深渊珍宝的特殊规则，以游戏内公示为准；本页只针对常规赛季精华与记忆珍宝 / 旧赛季。</li>
+        </ul>
+        <h3>参考与数据来源</h3>
+        <div class="ref-link-row">
+          <a href="https://id5.163.com/news/update/20190807/26477_827001.html" target="_blank" rel="noopener">第五人格官方 · 宝箱概率公示</a>
+          <a href="https://wiki.biligame.com/dwrg/%E7%AC%AC37%E8%B5%9B%E5%AD%A3%E7%B2%BE%E5%8D%8E3" target="_blank" rel="noopener">BWIKI · 第 37 赛季精华 3 概率公示</a>
+          <a href="https://www.bilibili.com/opus/1051186421050638336" target="_blank" rel="noopener">2025-04-03 维护公告（200 抽保底调整）</a>
+          <a href="reference.html#treasure">完整口径与参考 →</a>
+        </div>
+        <h3>更新记录</h3>
+        <ul>
+          <li>2026-12-25：新增奇珍（紫）60 抽保底估算、免费 / 活动赠送抽数输入与完整口径说明。</li>
         </ul>
       </details>
     </section>
@@ -253,6 +318,8 @@
   var poolButtons = document.querySelectorAll('[data-pool]');
   var alreadyEl = document.getElementById('already');
   var pullsEl = document.getElementById('pulls');
+  var alreadyPurpleEl = document.getElementById('alreadyPurple');
+  var freePullsEl = document.getElementById('freePulls');
   var probBigEl = document.getElementById('probBig');
   var probBarEl = document.getElementById('probBar');
   var verdictEl = document.getElementById('verdict');
@@ -265,6 +332,11 @@
   var statPityCostSubEl = document.getElementById('statPityCostSub');
   var expectedTextEl = document.getElementById('expectedText');
   var pityNoteEl = document.getElementById('pityNote');
+  var statPurpleProbEl = document.getElementById('statPurpleProb');
+  var statPurpleToPityEl = document.getElementById('statPurpleToPity');
+  var statPurpleCostEl = document.getElementById('statPurpleCost');
+  var statPurpleExpectedEl = document.getElementById('statPurpleExpected');
+  var purpleNoteEl = document.getElementById('purpleNote');
 
   function fmtInt(n) {
     return Math.round(n).toLocaleString('zh-CN');
@@ -296,12 +368,18 @@
   function render() {
     var already = Number(alreadyEl.value);
     var pulls = Number(pullsEl.value);
+    var alreadyPurple = Number(alreadyPurpleEl.value);
+    var freePulls = Number(freePullsEl.value);
     if (!isFinite(already)) already = 0;
     if (!isFinite(pulls)) pulls = 0;
+    if (!isFinite(alreadyPurple)) alreadyPurple = 0;
+    if (!isFinite(freePulls)) freePulls = 0;
     var pool = T.POOLS[poolId];
     already = Math.max(0, Math.min(pool.pity - 1, Math.floor(already)));
     pulls = Math.max(0, Math.min(1000, Math.floor(pulls)));
-    var r = T.summary(poolId, already, pulls);
+    alreadyPurple = Math.max(0, Math.min(T.PURPLE_PITY - 1, Math.floor(alreadyPurple)));
+    freePulls = Math.max(0, Math.min(pulls, Math.floor(freePulls)));
+    var r = T.summary(poolId, already, pulls, { alreadyPurple: alreadyPurple, freePulls: freePulls });
 
     probBigEl.textContent = fmtPct(r.prob);
     probBarEl.style.width = Math.round(r.prob * 1000) / 10 + '%';
@@ -326,11 +404,17 @@
     }
 
     statToPityEl.textContent = fmtInt(r.toPity) + ' 抽';
-    statToPitySubEl.textContent = '约 ' + fmtInt(r.toPity * T.PRICE_PER_PULL) + ' 回声';
+    statToPitySubEl.textContent = r.freePulls > 0
+      ? ('免费 ' + fmtInt(r.freePulls) + ' 抽后约 ' + fmtInt(r.costToPity) + ' 回声')
+      : ('约 ' + fmtInt(r.toPity * T.PRICE_PER_PULL) + ' 回声');
     statNowCostEl.textContent = fmtInt(r.costNow) + ' 回声';
-    statNowCostSubEl.textContent = '约 ' + fmtYuan(r.costNowYuan);
+    statNowCostSubEl.textContent = r.freePulls > 0
+      ? ('免费 ' + fmtInt(r.freePulls) + ' 抽 · 实付 ' + fmtInt(r.paidPulls) + ' 抽 ≈ ' + fmtYuan(r.costNowYuan))
+      : ('约 ' + fmtYuan(r.costNowYuan));
     statPityCostEl.textContent = fmtInt(r.costToPity) + ' 回声';
-    statPityCostSubEl.textContent = '约 ' + fmtYuan(r.costToPityYuan);
+    statPityCostSubEl.textContent = r.freePulls > 0
+      ? ('免费抽抵扣后约 ' + fmtYuan(r.costToPityYuan))
+      : ('约 ' + fmtYuan(r.costToPityYuan));
 
     expectedTextEl.innerHTML = '按这个模型估算，从当前 <b>' + fmtInt(r.already) + '</b> 抽继续，平均还要约 <b>' +
       fmtInt(Math.round(r.expectedRemaining)) + '</b> 抽才会出金（含硬保底）。';
@@ -341,6 +425,21 @@
       pityNoteEl.innerHTML = '<b>这轮预算够到硬保底：最晚第 ' + fmtInt(pool.pity) + ' 抽必出，概率按 100% 计。</b>';
     } else {
       pityNoteEl.innerHTML = '如果没出，抽完后离硬保底还会剩 <b>' + fmtInt(r.toPity - r.pulls) + '</b> 抽。';
+    }
+
+    statPurpleProbEl.textContent = fmtPct(r.purpleProb);
+    statPurpleToPityEl.textContent = fmtInt(r.purpleToPity) + ' 抽';
+    statPurpleCostEl.textContent = r.freePulls > 0
+      ? ('免费 ' + fmtInt(Math.min(r.freePulls, r.purpleToPity)) + ' 抽后约 ' + fmtInt(Math.max(0, r.purpleToPity - r.freePulls) * T.PRICE_PER_PULL) + ' 回声')
+      : ('约 ' + fmtInt(r.purpleToPity * T.PRICE_PER_PULL) + ' 回声');
+    statPurpleExpectedEl.textContent = fmtInt(Math.round(r.purpleExpectedRemaining)) + ' 抽';
+    if (r.pulls === 0) {
+      purpleNoteEl.textContent = '把“准备再抽多少抽”填成大于 0 的数，就能看到紫保底概率。';
+    } else if (r.reachPurplePity) {
+      purpleNoteEl.innerHTML = '<b>这轮预算覆盖 60 抽紫保底：最晚再抽 ' + fmtInt(r.purpleToPity) + ' 抽必出奇珍或更高品质。</b>';
+    } else {
+      purpleNoteEl.innerHTML = '如果没出紫，抽完后离 60 抽紫保底还会剩 <b>' + fmtInt(r.purpleToPity - r.pulls) +
+        '</b> 抽；奇珍按独立保底估算，出稀世通常同时重置紫计数，具体以游戏内为准。';
     }
   }
 
@@ -355,6 +454,8 @@
   });
   alreadyEl.addEventListener('input', render);
   pullsEl.addEventListener('input', render);
+  alreadyPurpleEl.addEventListener('input', render);
+  freePullsEl.addEventListener('input', render);
   setPool('200');
 })();
 </script>

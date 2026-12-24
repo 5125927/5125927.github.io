@@ -145,6 +145,9 @@
   .about-box p, .about-box li{font-size:12px; color:var(--muted); line-height:1.75}
   .about-box ul{margin:8px 0 0; padding-left:18px}
   .about-box a{color:var(--accent)}
+  .about-box h3{font-size:12px; margin:12px 0 4px; color:var(--text-body); letter-spacing:.2px}
+  .ref-link-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .ref-link-row a{font-size:12px; border:1px solid rgba(var(--accent-rgb),.35); border-radius:999px; padding:4px 10px; color:var(--accent)}
   .formula{font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--code-text); background:var(--input-bg); border:1px solid var(--line); border-radius:7px; padding:3px 7px; display:inline-block; margin-top:3px}
   footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px}
   .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
@@ -269,16 +272,36 @@
     </div>
   </div>
 
-  <details class="about-box">
-    <summary>数据口径与来源</summary>
+  <details class="about-box" open>
+    <summary>数据口径与来源（点开 / 收起）</summary>
+    <h3>样本与字段</h3>
     <ul>
-      <li>样本来自公开选点助手仓库（<a href="https://github.com/zhou1736948757-cpu/notes" target="_blank" rel="noopener">github.com/zhou1736948757-cpu/notes</a>）的 CSV：39 个文件、有效 1311 场，覆盖 9 张排位图、35 位监管者。页面只保留地图、监管者、监管区号和 4 个求生区号，不保留原视频、记录 ID 与备注。</li>
-      <li>区号按 pkuidv 区号换算（CSV 的 x=行、y=列；湖景村、月亮河公园为 4 列 12 区）。热图方位仅表示区域相对位置，不是地图实景。</li>
-      <li>选“全部监管”时，热图百分比就是本图原始样本占比；选单个监管时，使用平滑概率：该监管 n 场与全图先验按 α=6 融合，避免几场样本直接给出 0% 或 100%。</li>
-      <li><span class="formula">p = n/(n+6) × p该监管 + 6/(n+6) × p全图</span>；格内小字与右侧组合里的场次都是原始场次。</li>
-      <li>求生组合按 4 个区号排序去重后统计频次，只展示前 8 个组合；组合百分比分母是该筛选下的总场次。</li>
-      <li>数据局限：公开视频样本存在选择偏差，不等于官方全部对局；单个监管、单个区选下的样本量往往很小，波动大，只适合作场外参考。数据整理于 2026-12-24，具体以游戏内当前版本为准。</li>
-      <li>页面纯前端运行、不采集数据；源码在 <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a>，采用非商业 · 禁止 AI 源可见许可。</li>
+      <li>样本来自公开选点助手仓库（<a href="https://github.com/zhou1736948757-cpu/notes" target="_blank" rel="noopener">github.com/zhou1736948757-cpu/notes</a>）的 CSV：39 个文件、有效 1311 场，覆盖 9 张排位图、35 位监管者。页面只保留地图、监管者、监管区号和 4 个求生区号，不保留原视频、记录 ID、备注等可能涉及个人的字段。</li>
+      <li>每行记录 = 一局里监管首轮区选与 4 名求生者的区选；同一局的 4 个求生区号排序去重后作为一个组合。区号按 pkuidv 区号换算（CSV 的 x=行、y=列；湖景村、月亮河公园为 4 列 12 区）。</li>
+      <li>热图方位只表示区域相对位置，不是地图实景；“全部监管”视图汇总所有监管样本，切具体监管只统计该监管的样本。</li>
+    </ul>
+    <h3>数字怎么算</h3>
+    <ul>
+      <li><b>全部监管</b>：热图格内百分比 = 该区在本图的原始样本占比；右侧求生组合 = 当前筛选下的原始频次占比，分母是该筛选下的总场次。</li>
+      <li><b>单个监管</b>：使用平滑概率，把该监管的 n 场和全图先验按 α=6 融合，避免几场样本直接给出 0% 或 100%。</li>
+      <li><span class="formula">p = n/(n+6) × p该监管 + 6/(n+6) × p全图</span>格内小字与右侧组合里的场次始终是原始场次，不是加权后的虚拟场次。</li>
+      <li>组合列表只展示前 8 个求生组合；点热图某区后，右侧只看“监管选了该区”的子集，再点一次取消联动。</li>
+    </ul>
+    <h3>样本量与读图边界</h3>
+    <ul>
+      <li>小样本提示按所选监管在该图的场次触发：少于 20 场提示「样本仍偏少」，少于 10 场提示「小样本提醒」；没有样本时明确提示无样本。不同监管的样本量差距很大，先看场次再看百分比。</li>
+      <li>公开视频样本存在选择偏差（热门监管、热门地图和高手局更容易被录），不等于官方全部对局；单个监管、单个区选下往往只有几场到几十场，波动大，只适合场外参考。</li>
+      <li>数据整理于 2026-12-24；游戏地图、区号或排位池调整后以游戏内当前版本为准，旧样本不会自动代表新版本环境。</li>
+    </ul>
+    <h3>参考与数据来源</h3>
+    <div class="ref-link-row">
+      <a href="https://github.com/zhou1736948757-cpu/notes" target="_blank" rel="noopener">原始 CSV 仓库</a>
+      <a href="https://wiki.biligame.com/dwrg/%E5%9C%B0%E5%9B%BE" target="_blank" rel="noopener">BWIKI · 地图</a>
+      <a href="reference.html#zone">完整口径与参考 →</a>
+    </div>
+    <h3>更新记录</h3>
+    <ul>
+      <li>2026-12-25：补全样本字段、平滑公式解释、小样本阈值与边界说明。</li>
     </ul>
   </details>
 </main>

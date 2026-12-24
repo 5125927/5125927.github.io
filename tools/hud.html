@@ -105,6 +105,13 @@
   .steps li{margin:6px 0}
   .steps code,.about code{font-family:ui-monospace,Consolas,monospace; font-size:12px; background:var(--input-bg); border:1px solid var(--line); border-radius:6px; padding:1px 5px; color:var(--code-text)}
   .foot-note{font-size:12px; color:var(--muted); margin:12px 0 0}
+  .sub-h3{font-size:13px; color:var(--text); margin:16px 0 7px; letter-spacing:.2px}
+  .sub-h3:first-of-type{margin-top:0}
+  .about-list{margin:0; padding-left:18px; color:var(--muted); font-size:12px; line-height:1.8}
+  .about-list li{margin:4px 0}
+  .about-list strong{color:var(--text-body)}
+  .ref-link-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .ref-link-row a{font-size:12px; border:1px solid rgba(var(--accent-rgb),.35); border-radius:999px; padding:4px 10px; color:var(--accent)}
   .foot-note a{color:var(--accent)}
   footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:12px}
   .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
@@ -217,6 +224,58 @@
       <li>点「开始录屏 / 停止录屏」。停止后录像在本机 <code>records</code> 目录，最新一条会显示在「最近录像」。</li>
     </ol>
     <p class="foot-note">安全边界：本机 API 由 HUD 进程启动，只监听 <code>127.0.0.1:8765</code>；跨域只允许 <code>https://5125927.github.io</code>，其他网页拿不到令牌也读不到状态。关掉 HUD 后本页自动显示未连接。</p>
+  </section>
+
+  <section class="panel" aria-label="口径与参考">
+    <div class="panel-head">
+      <h2>口径与参考</h2>
+      <p>本机 API 字段、刷新规则、故障排查与边界</p>
+    </div>
+
+    <h3 class="sub-h3">本页能做什么</h3>
+    <ul class="about-list">
+      <li><strong>连接本机 HUD</strong>：填令牌后每 3 秒轮询一次状态，页面切到后台时暂停轮询，回到前台立即刷新；断线或关掉 HUD 会显示未连接并禁用录屏按钮。</li>
+      <li><strong>开关对局录屏</strong>：点击按钮调用本机 HUD 的录屏总开关，效果等同于 HUD 顶栏「录屏」和热键 Shift+F8；开始 / 停止都由你的点击触发，不自动开始或发布。</li>
+      <li><strong>查看状态</strong>：显示是否录制、当前录像文件名与已录秒数、自动识屏是否暂停、HUD 浮窗是否显示、接口端口、最近录像的文件名 / 大小 / 修改时间。</li>
+    </ul>
+
+    <h3 class="sub-h3">接口与状态字段</h3>
+    <div class="grid">
+      <div class="kv"><div class="k">GET /api/health（无需令牌）</div><div class="v">探活：确认本机 HUD 是否在 127.0.0.1:8765 运行</div></div>
+      <div class="kv"><div class="k">GET /api/status（X-ID5-Token）</div><div class="v">recording · recording_name · recording_elapsed_s · watcher_paused · hud_visible · api_port</div></div>
+      <div class="kv"><div class="k">GET /api/records/latest（X-ID5-Token）</div><div class="v">最近一条录像的 name · bytes · modified</div></div>
+      <div class="kv"><div class="k">POST /api/record/toggle（X-ID5-Token）</div><div class="v">切换录屏并返回 recording 与提示 message；令牌失效返回 401</div></div>
+      <div class="kv"><div class="k">令牌请求头</div><div class="v">X-ID5-Token，长度至少 24 位；错误或不带令牌返回 401</div></div>
+      <div class="kv"><div class="k">轮询与超时</div><div class="v">状态每 3 秒刷新；手动连接 / 检查最多等 25 秒，单次请求默认 6 秒超时</div></div>
+    </div>
+
+    <h3 class="sub-h3">令牌怎么存</h3>
+    <ul class="about-list">
+      <li>勾选「保存到本机浏览器」时令牌写入 <code>localStorage</code>（键 <code>xs_id5_hud_token_v1</code>）；不勾选时只写入当前标签页的 <code>sessionStorage</code>。点「清除令牌」会同时清掉两处并断开连接。</li>
+      <li>令牌只在浏览器与本机 <code>127.0.0.1:8765</code> 之间使用，不经过本站服务器、不上传、不写日志；清除浏览器站点数据也会清掉令牌。</li>
+    </ul>
+
+    <h3 class="sub-h3">常见问题排查</h3>
+    <ul class="about-list">
+      <li><strong>一直显示未连接</strong>：先确认 HUD 浮窗已出现、<code>http://127.0.0.1:8765/</code> 能打开；若浏览器弹出「访问本地网络 / 设备」提示，点允许；公司网络或安全软件拦截时，直接用本机控制页操作。</li>
+      <li><strong>提示令牌不对（401）</strong>：令牌可能复制不完整，或 HUD 重启后更换了令牌；回本机控制页重新复制并点「保存并连接」。</li>
+      <li><strong>已连接但录屏按钮不可用</strong>：检查是否有上一次操作还没完成（按钮会短暂显示「处理中…」）；或到本机控制页看 HUD 是否报错，刷新页面后重试。</li>
+      <li><strong>看不到最新录像</strong>：最新录像来自 <code>records</code> 目录；录制停止后才会出现在最近列表中，只读取元信息，不读取视频内容。</li>
+    </ul>
+
+    <h3 class="sub-h3">安全边界与未做事项</h3>
+    <ul class="about-list">
+      <li>只做本机 HUD 的控制面板：不读游戏客户端、不读内存、不改游戏数据、不提供自动操作或绕过对局规则的功能；录像文件留在本机 <code>id5-assist\records</code>，不会上传或自动发布。</li>
+      <li>未做远程公网连接、多设备同步、云存档和录屏自动剪辑；换设备需在新设备本机控制页重新复制令牌。</li>
+      <li>本机控制页与 HUD 版本升级后，接口字段以本机 HUD 实际返回为准；若字段变更，以本机控制页显示为准。</li>
+    </ul>
+
+    <h3 class="sub-h3">参考</h3>
+    <div class="ref-link-row">
+      <a href="../blog/hud-connect.html">博客 · HUD 本机连接说明 →</a>
+      <a href="reference.html#hud">完整口径与参考 →</a>
+      <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub 源码</a>
+    </div>
   </section>
 </main>
 
