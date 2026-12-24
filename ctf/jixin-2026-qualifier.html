@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0c09">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<title>2026 冀信杯选拔赛复盘：8 次通关和 1 次止损 · 先算再玩</title>
+<meta name="description" content="2026 冀信杯选拔赛（初赛）赛后复盘：RSA 交叉对、静态 ELF ret2syscall、EXIF 元数据、PE CrackMe、位平面与文件尾、steghide 字形题、GPS 轨迹画字、AES Webshell 流量，以及 mirage 的止损记录。">
+<meta property="og:title" content="2026 冀信杯选拔赛复盘：8 次通关和 1 次止损 · 先算再玩">
+<meta property="og:description" content="初赛 9 题赛后复盘：不是标准答案，而是当时怎么想、在哪卡住、后来怎么补证据。">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://5125927.github.io/ctf/jixin-2026-qualifier.html">
+<meta property="og:url" content="https://5125927.github.io/ctf/jixin-2026-qualifier.html">
+<meta property="og:site_name" content="先算再玩">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8aa3c' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="ctf.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">算</span><span>先算再玩<small>欧阳 · 游戏与安全</small></span></a>
+    <nav class="links">
+      <a href="../index.html#tools">游戏工具</a>
+      <a href="index.html">CTF 笔记</a>
+      <a href="../blog/index.html">博客</a>
+      <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">CTF 笔记</a> / 2026 冀信杯 · 选拔赛复盘</p>
+  <span class="kicker">2026 冀信杯 · 选拔赛（初赛）· 9 题复盘</span>
+  <h1>2026 冀信杯选拔赛：8 次通关，和 1 次有理由的止损</h1>
+  <p class="lead">初赛的 9 个题包是后来才全部找回并归档的，所以这篇更像“赛后补写”：把当时怎么判断、哪一步走了弯路、后来补了什么证据都写清楚。8 题有结果，1 题停在止损线；没做出来的也照实写。公开版删去 Flag、账号、地址、密钥和完整脚本。</p>
+  <div class="meta"><span>2026-12-24</span><span>约 12 分钟</span><span class="tag">比赛 Writeup</span><span class="tag">冀信杯 2026</span><span class="tag">公开脱敏版</span></div>
+  <div class="callout"><p><strong>公开边界：</strong>本文只保留思路、判断依据、踩坑和复核方式。Flag、靶场与平台信息、账号口令、密钥/IV、真实 IP 和完整利用脚本都不上站；文中命令均为本地复现形态，不含可直接攻击线上目标的内容。</p></div>
+  <article class="article-body">
+    <div class="table-wrap"><table class="qual-table">
+      <thead><tr><th>题号</th><th>方向</th><th>题目</th><th>结果</th><th>一句话记忆</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>Crypto</td><td>RSA 交叉对</td><td>已解</td><td>相邻素数 Fermat，交叉对要回配</td></tr>
+        <tr><td>02</td><td>Pwn</td><td>“逆向 ELF”实为静态栈溢出</td><td>已解</td><td>别被题目标签骗了，先看保护与符号</td></tr>
+        <tr><td>03</td><td>Misc</td><td>雨过天晴</td><td>已解</td><td>先看 EXIF / XMP，再谈隐写</td></tr>
+        <tr><td>04</td><td>Reverse</td><td>PE CrackMe</td><td>已解</td><td>先跑一遍找成功/失败，再逆校验函数</td></tr>
+        <tr><td>05</td><td>Misc</td><td>位平面与文件尾</td><td>已解</td><td>位平面拆完，也别忘了看 JPEG 尾部</td></tr>
+        <tr><td>06</td><td>Misc</td><td>cybertronix 字形题</td><td>已解</td><td>常规隐写排干净，再轮到 steghide</td></tr>
+        <tr><td>07</td><td>Misc</td><td>GPS 轨迹画字</td><td>已解</td><td>坐标也能当像素，注意坐标轴方向</td></tr>
+        <tr><td>08</td><td>Misc</td><td>AES 加密 Webshell 流量</td><td>已解</td><td>先找到上传的源码，密钥在里面</td></tr>
+        <tr><td>09</td><td>Reverse</td><td>mirage 自定义虚拟机</td><td>止损</td><td>判死不是丢人，是留下证据后再停手</td></tr>
+      </tbody>
+    </table></div>
+
+    <nav class="toc" aria-label="题目目录">
+      <a href="#q01"><b>01</b>Crypto · RSA 交叉对</a>
+      <a href="#q02"><b>02</b>Pwn · 静态 ELF</a>
+      <a href="#q03"><b>03</b>Misc · 雨过天晴</a>
+      <a href="#q04"><b>04</b>Reverse · PE CrackMe</a>
+      <a href="#q05"><b>05</b>Misc · 位平面</a>
+      <a href="#q06"><b>06</b>Misc · cybertronix</a>
+      <a href="#q07"><b>07</b>Misc · GPS 轨迹</a>
+      <a href="#q08"><b>08</b>Misc · Webshell 流量</a>
+      <a href="#q09"><b>09</b>Reverse · mirage 止损</a>
+    </nav>
+
+    <section class="chal" id="q01">
+      <h2>01 · Crypto｜相邻素数与 RSA 交叉对</h2>
+      <p>题目把 flag 切成三段，用三组 RSA 参数分别加密。第一组最直观：两个素数是相邻素数，<code>q</code> 离 <code>p</code> 很近，直接从 <code>ceil(sqrt(n))</code> 做 Fermat 分解，几步就收敛，拿到 <code>p, q</code> 后按常规求私钥解出第一段。</p>
+      <p>后面两组才是坑：给的是 <code>n1 = p1·q1</code>、<code>n2 = p2·q2</code>，另外给了一个乘积 <code>N = n1·n2</code>。对 <code>N</code> 做 Fermat 能很快分出两个因子，但它们不是 <code>(p1,q1)</code>，而是交叉组合 <code>p1·q2</code> 和 <code>p2·q1</code>。直接拿交叉对当 RSA 的 <code>p, q</code> 去解，当然解不出明文。</p>
+      <p>回配时设 <code>dp=p2−p1</code>、<code>dq=q2−q1</code>。两个奇素数之差是偶数，所以只枚举偶数间隔；再写出关于 <code>p1</code> 的判别式，分别试两种符号，先看判别式是否完全平方，再看整除，最后必须用四个因子乘积等于 <code>N</code> 做硬校验。</p>
+      <p><strong>踩过的坑：</strong>把交叉对当答案；枚举步长没按 2 走，搜索量翻倍；判别式只试一种符号；候选过了判别式却不做乘积复核。后来整理成一条检查清单：先看素数生成关系，再决定用 Fermat 还是枚举回配。</p>
+    </section>
+
+    <section class="chal" id="q02">
+      <h2>02 · Pwn｜挂成“逆向”的静态 ELF 栈溢出</h2>
+      <p>题包名字写着“逆向 ELF”，实际看文件属性就知道方向错了：64 位静态链接、未 strip、无 PIE、无 canary、NX 开。因为没 strip，<code>.symtab</code> 里直接能捞出 <code>main</code> 和 <code>vuln</code>，反汇编 <code>vuln</code> 就看到 32 字节缓冲区配 256 字节的 <code>read</code>，返回地址偏移 40。</p>
+      <p>没有现成的 win 函数，二进制里也没有 <code>/bin/sh</code>，所以走 ret2syscall：先用 <code>read(0, bss, 16)</code> 把 <code>/bin/sh\0</code> 写进可写段，再 <code>execve(bss, 0, 0)</code>。所有 gadget 用反汇编逐条对齐，脚本在 WSL 里实跑拿到 shell 并输出 <code>uid=0</code>，才算真通。</p>
+      <p><strong>当年为什么没解出：</strong>之前把这题当动态链接 PIE 处理，只产出了一份 PLT 表，方向从第一步就错了；当时也没法跑 Linux ELF 验证。后来改法是先用符号表确认静态链接，再定点反汇编，最后用能运行的环境验收。</p>
+    </section>
+
+    <section class="chal" id="q03">
+      <h2>03 · Misc｜雨过天晴：答案在元数据里</h2>
+      <p>题目直接说明不是隐写，先信一半，再看文件：<code>file</code> 输出确认 JPEG 带 Exif 段。环境里没有 exiftool，就用 Pillow 同时读 EXIF 和 XMP 两个通道。</p>
+      <p>EXIF 的 Artist 标签、UTF-16 编码的 XPAuthor 扩展字段、以及 XMP 里的 <code>dc:creator</code> 三处指向完全相同的字符串。三处独立位置互证，就不太可能是某个巧合字段；内容也符合题目给的格式。像素层完全没参与解题。</p>
+      <p><strong>复盘：</strong>图片题顺序可以固定为：先看文件类型和元数据，再看文件尾/拼接，最后才是位平面、LSB 这类像素操作。先把成本最低的通道排完。</p>
+    </section>
+
+    <section class="chal" id="q04">
+      <h2>04 · Reverse｜PE CrackMe：先跑起来，再找校验函数</h2>
+      <p>拿到 <code>ckmpro1.exe</code> 先双击跑一遍：两个输入框（Name / Serial）和一个按钮，随便填会弹失败。这样后面在 IDA 里看到成功/失败分支，才能对得上号。没上来就从入口点顺着读，而是先从提示字符串和导入函数往回找校验逻辑。</p>
+      <p>关键函数在 IDA 里反编译后逻辑很薄：取 Name 的长度乘以一个固定常数，再加上 Name 首字符的 ASCII 值，转成十进制后拼上固定前缀和后缀，就是 Serial。乘数常数是 <code>0x17CFB</code>（十进制 97531），中间还用到一次异或 <code>0x55</code>。写成伪代码就是：</p>
+      <pre><code>serial = 前缀 + str(len(name) * 97531 + ord(name[0])) + 固定后缀</code></pre>
+      <p>按这个公式生成一组 Name/Serial 喂回程序，弹出 <code>Correct Serial!</code>，闭环。这里的教训是：CrackMe 的目标不是“脱壳”或“爆破”，而是找到那个比对函数，把规则反过来写成注册机。</p>
+    </section>
+
+    <section class="chal" id="q05">
+      <h2>05 · Misc｜位平面之后，别忘了看文件尾</h2>
+      <p>附件表面是一张画作。按隐写题的常规套路拆了 24 张位平面，没有直接看到可读文字；继续检查文件结构时，发现 JPEG 末尾还能切出一个完整的 JPEG 文件，打开后是白底黑字的答案。</p>
+      <p>这个顺序很值得记：位平面是一种可能，不是默认答案。先扫文件头尾、看是否追加了另一个文件，成本比逐位拆图低得多。切出来的文件能正常打开、内容完整，才作为证据收口。</p>
+    </section>
+
+    <section class="chal" id="q06">
+      <h2>06 · Misc｜cybertronix：常规隐写排完，才轮到 steghide</h2>
+      <p>这张照片先过了一遍常规检查：文件尾、EXIF、位平面、字符串都没有直接结果，排除表做干净后，才转向 <code>steghide</code>。从照片里抽出隐藏的压缩包，里面有一张标着“后半段”的图：画面上是 13 个 Predacon 符号。</p>
+      <p>符号看着像乱码，但数量固定、字形重复，明显是替换表。找 Predacon 字母表逐个对照，得到 13 位字符串，再和题目的前半段拼接。这里的关键不是工具多，而是<strong>把排除过程写下来</strong>：哪条通道试过、结果是什么，避免在同一条死路上来回绕。</p>
+    </section>
+
+    <section class="chal" id="q07">
+      <h2>07 · Misc｜GPS 轨迹画字：坐标轴也会骗人</h2>
+      <p>流量包里取出的是一串 GPS 坐标。把经纬度当平面坐标画成散点，一开始只是一团看不出规律的轨迹；把纬度方向翻转（上下镜像）之后，点阵变成了一行清楚的字母，按 flag 格式读出即可。</p>
+      <p><strong>为什么会这样：</strong>经纬度转平面图时，纬度增大方向通常向上，而图像坐标的 y 轴向下，直接画出来字就是倒的；如果不镜像，很容易误判成“只是轨迹”。之后做逐字切片，把每个字母的列区间标出来，确认不是靠脑补认字。</p>
+      <p><strong>复盘：</strong>数据可视化题先想“坐标轴方向和比例尺”，再想“图案本身是什么”。镜像、旋转、归一化这几个变换成本很低，应该先用一遍。</p>
+    </section>
+
+    <section class="chal" id="q08">
+      <h2>08 · Misc｜AES 加密 Webshell 流量</h2>
+      <p>抓包里先按会话分流：一条是正常的网站访问，另一条是攻击者 IP 对 Web 服务器的连续请求——先探测几个常见备份/配置路径（均 404），再上传一个 PHP 文件，随后对上传后的路径发起 6 次带 <code>d=</code> 参数的 POST。</p>
+      <p>突破口不在响应里，而在上传请求本身：<code>POST /upload.php</code> 的 multipart 内容里带着 webshell 源码，源码里硬编码了 AES-128-CBC 的 key 和 IV，请求与响应都是 base64 密文。拿到 key/IV 后，用脚本把 6 对请求与响应逐一解密，得到命令和回显。</p>
+      <ol>
+        <li>先看会话拓扑，排除正常业务流；</li>
+        <li>跟踪异常 TCP 流，定位上传包，把源码原样落盘；</li>
+        <li>按源码里的算法解密每一对 <code>d=</code> 请求和响应；</li>
+        <li>用 <code>dir</code> 输出里出现的文件名和大小，去交叉验证最后一条读取命令的结果。</li>
+      </ol>
+      <p><strong>踩过的坑：</strong>只在响应里搜明文，永远搜不到；源码里注释成“图片上传辅助脚本”，但函数调用已经暴露了 <code>shell_exec</code> 和 <code>openssl_decrypt</code>，所以不能只看注释，要读实际逻辑。</p>
+    </section>
+
+    <section class="chal" id="q09">
+      <h2>09 · Reverse｜mirage：一次有理由的止损</h2>
+      <p>这题最后没做出来，但我把它保留在复盘里，因为它比很多“已解”更能说明什么时候该停。</p>
+      <p><strong>现场判断：</strong>样本是 Windows x64 程序，核心是一条 48 跳的加密执行链，每一跳都是自定义虚拟机载荷。把每跳输出的 dword 归约后，仍然有 2 万多个唯一 DAG 节点；2200 多个双变量乘积、900 多条寄存器乘法，乘法深度达到几百层。它不是简单 MBA 恒等式能消掉的混淆，而是真实的数据流。</p>
+      <p>又补了几项验证：8×8 全耦合、逐位提升在第一级就失败；黑盒采样 1000 次，没有 3 字节以上的匹配，雪崩效应正常。也就是说，靠黑盒梯度或符号求逆，在比赛时间盒里都没有可行路径。</p>
+      <p><strong>止损决定：</strong>把“为什么判死”写成 8 条可复核的判据，归档后停手，不再重开。如果以后真要 revisit，方向也不是继续堆求逆，而是先识别算法族（是否由某些已知 KDF/混合原语构成）或从终局常量反推上游关系。</p>
+      <p><strong>复盘：</strong>CTF 里“没解出”不丢人，怕的是没有记录地反复重开同一道题。留下判据、写清哪条路走不通、下一步换什么假设，这本身就是可复用的结果。</p>
+    </section>
+
+    <div class="cta"><p>想看总决赛的 6 题完整复盘，或者去公开 writeup 里对照别人的思路。</p><a href="jixin-2026-finals.html">看总决赛 Writeup</a><a href="resources.html#writeups">公开 Writeup 推荐</a></div>
+  </article>
+  <div class="callout"><p><strong>公开版说明：</strong>本文来自个人赛后复盘。Flag、账号、靶场地址、密钥/IV、真实 IP、完整 payload 和附件原文已删去；只保留思路、证据结构与本地复现方法，不提供可以直接打到线上靶机的攻击串。</p></div>
+  <p class="back"><a href="index.html">← 返回 CTF 笔记</a></p>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 先算再玩 · 作者：欧阳</span>
+    <span>免费使用 · <a href="../support.html">支持我</a> · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

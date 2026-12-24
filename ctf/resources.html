@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0c09">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<title>CTF 资源推荐 · 先算再玩</title>
+<meta name="description" content="先算再玩整理的公开 CTF 资源入口：练题平台、学习知识库、常用工具和公开题解归档，附简短使用建议。">
+<meta property="og:title" content="CTF 资源推荐 · 先算再玩">
+<meta property="og:description" content="先算再玩整理的公开 CTF 资源入口：练题平台、学习知识库、常用工具和公开题解归档，附简短使用建议。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://5125927.github.io/ctf/resources.html">
+<meta property="og:url" content="https://5125927.github.io/ctf/resources.html">
+<meta property="og:site_name" content="先算再玩">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8aa3c' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="ctf.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">算</span><span>先算再玩<small>欧阳 · 游戏与安全</small></span></a>
+    <nav class="links">
+      <a href="../index.html#tools">游戏工具</a>
+      <a href="index.html">CTF 笔记</a>
+      <a href="../blog/index.html">博客</a>
+      <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">CTF 笔记</a> / 资源推荐</p>
+  <span class="kicker">CTF · 站外资源</span>
+  <h1>CTF 资源推荐：先挑一个，慢慢刷。</h1>
+  <p class="lead">整理了一些我平时会看、会用的公开入口，按练题、学习、工具和题解归档分了一下。它不是排行榜，也不保证每个都适合你；链接可能失效，遇到问题欢迎到 GitHub 说一声。</p>
+  <div class="callout"><p><strong>说明：</strong>我自己的本地索引和题解归档里有内部资料与未脱敏内容，不对外公开；站内 CTF 栏目只发公开赛事的脱敏复盘。这里只放公开可访问的源站，站外工具只建议在合法授权的环境里使用，链接和内容归原作者。</p></div>
+  <div class="callout"><p><strong>使用建议：</strong>先选一个平台刷完一小组题，不用同时收藏五个；看 writeup 前先记下自己的卡点，看完回本地复现；遇到激进 payload 只当分类参考，不要打到未授权目标。</p></div>
+  <section class="res-group">
+    <h2>练题平台</h2>
+    <p class="res-desc">想动手做题，从这里挑一个先刷起来。</p>
+    <div class="res-grid">
+      <a class="res-card" href="https://ctftime.org/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">CTFtime <span class="res-arrow">↗</span></span><span class="res-tag">赛事日历</span></div>
+        <p>看全球 CTF 比赛时间、赛制和排名；也可以从 writeups 入口反查题目。</p>
+      </a>
+      <a class="res-card" href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">OverTheWire <span class="res-arrow">↗</span></span><span class="res-tag">命令行闯关</span></div>
+        <p>通过 SSH 连上去闯关，Bandit 适合练 Linux 命令和基础排错。</p>
+      </a>
+      <a class="res-card" href="https://adworld.xctf.org.cn/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">攻防世界 <span class="res-arrow">↗</span></span><span class="res-tag">中文平台</span></div>
+        <p>有新手区、真题和赛事日历，适合国内读者从基础题开始。</p>
+      </a>
+      <a class="res-card" href="https://buuoj.cn/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">BUUCTF <span class="res-arrow">↗</span></span><span class="res-tag">历年真题</span></div>
+        <p>聚合了不少历年赛题，题库比较杂，建议按方向挑着刷。</p>
+      </a>
+      <a class="res-card" href="https://www.nssctf.cn/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">NSSCTF <span class="res-arrow">↗</span></span><span class="res-tag">中文平台</span></div>
+        <p>题目、比赛和题解社区都有，适合单刷或组队训练。</p>
+      </a>
+      <a class="res-card" href="https://www.ctfhub.com/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">CTFHub <span class="res-arrow">↗</span></span><span class="res-tag">技能树</span></div>
+        <p>按模块和技能树练题，适合按 Web、Misc 等方向补基础。</p>
+      </a>
+    </div>
+  </section>
+  <section class="res-group">
+    <h2>学习与知识库</h2>
+    <p class="res-desc">先补概念再看题，比直接背脚本有用。</p>
+    <div class="res-grid">
+      <a class="res-card" href="https://ctf-wiki.org/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">CTF Wiki <span class="res-arrow">↗</span></span><span class="res-tag">中文知识库</span></div>
+        <p>按 Web、Pwn、Crypto、Reverse、Misc 等方向整理基础概念和思路。</p>
+      </a>
+      <a class="res-card" href="https://cryptohack.org/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">CryptoHack <span class="res-arrow">↗</span></span><span class="res-tag">密码学闯关</span></div>
+        <p>从 XOR、RSA 到椭圆曲线的闯关式教程，边做题边补数学。</p>
+      </a>
+      <a class="res-card" href="https://pwn.college/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">pwn.college <span class="res-arrow">↗</span></span><span class="res-tag">二进制安全</span></div>
+        <p>系统化的 pwn 课程和在线实验环境，适合补栈、堆和系统基础。</p>
+      </a>
+      <a class="res-card" href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">PortSwigger Web Security Academy <span class="res-arrow">↗</span></span><span class="res-tag">Web 安全</span></div>
+        <p>Burp Suite 官方的免费 Web 安全课程，带交互实验，适合系统学漏洞。</p>
+      </a>
+      <a class="res-card" href="https://owasp.org/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">OWASP <span class="res-arrow">↗</span></span><span class="res-tag">安全实践</span></div>
+        <p>开放 Web 应用安全项目入口，适合查测试指南、常见风险和工具。</p>
+      </a>
+    </div>
+  </section>
+  <section class="res-group">
+    <h2>常用工具</h2>
+    <p class="res-desc">工具只是帮手，先想清楚要验证什么。</p>
+    <div class="res-grid">
+      <a class="res-card" href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">CyberChef <span class="res-arrow">↗</span></span><span class="res-tag">在线转换</span></div>
+        <p>浏览器里的编码、解码和数据处理工具，适合快速验证 Base64、XOR 等思路。</p>
+      </a>
+      <a class="res-card" href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">Wireshark <span class="res-arrow">↗</span></span><span class="res-tag">流量分析</span></div>
+        <p>抓包和协议分析工具，流量题和应急排查常用；先学显示过滤语法。</p>
+      </a>
+      <a class="res-card" href="https://github.com/Gallopsled/pwntools" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">pwntools <span class="res-arrow">↗</span></span><span class="res-tag">Pwn 脚本</span></div>
+        <p>Python 的 CTF 利用脚本库，Pwn 题常用；先读文档再改模板。</p>
+      </a>
+      <a class="res-card" href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">Ghidra <span class="res-arrow">↗</span></span><span class="res-tag">逆向分析</span></div>
+        <p>开源的反汇编与反编译工具，适合没有商业工具时做静态分析。</p>
+      </a>
+      <a class="res-card" href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">GTFOBins <span class="res-arrow">↗</span></span><span class="res-tag">提权速查</span></div>
+        <p>查 Unix 程序在授权环境中的提权或绕过用法；只在合法靶场使用。</p>
+      </a>
+    </div>
+  </section>
+  <section class="res-group" id="writeups">
+    <h2>公开 Writeup 与归档</h2>
+    <p class="res-desc">网上找到的 writeup 只放原文链接和推荐语，不搬运全文；看完别人的思路，记得回本地复现一遍。</p>
+    <div class="res-grid">
+      <a class="res-card" href="https://www.cnblogs.com/cuo-e/p/18383569" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">冀信杯 2024 · 参赛复盘（saga131）<span class="res-arrow">↗</span></span><span class="res-tag">同赛事旧题解</span></div>
+        <p>博客园上的公开参赛记录，写了 Misc 编码题的现场思路，可以对照同赛事的出题风格；内容归原作者。</p>
+      </a>
+      <a class="res-card" href="https://ctftime.org/writeups" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">CTFtime Writeups <span class="res-arrow">↗</span></span><span class="res-tag">公开题解</span></div>
+        <p>按赛事聚合的公开 writeups，适合做完题后对照别人的思路和口径。</p>
+      </a>
+      <a class="res-card" href="https://github.com/Dest1ny-Sec/Des-CTF-Knowledge/" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">Des-CTF-Knowledge <span class="res-arrow">↗</span></span><span class="res-tag">开源知识库</span></div>
+        <p>社区维护的 CTF 知识库与题解归档，内容较多，按目录查缺补漏。</p>
+      </a>
+      <a class="res-card" href="https://github.com/sajjadium/ctf-archives" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">sajjadium/ctf-archives <span class="res-arrow">↗</span></span><span class="res-tag">赛题归档</span></div>
+        <p>大量往届赛题的题面、附件和题解归档，适合本地复现和检索。</p>
+      </a>
+      <a class="res-card" href="https://github.com/firmianay/CTF-All-In-One" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">CTF-All-In-One <span class="res-arrow">↗</span></span><span class="res-tag">开源资料</span></div>
+        <p>GitHub 上的 CTF 学习资料和题解合集，适合当目录找基础专题。</p>
+      </a>
+      <a class="res-card" href="https://github.com/swisskyrepo/PayloadsAllTheThings" target="_blank" rel="noopener noreferrer">
+        <div class="res-top"><span class="res-name">PayloadsAllTheThings <span class="res-arrow">↗</span></span><span class="res-tag">速查手册</span></div>
+        <p>按漏洞类型整理的公开测试清单和参考，适合理解分类，不要照抄去打未授权目标。</p>
+      </a>
+    </div>
+  </section>
+  <div class="cta"><p>资源只是入口，真的进步还是得自己做题和复盘。</p><a href="index.html">回到 CTF 笔记</a></div>
+  <p class="back"><a href="index.html">← 返回 CTF 笔记</a></p>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 先算再玩 · 作者：欧阳</span>
+    <span>免费使用 · <a href="../support.html">支持我</a> · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

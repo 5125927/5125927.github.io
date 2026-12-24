@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0c09">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<title>为什么按比赛写 Writeup：先还原现场，再谈方法 · 先算再玩</title>
+<meta name="description" content="先算再玩的 CTF 栏目说明：按公开比赛归档 writeup，保留现场判断、证据链、弯路与复核；内部/校内/培训题不发，网上 writeup 只做外链。">
+<meta property="og:title" content="为什么按比赛写 Writeup：先还原现场，再谈方法 · 先算再玩">
+<meta property="og:description" content="按比赛归档 writeup，保留现场判断、证据链、弯路与复核；内部/校内/培训题不发，网上 writeup 只做外链。">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://5125927.github.io/ctf/why-ctf-notes.html">
+<meta property="og:url" content="https://5125927.github.io/ctf/why-ctf-notes.html">
+<meta property="og:site_name" content="先算再玩">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8aa3c' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="ctf.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">算</span><span>先算再玩<small>欧阳 · 游戏与安全</small></span></a>
+    <nav class="links">
+      <a href="../index.html#tools">游戏工具</a>
+      <a href="index.html">CTF 笔记</a>
+      <a href="../blog/index.html">博客</a>
+      <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">CTF 笔记</a> / 为什么按比赛写 Writeup</p>
+  <span class="kicker">栏目说明 · 复盘口径</span>
+  <h1>为什么按比赛写 Writeup，而不是继续堆题解摘要</h1>
+  <div class="meta"><span>2026-12-24</span><span>约 3 分钟</span><span class="tag">栏目说明</span><span class="tag">复盘方法</span><span class="tag">公开脱敏版</span></div>
+  <article class="article-body">
+    <p>之前站里放的是按题型整理的短笔记：一道题一小篇，重点在检查清单。好处是快，但看起来像提要，没有原来自己赛后写的那种“现场感”——当时先看到什么、第一反应是什么、在哪一步走错、后来怎么拐回来，这些最能复用的东西反而被压掉了。</p>
+    <p>所以栏目改成<strong>按比赛归档</strong>：一场比赛一篇长文，按题号顺序把过程写完整。方法留在过程里，不再单独抽成口号。</p>
+
+    <h2>一篇 writeup 保留什么</h2>
+    <ol>
+      <li><strong>现场看到什么：</strong>题面、附件、日志、响应里的第一信号。</li>
+      <li><strong>第一反应和排除法：</strong>先试了什么、为什么排除，不只是“正确路径”。</li>
+      <li><strong>关键证据：</strong>事件 ID、结构字段、命令输出、交叉验证点。</li>
+      <li><strong>走过的弯路：</strong>误判分类、选错爆破对象、工具报错根因、长度/顺序这类小坑。</li>
+      <li><strong>怎么复核：</strong>怎样确认不是蒙对，能不能用另一条路径互证。</li>
+    </ol>
+
+    <h2>哪些发，哪些不发</h2>
+    <ul>
+      <li><strong>发：</strong>公开赛事里自己做过的题，赛后重新整理、脱敏后的复盘；公开可查的 writeup 与资源只做外链推荐。</li>
+      <li><strong>不发：</strong>内部/校内比赛、单位培训模拟题、内部平台上的测试赛，以及赛题原件、附件、完整攻击脚本。</li>
+      <li><strong>不搬运：</strong>网上找到的别人的 writeup，只给原文链接和一句推荐语，不复制全文、不抹署名；如作者要求下架，删链接即可。</li>
+    </ul>
+
+    <h2>公开版会删掉什么</h2>
+    <p>本地题解里有 Flag、靶场地址、账号、口令、哈希、token、真实 IP 和能直接跑的脚本。搬到公开站时一律删去或换成占位符：</p>
+    <ul>
+      <li>只保留思路、结构、事件 ID、命令行形态和本地复现方法；</li>
+      <li>不提供可以直接照抄去打线上靶机的完整 payload；</li>
+      <li>页面只出现品牌「先算再玩」和作者别名「欧阳」，不放真实姓名、学校、单位、城市、生日等个人信息；</li>
+      <li>不整段转载题面与官方材料。</li>
+    </ul>
+
+    <h2>目前放了什么</h2>
+    <ul>
+      <li><a href="jixin-2026-finals.html">2026 冀信杯 · 总决赛</a>：6 题完整复盘，从图片隐写到 WinRM 加密流量、MQTT OTA 与固件保留区。</li>
+      <li><a href="jixin-2026-qualifier.html">2026 冀信杯 · 选拔赛（初赛）</a>：9 题复盘，8 题有结果，1 题记录止损理由。</li>
+      <li><a href="resources.html#writeups">公开 Writeup 与资源</a>：练题平台、知识库、工具和公开题解归档，含同赛事 2024 年公开复盘外链。</li>
+    </ul>
+    <p>后面就按“打完一场、补完证据、再发一篇”的节奏更新。写得不一定全，发现错误欢迎到 GitHub 提 issue。</p>
+
+    <div class="cta"><p>想直接看完整过程，从 2026 冀信杯总决赛开始。</p><a href="jixin-2026-finals.html">读总决赛 Writeup</a><a href="jixin-2026-qualifier.html">读选拔赛复盘</a></div>
+  </article>
+  <div class="callout"><p><strong>公开版说明：</strong>本文是栏目口径说明，不包含具体题目答案或攻击步骤。</p></div>
+  <p class="back"><a href="index.html">← 返回 CTF 笔记</a></p>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 先算再玩 · 作者：欧阳</span>
+    <span>免费使用 · <a href="../support.html">支持我</a> · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

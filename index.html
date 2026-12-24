@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0f0c09">
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
-<title>先算再玩 · 游戏数据工具</title>
-<meta name="description" content="先算再玩，作者欧阳：一个会写代码的游戏玩家，做免费、开源的第五人格工具与游戏数据攻略。">
-<meta property="og:title" content="先算再玩 · 游戏数据工具">
-<meta property="og:description" content="会写代码的游戏玩家｜工具·数据·攻略｜全部开源免费">
+<title>先算再玩 · 第五人格工具与 CTF 笔记</title>
+<meta name="description" content="先算再玩，作者欧阳：平时打第五人格，也做点 CTF 和网络安全笔记。这里放免费的第五人格小工具、游戏数据和题解复盘。">
+<meta property="og:title" content="先算再玩 · 第五人格工具与 CTF 笔记">
+<meta property="og:description" content="游戏里算概率，安全里算证据｜第五人格小工具 · CTF 笔记">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://5125927.github.io/">
 <meta property="og:url" content="https://5125927.github.io/">
@@ -109,10 +109,11 @@
   <div class="wrap nav">
     <a class="brand" href="#top">
       <span class="mark">算</span>
-      <span>先算再玩<small>欧阳 · 游戏工具</small></span>
+      <span>先算再玩<small>欧阳 · 游戏与安全</small></span>
     </a>
     <nav class="links">
-      <a href="#tools">工具</a>
+      <a href="#tools">游戏工具</a>
+      <a href="#ctf">CTF 笔记</a>
       <a href="#blog">博客</a>
       <a href="#about">关于</a>
       <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
@@ -124,32 +125,32 @@
 <main class="wrap" id="top">
   <div class="hero">
     <div>
-      <span class="kicker">欧阳 · TOOLS FOR GAMERS</span>
+      <span class="kicker">欧阳 · 游戏工具与 CTF 笔记</span>
       <h1>先算，<span>再玩。</span></h1>
       <p class="lead">
-        我是欧阳，一个<b>会写代码的游戏玩家</b>。<br>
-        这里放我做的免费游戏工具、数据攻略和开发踩坑记录。<br>
-        不卖课，不搞外挂，全部开源。
+        我是欧阳，平时打第五人格，也做点 <b>CTF 和网络安全笔记</b>。<br>
+        这里放我折腾的小工具、游戏数据，还有学习过程中的题解复盘。<br>
+        写得不一定全，但尽量把口径和证据摆清楚。
       </p>
       <div class="cta">
-        <a class="btn primary" href="#tools">看工具</a>
-        <a class="btn ghost" href="https://github.com/5125927" target="_blank" rel="noopener">去 GitHub 看源码</a>
+        <a class="btn primary" href="#tools">看游戏工具</a>
+        <a class="btn ghost" href="ctf/index.html">看 CTF 笔记</a>
       </div>
     </div>
     <aside class="hero-side">
       <div class="card">
         <h3>我的三条规矩</h3>
         <div class="rule"><i>01</i><span>先定口径，再算数字</span></div>
-        <div class="rule"><i>02</i><span>不下结论，先摆证据</span></div>
-        <div class="rule"><i>03</i><span>工具开源，纯本地计算</span></div>
+        <div class="rule"><i>02</i><span>先摆证据，再下结论</span></div>
+        <div class="rule"><i>03</i><span>只讲原理和复盘，不写现成攻击串</span></div>
       </div>
     </aside>
   </div>
 
   <section id="tools">
     <div class="sec-head">
-      <h2>工具</h2>
-      <p>5 个免费工具 · 本机 HUD 连接页 · 开源 · 不读游戏内存</p>
+      <h2>第五人格 · 游戏工具</h2>
+      <p>5 个计算 / 查询工具 + 本机 HUD 连接页 · 只做场外计算与复盘</p>
     </div>
     <div class="grid">
       <a class="card tool" href="tools/treasure.html">
@@ -197,10 +198,43 @@
     </div>
   </section>
 
+  <section id="ctf">
+    <div class="sec-head">
+      <h2>CTF · 按比赛归档</h2>
+      <p>公开赛 Writeup · <a href="ctf/index.html" style="color:var(--accent)">全部复盘 →</a> · <a href="ctf/resources.html#writeups" style="color:var(--accent)">公开资源 →</a></p>
+    </div>
+    <div class="grid">
+      <a class="card tool" href="ctf/jixin-2026-finals.html">
+        <span class="tag live">比赛 Writeup</span>
+        <h3>2026 冀信杯总决赛：6 道题的现场思路与弯路</h3>
+        <p>图片隐写、PHP POP 链、Windows EVTX 应急、WinRM 加密流量、MQTT OTA 分片、固件保留区；写清判断、卡点和复核，不是答题提纲。</p>
+        <div class="tool-foot"><span>公开赛 · 公开脱敏版</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="ctf/jixin-2026-qualifier.html">
+        <span class="tag live">比赛 Writeup</span>
+        <h3>2026 冀信杯选拔赛：8 次通关和 1 次止损</h3>
+        <p>RSA 交叉对、静态 ELF、EXIF 元数据、PE CrackMe、位平面与文件尾、steghide 字形题、GPS 轨迹画字、AES Webshell 流量，以及 mirage 的止损记录。</p>
+        <div class="tool-foot"><span>公开赛 · 9 题复盘</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="ctf/resources.html#writeups">
+        <span class="tag">外链推荐</span>
+        <h3>公开 Writeup 与 CTF 资源</h3>
+        <p>练题平台、知识库、常用工具和公开题解归档；网上找到的 writeup 只给原文链接与推荐语，不搬运全文。</p>
+        <div class="tool-foot"><span>站外资源 · 非本站内容</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool plan" href="ctf/why-ctf-notes.html">
+        <span class="tag">复盘口径</span>
+        <h3>为什么按比赛写，而不是继续堆摘要</h3>
+        <p>只发公开赛与脱敏原创复盘；内部/校内/培训题、赛题原件和完整攻击脚本不发。</p>
+        <div class="tool-foot"><span>先还原现场，再谈方法</span><span>进入栏目 →</span></div>
+      </a>
+    </div>
+  </section>
+
   <section id="blog">
     <div class="sec-head">
       <h2>博客</h2>
-      <p>复盘、数据、开发日志 · <a href="blog/index.html" style="color:var(--accent)">全部文章 →</a></p>
+      <p>游戏笔记、开发日志 · <a href="blog/index.html" style="color:var(--accent)">全部文章 →</a></p>
     </div>
     <div class="card" style="padding:6px 20px">
       <article class="post">
@@ -254,9 +288,9 @@
       <p>作者：欧阳</p>
     </div>
     <div class="card about">
-      <p>我是欧阳，一个会写代码的游戏玩家。平时打第五人格，也折腾 CTF、Python 和自动化。做这个站，是想把“先算再玩”这件事做成一套持续更新的免费工具。</p>
-      <p>站里的工具只做场外计算、数据统计和复盘，不碰游戏客户端，不读内存，不提供外挂和脚本。所有代码放 GitHub，<code>MIT</code> 协议，拿走随便用。</p>
-      <p>如果站里的工具帮到了你，可以看 <a href="support.html" style="color:var(--accent)">支持我</a>：点个 Star、分享给朋友，或者等打赏入口开通后再支持。工具会一直免费开源。</p>
+      <p>我是欧阳，平时打第五人格，也折腾 CTF、Python 和自动化。做这个站，是想把“先算再玩”做成一份持续更新的笔记：游戏里算概率，安全里算证据。</p>
+      <p>站里的游戏工具只做场外计算、数据统计和复盘，不碰游戏客户端，不读内存，不提供外挂和脚本。CTF 笔记只写思路、证据和本地复现，公开版会删去 Flag、靶场地址和账号信息。</p>
+      <p>代码放在 GitHub，采用 <code>MIT</code> 协议；写得不一定全，发现错误欢迎提 issue。如果内容帮到了你，可以看 <a href="support.html" style="color:var(--accent)">支持我</a>：点个 Star、分享给朋友；打赏入口还在准备。</p>
       <p>找到我：<a href="https://github.com/5125927" target="_blank" rel="noopener" style="color:var(--accent)">github.com/5125927</a>　·　作者：欧阳　·　B站 / 抖音 / 小红书：先算再玩</p>
     </div>
   </section>
@@ -265,7 +299,7 @@
 <footer>
   <div class="wrap foot">
     <span>© 2026 先算再玩 · 作者：欧阳</span>
-    <span>托管于 GitHub Pages · 不收集你的数据 · <a href="support.html" style="color:var(--accent)">支持我</a></span>
+    <span>托管于 GitHub Pages · 不采集数据 · <a href="support.html" style="color:var(--accent)">支持我</a></span>
   </div>
 </footer>
 </body>

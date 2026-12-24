@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0c09">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<title>CTF 笔记 · 按比赛归档 · 先算再玩</title>
+<meta name="description" content="先算再玩的 CTF 与网络安全笔记，按公开比赛归档：2026 冀信杯总决赛 6 题、选拔赛 9 题完整复盘，以及公开 writeup 与资源推荐。只发公开赛与脱敏原创复盘。">
+<meta property="og:title" content="CTF 笔记 · 按比赛归档 · 先算再玩">
+<meta property="og:description" content="按比赛看 writeup：2026 冀信杯总决赛与选拔赛复盘；内部/培训题不发，网上 writeup 只做外链推荐。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://5125927.github.io/ctf/">
+<meta property="og:url" content="https://5125927.github.io/ctf/">
+<meta property="og:site_name" content="先算再玩">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8aa3c' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="ctf.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">算</span><span>先算再玩<small>欧阳 · 游戏与安全</small></span></a>
+    <nav class="links">
+      <a href="../index.html#tools">游戏工具</a>
+      <a href="index.html">CTF 笔记</a>
+      <a href="../blog/index.html">博客</a>
+      <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / CTF 笔记</p>
+  <span class="kicker">CTF · 按比赛归档</span>
+  <h1>按比赛看，才看得出当时怎么想。</h1>
+  <p class="lead">这里不再按“题型摘要”堆文章，而是按比赛整理完整 writeup：先写现场看到什么、第一反应是什么，再写卡在哪、怎么把证据串起来、最后怎么复核。只发公开赛事里自己做过的题；内部/校内/培训题、赛题原件和完整攻击脚本不发。网上找到的 writeup 只做外链推荐，不搬运全文。</p>
+  <div class="cat-row">
+    <span class="cat">Misc</span><span class="cat">Web</span><span class="cat">应急响应</span><span class="cat">流量分析</span><span class="cat">IoT / 固件</span><span class="cat">Crypto</span><span class="cat">Pwn</span><span class="cat">Reverse</span>
+  </div>
+  <div class="callout"><p><strong>公开边界：</strong>Flag、靶场地址、账号、口令、token、真实 IP 与完整 payload 不上站；保留思路、结构、事件 ID、踩坑和本地复现方法。站内只出现品牌「先算再玩」与作者别名「欧阳」。</p></div>
+
+  <h2 class="sec-title">公开赛 · 2026</h2>
+  <div class="post-list">
+    <a class="post-card" href="jixin-2026-finals.html">
+      <span class="date">2026 冀信杯 · 总决赛 · 6 题完整复盘</span>
+      <h2>2026 冀信杯总决赛：6 道题，6 次把弯路走回来</h2>
+      <p>图片隐写、PHP POP 链、Windows EVTX 应急、WinRM 加密流量、MQTT OTA 分片、固件保留区。写清每一步为什么这么判断，尤其是 WinRM 那题“先开便宜的锁”的转向。</p>
+      <div class="more">读完整 writeup →</div>
+    </a>
+    <div class="toc toc-wide" aria-label="总决赛题目跳转">
+      <a href="jixin-2026-finals.html#c01"><b>01</b>Misc · 星空图隐形字</a>
+      <a href="jixin-2026-finals.html#c02"><b>02</b>Web · PHP POP 链</a>
+      <a href="jixin-2026-finals.html#c03"><b>03</b>应急 · Windows EVTX</a>
+      <a href="jixin-2026-finals.html#c04"><b>04</b>流量 · WinRM 外传</a>
+      <a href="jixin-2026-finals.html#c05"><b>05</b>IoT · MQTT OTA</a>
+      <a href="jixin-2026-finals.html#c06"><b>06</b>IoT · 固件保留区</a>
+    </div>
+
+    <a class="post-card" href="jixin-2026-qualifier.html">
+      <span class="date">2026 冀信杯 · 选拔赛（初赛）· 9 题复盘</span>
+      <h2>2026 冀信杯选拔赛：8 次通关，和 1 次有理由的止损</h2>
+      <p>RSA 交叉对、静态 ELF ret2syscall、EXIF 元数据、PE CrackMe、位平面与文件尾、steghide 字形题、GPS 轨迹画字、AES Webshell 流量，以及 mirage 的止损记录。</p>
+      <div class="more">读初赛复盘 →</div>
+    </a>
+    <div class="toc toc-wide" aria-label="选拔赛题目跳转">
+      <a href="jixin-2026-qualifier.html#q01"><b>01</b>Crypto · RSA 交叉对</a>
+      <a href="jixin-2026-qualifier.html#q02"><b>02</b>Pwn · 静态 ELF</a>
+      <a href="jixin-2026-qualifier.html#q03"><b>03</b>Misc · 雨过天晴</a>
+      <a href="jixin-2026-qualifier.html#q04"><b>04</b>Reverse · PE CrackMe</a>
+      <a href="jixin-2026-qualifier.html#q05"><b>05</b>Misc · 位平面</a>
+      <a href="jixin-2026-qualifier.html#q06"><b>06</b>Misc · cybertronix</a>
+      <a href="jixin-2026-qualifier.html#q07"><b>07</b>Misc · GPS 轨迹</a>
+      <a href="jixin-2026-qualifier.html#q08"><b>08</b>Misc · Webshell 流量</a>
+      <a href="jixin-2026-qualifier.html#q09"><b>09</b>Reverse · mirage 止损</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title">公开资源与复盘方法</h2>
+  <div class="post-list two-col">
+    <a class="post-card" href="resources.html#writeups">
+      <span class="date">站外资源 · 外链推荐</span>
+      <h2>公开 Writeup 与 CTF 资源</h2>
+      <p>练题平台、学习知识库、常用工具和公开题解归档；新增冀信杯 2024 的公开参赛复盘等外链。只给原文链接与推荐语，不搬运作者内容。</p>
+      <div class="more">看资源推荐 →</div>
+    </a>
+    <a class="post-card" href="why-ctf-notes.html">
+      <span class="date">栏目说明 · 复盘口径</span>
+      <h2>为什么按比赛写，而不是继续堆题解摘要</h2>
+      <p>一篇 writeup 应该留下什么：现场判断、证据链、走过的弯路、复核方式；以及哪些题不发、哪些内容只做外链。</p>
+      <div class="more">读栏目说明 →</div>
+    </a>
+  </div>
+
+  <div class="cta"><p>第一次看建议先读总决赛那篇，里面第 04 题的“先开便宜的锁”最能说明复盘的价值。</p><a href="jixin-2026-finals.html">读总决赛 Writeup</a></div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 先算再玩 · 作者：欧阳</span>
+    <span>免费使用 · <a href="../support.html">支持我</a> · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

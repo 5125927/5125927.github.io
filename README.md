@@ -1,6 +1,6 @@
 # 先算再玩 · 先算
 
-作者：欧阳。个人站，纯静态多页面（`index.html` + `tools/*.html` + `data/*.js`），无外部依赖、无统计脚本、无字体 CDN。
+作者：欧阳。个人站，纯静态多页面（`index.html` + `tools/*.html` + `ctf/*.html` + `data/*.js`），无外部依赖、无统计脚本、无字体 CDN。两条主线：第五人格场外工具 / CTF 与网络安全笔记。
 
 线上地址：<https://5125927.github.io/>
 
@@ -10,7 +10,13 @@
 
 ## 目录
 
-- `index.html`：首页（首页一句话 / 工具 / 博客 / 关于）
+- `index.html`：首页（首页一句话 / 第五人格游戏工具 / CTF 笔记 / 博客 / 关于）
+- `ctf/index.html`：CTF 栏目（按公开比赛归档；只发公开赛与脱敏原创复盘，内部/校内/培训题不发）
+- `ctf/jixin-2026-finals.html`：2026 冀信杯总决赛 6 题完整 writeup（图片隐写 / PHP POP 链 / Windows EVTX / WinRM 加密流量 / MQTT OTA / 固件保留区）
+- `ctf/jixin-2026-qualifier.html`：2026 冀信杯选拔赛（初赛）9 题复盘（8 题有结果 + mirage 止损记录）
+- `ctf/why-ctf-notes.html`：栏目说明（为什么按比赛写、公开边界、哪些题不发）
+- `ctf/resources.html`：CTF 资源推荐（练题平台 / 学习知识库 / 常用工具 / 公开 Writeup 与归档，含冀信杯 2024 公开复盘外链；站外链接）
+- `ctf/ctf.css`：CTF 栏目样式（复用全站主题变量，无硬编码配色）
 - `tools/treasure.html`：第五人格抽珍宝概率估算（200 / 250 抽保底、回声花费、出货概率）
 - `tools/calc-treasure.js`：抽珍宝计算逻辑（可独立测试）
 - `tools/dice.html`：第五人格推理之径步数估算（每日签到 / 三胜 / 月卡 / 二十面骰）
@@ -26,7 +32,7 @@
 - `theme.js`：三模式主题切换（自动跟随系统 / 白天 / 黑夜），在 `<head>` 同步加载避免闪烁
 - `support.html`：支持我页面（免费支持已开放，B 站充电 / 爱发电打赏入口待开通；不放收款码）
 - `404.html`：GitHub Pages 自定义 404 页（根路径引用主题资源与首页）
-- `robots.txt` / `sitemap.xml`：搜索引擎抓取与 15 个页面站点地图
+- `robots.txt` / `sitemap.xml`：搜索引擎抓取与 20 个页面站点地图
 - `data/characters.json` / `data/characters.js`：90 个角色的静态数据与浏览器包装
 - `data/mechanics.json` / `data/mechanics.js`：293 条技能与机制数值的静态数据与浏览器包装
 - `data/zones.json` / `data/zones.js`：1311 场匿名区选样本（仅地图、监管名、监管区号、4 个求生区号）
@@ -66,7 +72,7 @@ git push -u origin main
 - 当前不买独立域名，站点统一使用免费地址 <https://5125927.github.io/>（GitHub Pages 托管、HTTPS、仓库均 0 元）。
 - 免费支持入口已上线在 `support.html`：分享给朋友、GitHub Star、关注「先算再玩」；全站页脚和首页关于区都有「支持我」链接。
 - B 站充电 / 爱发电打赏入口暂未开通，页面上明确标注「暂未开通」；以后只加平台官方外链按钮，不放收款码、不接私下转账。
-- 每个页面已补 `canonical`、`og:url`、`og:site_name`、`og:locale` 与 `twitter:card`；`sitemap.xml` 收录首页、6 个工具页、7 个博客页与支持页共 15 个 URL。
+- 每个页面已补 `canonical`、`og:url`、`og:site_name`、`og:locale` 与 `twitter:card`；`sitemap.xml` 收录首页、6 个工具页、7 个博客页、CTF 栏目 5 页与支持页共 20 个 URL。
 
 ## 自定义域名（暂缓，等有收入再买）
 
@@ -83,7 +89,8 @@ git push -u origin main
 - 公开仓库只放页面、静态数据、`README.md`、`LICENSE`、`.nojekyll`，不放备份、配置、密钥、证件、聊天记录、本地插件代码。
 - Git 提交身份使用 GitHub 提供的 noreply 地址，不含真实邮箱。
 - 确认 GitHub 账号设置里已开启 **Keep my email addresses private**。
-- 页面里只出现品牌名“先算再玩”、作者名“欧阳”和 GitHub 用户名 `5125927`，不出现真实姓名、单位、城市、手机号。
+- 页面里只出现品牌名“先算再玩”、作者名“欧阳”和 GitHub 用户名 `5125927`，不出现真实姓名、学校、单位、城市、手机号、生日等个人履历信息。
+- CTF 栏目按公开比赛归档，只发公开赛里自己做过的题与脱敏复盘：不出现明文 Flag、靶场 URL、账号、口令、token、真实 IP、内部比赛名称与本地路径；不提供可直接照抄的攻击脚本。内部/校内/培训题不发布；网上找到的 writeup 只做外链推荐，不搬运全文。
 
 ## 工具口径与参考
 
@@ -114,5 +121,11 @@ git push -u origin main
 - [x] 全站配色三模式：自动跟随系统 / 白天（暖宣纸）/ 黑夜（暖墨黑）
 - [x] 免费发布底座：`robots.txt`、`sitemap.xml`、自定义 `404.html`、全站 canonical / Open Graph 元数据
 - [x] 「支持我」页面与全站入口：免费支持已开放，打赏入口标注「暂未开通」
-- [x] 暂不买域名，先用 `https://5125927.github.io/` 免费地址（等有收入后再考虑 `xiansuan.fun`）
+- [x] 全站导航加「CTF 笔记」入口，首页改为第五人格工具 + CTF 笔记双主线
+- [x] CTF 栏目首批 9 篇：开篇 + SQL 注入、PHP 反序列化、图片隐写、EVTX、MQTT、binlog、RSA 交叉对、ret2text（公开脱敏版）
+- [x] 官网宣传口径收敛：去掉「全部开源 / 纯本地计算」等过度表述，改为谦虚、可验证的说法
+- [x] 第二批 CTF 笔记 7 篇：SM4 长度侧信道、二次剩余与 RSA 泄露、ret2shellcode、ret2plt、变量覆盖、滚动 XOR、自定义 base64（公开脱敏版）
+- [x] 新增 CTF 资源推荐页：公开源站外链，区分练题 / 学习 / 工具 / 题解归档，附合规与使用建议
+- [ ] 后续 CTF 笔记：继续从本地题解库挑选，先本地验证、脱敏后再上线
+- [ ] 等主人选定头像后替换站点 favicon 与页头 mark
 - [ ] B 站充电 / 爱发电账号开通后，把两个外链按钮填进 `support.html`（只放平台外链，不放收款码）

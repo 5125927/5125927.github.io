@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
 <title>我做工具的三条规矩 · 先算再玩</title>
-<meta name="description" content="先算再玩的三条工具规矩：先定口径再算数字、不下结论先摆证据、工具开源纯本地计算。">
+<meta name="description" content="先算再玩的三条工具规矩：先定口径再算数字、先摆证据再下结论、只讲原理和复盘。">
 <meta property="og:title" content="我做工具的三条规矩 · 先算再玩">
-<meta property="og:description" content="先算再玩的三条工具规矩：先定口径再算数字、不下结论先摆证据、工具开源纯本地计算。">
+<meta property="og:description" content="先算再玩的三条工具规矩：先定口径再算数字、先摆证据再下结论、只讲原理和复盘。">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://5125927.github.io/blog/three-rules.html">
 <meta property="og:url" content="https://5125927.github.io/blog/three-rules.html">
@@ -22,9 +22,10 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="../index.html"><span class="mark">算</span><span>先算再玩<small>欧阳 · 游戏工具</small></span></a>
+    <a class="brand" href="../index.html"><span class="mark">算</span><span>先算再玩<small>欧阳 · 游戏与安全</small></span></a>
     <nav class="links">
-      <a href="../index.html#tools">工具</a>
+      <a href="../index.html#tools">游戏工具</a>
+      <a href="../ctf/index.html">CTF 笔记</a>
       <a href="index.html">博客</a>
       <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
       <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
@@ -47,9 +48,9 @@
 <p>技能机制库里，每条记录尽量带来源链接、置信度和冲突说明；不同 Wiki 对同一个数值写法不一致时，不硬压成一个看起来干净的数，而是并列展示。区选页也会把样本数放在显眼位置，避免把小样本当成规律。</p>
 <p>工具适合帮你整理证据、缩小范围，不适合替你宣布“必胜”“必出”。结论应该由看数据的人自己下。</p>
 
-<h2>03 工具开源，纯本地计算</h2>
+<h2>03 只讲原理和复盘，不搞噱头</h2>
 <p>能纯前端就纯前端：页面是静态文件，不读游戏客户端、不读内存、不做自动操作，也不加载第三方统计脚本。角色卡的抽取历史只写浏览器本机存储；HUD 连接页的令牌只存本机浏览器，接口只监听 <code>127.0.0.1</code>。</p>
-<p>代码全部放 GitHub，<code>MIT</code> 协议，拿走随便用。以后扩展到其他游戏，也按这三条来：做不到就先不上。</p>
+<p>代码放在 GitHub，采用 <code>MIT</code> 协议；写得不一定全，欢迎提 issue。以后扩展到其他游戏和 CTF 笔记，也按这三条来：做不到就先不上。</p>
 
 <div class="cta"><p>源码和 issue 都在 GitHub，欢迎来提意见。</p><a href="https://github.com/5125927" target="_blank" rel="noopener">去 GitHub →</a></div>
   </article>
@@ -57,7 +58,7 @@
 </main>
 <footer>
   <div class="wrap foot">
-    <span>© 2026 先算再玩 · 作者：欧阳 · 工具开源免费</span>
+    <span>© 2026 先算再玩 · 作者：欧阳 · 免费使用</span>
     <span>纯前端 · 不采集数据 · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener" style="color:var(--accent)">源码</a> · <a href="../support.html" style="color:var(--accent)">支持我</a></span>
   </div>
 </footer>

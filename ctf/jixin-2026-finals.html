@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0c09">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<title>2026 冀信杯总决赛 Writeup：6 道题的现场思路与弯路 · 先算再玩</title>
+<meta name="description" content="2026 冀信杯总决赛 6 题完整复盘：图片隐写、PHP POP 链、Windows EVTX 应急、WinRM 加密流量、MQTT OTA 分片与固件保留区。写清现场判断、卡点、证据链和复盘，公开脱敏版。">
+<meta property="og:title" content="2026 冀信杯总决赛 Writeup：6 道题的现场思路与弯路 · 先算再玩">
+<meta property="og:description" content="2026 冀信杯总决赛 6 题完整复盘：不是答题提纲，而是现场怎么判断、在哪卡住、最后怎么复核。">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://5125927.github.io/ctf/jixin-2026-finals.html">
+<meta property="og:url" content="https://5125927.github.io/ctf/jixin-2026-finals.html">
+<meta property="og:site_name" content="先算再玩">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0c09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8aa3c' font-family='system-ui,sans-serif' font-weight='700'%3E算%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="ctf.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">算</span><span>先算再玩<small>欧阳 · 游戏与安全</small></span></a>
+    <nav class="links">
+      <a href="../index.html#tools">游戏工具</a>
+      <a href="index.html">CTF 笔记</a>
+      <a href="../blog/index.html">博客</a>
+      <label class="theme-pick" title="切换配色模式：自动跟随系统 / 白天 / 黑夜"><span class="sr-only">配色模式</span><select class="theme-select" data-theme-select aria-label="配色模式"><option value="auto">自动</option><option value="light">白天</option><option value="dark">黑夜</option></select></label>
+      <a class="gh" href="https://github.com/5125927" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">首页</a> / <a href="index.html">CTF 笔记</a> / 2026 冀信杯 · 总决赛 Writeup</p>
+  <span class="kicker">2026 冀信杯 · 总决赛 · 6 题完整复盘</span>
+  <h1>2026 冀信杯总决赛：6 道题，6 次把弯路走回来</h1>
+  <p class="lead">这是赛后重新整理的完整 writeup，不是“每段一句话”的提纲。按赛场顺序写：当时先看到什么、第一反应是什么、在哪一步卡住、怎么把证据串起来、最后又用什么复核。公开版删去 Flag、账号、靶场地址、口令和完整攻击串，只保留方法与本地复现路径。</p>
+  <div class="meta"><span>2026-12-24</span><span>约 18 分钟</span><span class="tag">比赛 Writeup</span><span class="tag">冀信杯 2026</span><span class="tag">公开脱敏版</span></div>
+  <div class="callout"><p><strong>公开边界：</strong>本文只保留思路、结构、事件 ID、命令行形态和复核方法。所有账号、主机名、地址、口令、哈希、token、Flag 与完整 payload 都不上站；需要复现时请使用自己的本地环境。</p></div>
+  <article class="article-body">
+    <div class="table-wrap"><table>
+      <thead><tr><th>题号</th><th>方向</th><th>题目</th><th>真正卡人的点</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>Misc</td><td>星空图里的隐形字</td><td>不要一上来就 LSB，先看图、拉对比度</td></tr>
+        <tr><td>02</td><td>Web</td><td>Cookie 里的 PHP POP 链</td><td>五段魔术方法接力，长度错一个字符整条链就断</td></tr>
+        <tr><td>03</td><td>应急响应</td><td>Windows 日志还原入侵链</td><td>四类日志按时间线对齐，System 日志是干扰项</td></tr>
+        <tr><td>04</td><td>流量 / 应急</td><td>WinRM 加密流量与外传文件</td><td>先解 WinRM，再拼被偷文件，最后发现“开错了锁”</td></tr>
+        <tr><td>05</td><td>IoT / 流量</td><td>MQTT OTA 分片里的 token</td><td>第一条 grep 到的是诱饵；真正的答案在 OTA 分片里</td></tr>
+        <tr><td>06</td><td>IoT / 固件</td><td>OTA 固件末尾的保留区</td><td>按偏移切 squashfs，再从启动脚本里读“说明书”</td></tr>
+      </tbody>
+    </table></div>
+
+    <nav class="toc" aria-label="题目目录">
+      <a href="#c01"><b>01</b>Misc · 星空图隐形字</a>
+      <a href="#c02"><b>02</b>Web · PHP POP 链</a>
+      <a href="#c03"><b>03</b>应急 · Windows EVTX</a>
+      <a href="#c04"><b>04</b>流量 · WinRM 外传</a>
+      <a href="#c05"><b>05</b>IoT · MQTT OTA</a>
+      <a href="#c06"><b>06</b>IoT · 固件保留区</a>
+    </nav>
+
+    <section class="chal" id="c01">
+      <h2>01 · Misc｜星空图里的隐形字</h2>
+      <p><strong>现场看到什么：</strong>一张夜空云层照片，肉眼看就是普通风景。题目没有给额外提示，附件只有这一张图。</p>
+      <p><strong>第一反应和排除法：</strong>先按“图片题三件套”排：<code>strings</code> 没看到文本，扫 ZIP 文件头没有命中，JPEG 的结束标记正好在文件末尾，说明不是“图片尾部拼压缩包”。既然文件结构干净，下一步就不是继续上 LSB 脚本，而是回到像素本身：<strong>会不会是字被直接画在图上，只是和背景颜色几乎一样？</strong></p>
+      <p><strong>怎么把字拉出来：</strong>转灰度后只保留最暗的一小段色阶，再拉到 0–255。Pillow 里用 <code>ImageOps.autocontrast(gray, cutoff=1)</code> 就能看到；ImageMagick 用 <code>-colorspace Gray -level 0%,18% -normalize</code> 也能复现。图像左上角的暗部浮出一行完整字符。</p>
+      <pre><code>from PIL import Image, ImageOps
+im = Image.open("sky.jpg").convert("L")
+ImageOps.autocontrast(im, cutoff=1).save("out.png")</code></pre>
+      <p><strong>怎么确认不是噪点：</strong>两种工具各跑一次，字符位置和内容一致；字形是完整的一串，落在纯色暗部，不是随机纹理。到这里才收口。</p>
+      <p><strong>走过的弯路：</strong>如果一开始就写 LSB 提取，既慢又容易被“图里本来就有字”这种低成本的藏法带偏；<code>binwalk</code> 也可以看一眼，但本例 JPEG 结构完整，没必要在拼接文件上耗时间。</p>
+      <p><strong>复盘：</strong>图片题先问两件事——是“藏了个文件”，还是“字被画上去了”。前者看文件尾和结构，后者先拉对比度、看通道和色阶。顺序对了，这题不到一分钟。</p>
+    </section>
+
+    <section class="chal" id="c02">
+      <h2>02 · Web｜Cookie 里的 PHP 反序列化 POP 链</h2>
+      <p><strong>现场看到什么：</strong>题目给了 <code>index.php</code>、<code>classes.php</code> 和一份终端记录。入口在 Cookie：取出值，base64 解码后直接 <code>unserialize()</code>。更麻烦的是，解码后的字符串里不能出现某个敏感单词，否则直接退出。</p>
+      <p><strong>怎么读源码：</strong>不从头背类，先找终点。源码里能看到 <code>system()</code>，那就从它倒着找：哪个类把它包成了可调用对象？再往前找谁能调用这个对象、谁在读不存在的属性、谁在把对象当字符串、谁在对象销毁时自动触发。最后拼出五段接力：</p>
+      <pre><code>Session::__destruct()   → 把 user 当字符串输出
+User::__toString()      → 读取 profile 的 name
+Profile::__get('name')  → 调 store 的 load()
+Loader::__call()        → 把 cb 当函数调用
+Cmd::__invoke()         → system(cmd)</code></pre>
+      <p>一句话记法：<strong>析构 → 转字符串 → 读属性 → 调方法 → 调对象 → system</strong>。只要每段的属性类型和名字对得上，链条就成立。</p>
+      <p><strong>造 payload 时的两个坑：</strong>第一，PHP 序列化串对字符串长度极其敏感，类名、属性名、命令值各算一次长度，错一个字符整条链就断，页面只会回一个默认欢迎语。所以不要手写，用 Python 按模板生成并计算长度，本地再丢给 <code>php -r 'var_dump(unserialize(...));'</code> 验一遍。第二，命令会被字符串黑名单拦，直接用敏感词不行，可以用 shell 的通配符或别的等价写法绕过；但别把绕过方式当成固定答案——现场第一次用通配符没匹配到路径，先列目录看真实文件名，再换写法才稳定。</p>
+      <p><strong>回显在哪：</strong><code>system()</code> 的输出被析构函数里的 <code>echo</code> 带出来，位置在 HTML 文档开头之前。浏览器渲染后可能注意不到，要用 <code>curl -i</code> 看原始响应，或直接翻页面源码。</p>
+      <p><strong>复盘：</strong>PHP POP 题先找“能落地到危险函数”的类，再倒推谁能触发它，最后才找入口。链本身不复杂，真正拖时间的是序列化长度和“以为没回显”。</p>
+    </section>
+
+    <section class="chal" id="c03">
+      <h2>03 · 应急响应｜用四类 Windows 日志还原入侵链</h2>
+      <p><strong>现场看到什么：</strong>一台财务电脑的四份日志：Security、System、PowerShell-Operational、TaskScheduler-Operational。题目要的不是一个字符串，而是三句话：怎么进来的、留了什么、跑了什么。</p>
+      <p><strong>我是怎么按时间线排的：</strong>先不要逐条读，先看事件 ID 分布，再按时间排序。</p>
+      <ol>
+        <li><strong>Security：</strong>短时间连续多条 4625（登录失败）集中在同一账户，后面紧跟 4624（登录成功），登录类型显示为本地交互/远程桌面一类。这基本就是“先爆破、再登进去”。</li>
+        <li><strong>TaskScheduler：</strong>在凌晨非工作时段，由该账户注册了一个名字很像系统更新检查的计划任务；前面还出现过一个伪装成 OneDrive 更新的任务，属于试探或铺垫。</li>
+        <li><strong>PowerShell 4104：</strong>脚本块日志把原文留了下来：从远端地址下载一段脚本，再用 <code>IEX</code> 在内存里执行。没有落地文件，所以必须看 4104。</li>
+        <li><strong>System：</strong>只有几条正常的驱动/更新服务记录。看到 “install” 不要激动，它们和前后账户、时间点对不上，是干扰项。</li>
+      </ol>
+      <p><strong>交叉验证：</strong>Security 里能找到 <code>schtasks /create</code> 一类创建任务的记录，任务名和 TaskScheduler 日志对得上；如果用 <code>-EncodedCommand</code> 执行，base64 解码后再和 4104 的脚本块比对，二者是同一段下载+IEX 逻辑；多条网络事件也能对上同一外联地址和端口。这样才敢把“爆破成功 → 建计划任务 → 内存执行 → 外联”连成一条线。</p>
+      <pre><code>Get-WinEvent -Path .\Security.evtx -Oldest |
+  Where-Object Id -in 4624,4625,4698 |
+  Select-Object TimeCreated, Id, Message
+
+Get-WinEvent -Path .\PowerShell-Operational.evtx -Oldest |
+  Where-Object Id -eq 4104 | ForEach-Object Message</code></pre>
+      <p><strong>这道题没有 flag：</strong>四份日志里都搜不到答案串，评分点就是分析结论：入口账户、持久化任务名、外联地址、执行方式。把“没有 flag”当成结论写清楚，比硬凑一个串更重要。</p>
+      <p><strong>处置思路：</strong>先隔离主机、保留内存镜像（内存执行的东西关机就没）；再删除恶意计划任务和启动项；然后拿相同 IOC 排查同网段其他机器；最后改口令、开账户锁定、收敛不必要的远程入口。</p>
+      <p><strong>复盘：</strong>应急题万能顺序——谁登录（4624/4625）→ 留了什么（计划任务/服务/启动项）→ 跑了什么（4104 / Sysmon）→ 连去哪（网络日志/流量）。日志之间靠时间戳互证，不要按文件顺序读。</p>
+    </section>
+
+    <section class="chal" id="c04">
+      <h2>04 · 流量 / 应急｜WinRM 加密流量，把被偷的文件拼回来</h2>
+      <p><strong>这题最长，也最像真实应急。</strong>附件是一个抓包和一份小文本。文本直接给了一串 NT Hash——它不是让你爆破口令的，而是 Pass-the-Hash 的认证材料。先别急着跑字典，先看包。</p>
+      <h3>第一步：先把附件本身看对</h3>
+      <p>解压时工具报“头错误”，很容易误判成加密包。手工比对 ZIP 本地头和中央目录：一个正常文本条目的本地头标志位是未加密，但中央目录里的加密位被写成了 1，工具优先读中央目录，于是把它当成了加密包。把中央目录那条的标志位改回未加密，文件就能正常解出。这里踩的坑是“只看了本地头”或“只换编码参数”，都没有找到真正的冲突点。</p>
+      <h3>第二步：认协议，算会话密钥</h3>
+      <p>抓包是 WinRM：目标端口 5985，路径 <code>/wsman</code>，HTTP body 是 <code>multipart/encrypted</code>。NTLM 认证里能用已知 NT Hash 算出会话密钥；难的是 <code>seal/unseal</code>：签名键和加密键是会话密钥加不同 magic 派生出来的，RC4 流在同一方向要跨报文连续，不能每包重置。按这个实现解密，134 段报文全部通过签名校验。</p>
+      <h3>第三步：从加密 XML 里还原动作</h3>
+      <p>解密后的 PSRP XML 里能看到一串 cmdlet，真正脚本藏在参数里：外层 base64 解码，剥掉二进制头，从 XML 节点里取出 CLIXML 文本。攻击者只干了三件事：量两个文件的大小、按 1 MB 分块用 base64 打到 stdout、退出。也就是说，文件没有落地，而是借 WinRM 通道被搬走了。</p>
+      <p>把 stdout 再还原：PSRP 帧头 + 内层 base64，少剥一层就是乱码。最后拼回两个文件：一个是 Kerberoast 哈希文本，另一个是小的 WinZip AES-256 压缩包。拼接时还遇到一个经典 off-by-one：攻击脚本用闭区间取块，末尾多带了一个空字节，去掉之后 ZIP 的目录结构才自洽。</p>
+      <h3>第四步：最重要的转折——先开便宜的那把锁</h3>
+      <p>一开始所有人都盯着那个 AES-256 压缩包，把候选空间按数字、小写、掩码、词典加规则一路跑，累计上亿条硬校验还是零命中。真正的问题不是候选不够，而是<strong>选错了对象</strong>：被偷的另一个文件是 Kerberoast 哈希（RC4-HMAC），单次校验比 WinZip AES 的 PBKDF2 快约三个数量级。同样的硬件，前者实测到数亿次每秒，后者只有几十万次每秒。</p>
+      <p>转去打哈希，用常见词典加重规则，很快拿到该账户口令；出题人沿用了口令复用的习惯，同一串口令正好也能打开那个 AES 压缩包。解出的明文长度和 ZIP 中央目录记录的 CRC32 对得上，整条链才闭环。</p>
+      <p><strong>踩过的坑：</strong>把 WinZip AES 当成 ZipCrypto 去做已知明文攻击（工具完全不对路）；7z 报错就认定加密；RC4 每包重置；stdout 只剥一层编码；以及最贵的那个坑——把算力全花在昂贵的锁上。</p>
+      <p><strong>复盘：</strong>多文件题先给“锁”排成本，先打哈希/弱口令，再碰加密壳；流量题的终点经常不在流量里，而在被搬走的文件内容里；每一步都留一个可验证的锚点（签名校验、文件大小、CRC32）。</p>
+    </section>
+
+    <section class="chal" id="c05">
+      <h2>05 · IoT / 流量｜MQTT OTA 分片里的 token</h2>
+      <p><strong>现场看到什么：</strong>一个园区物联网网关的抓包，水泵、水表、网关在发 MQTT 消息。抓包只有几十 KB，先看主题分布。</p>
+      <pre><code>tshark -r iot_mqtt.pcap -Y mqtt -T fields -e mqtt.topic -e mqtt.payload</code></pre>
+      <p><strong>第一个坑：grep 到的第一条是诱饵。</strong>测试主题里有一条明文 JSON，字段带着 token，备注里直接写着“已退役的租户令牌”，主题也是 <code>ops/test</code>。字段体系和生产业务不一致，这就是出题人放的诱饵。</p>
+      <p><strong>真正的路径：</strong>按网关分组后，能看到 <code>ota/meta</code> 和一组 <code>ota/data</code> 分片。meta 里写清了：总片数、编码方式（base64 + 单字节 XOR）、key 的十六进制字符串，以及解码后的 SHA-1。这相当于把“怎么解”和“解对没有”一起给了。</p>
+      <ol>
+        <li>按 <code>seq</code> 排序，不能按抓包顺序直接拼；抓包里有重传，最好按主题和载荷去重。</li>
+        <li>把分片里的 base64 串拼起来，base64 解码。</li>
+        <li>把 key 当十六进制数解析，逐字节 XOR（不是把字符当 ASCII）。</li>
+        <li>算解码结果的 SHA-1，和 meta 里的值比较；再找 <code>ota/report</code> 的独立回报，确认设备回报已验证。</li>
+      </ol>
+      <p>解出来的是配置文本。两个网关各有一套：旧的那套是出厂配置，日期较早；当天推送、版本更新、并且有 <code>verified</code> 回报的那套才是当前生效的答案。配置里还包含 broker、client_id、slave_id 和 token 等完整字段，说明确实解对了文件，而不是碰巧撞到一段字符串。</p>
+      <p><strong>复盘：</strong>IoT 流量先按 topic 分组，再找“字段名不属于这套业务”的那一组；看到 <code>meta + data</code> 就先解，meta 里的 hash 是最可靠的校验器。不要被第一条明文 token 带走。</p>
+    </section>
+
+    <section class="chal" id="c06">
+      <h2>06 · IoT / 固件｜OTA 升级包末尾的保留区</h2>
+      <p><strong>现场看到什么：</strong>一个升级流量包，HTTP 里下载了 <code>firmware.bin</code>，同时还有心跳和配置请求。先从流量里把固件导出来：用 <code>tshark --export-objects http,...</code> 就能把对象落盘。</p>
+      <p><strong>关键判断：这不是普通 squashfs。</strong>直接 <code>binwalk</code> 或 <code>strings</code> 只能看到一堆元数据；读文件头才发现它是自定义容器，头部是明文的键值对：magic、版本、内核偏移、rootfs 偏移和大小、保留区偏移。翻译成人话：前面是内核，中间是根文件系统，最后留了一段给设备存自己的东西。</p>
+      <pre><code>magic=OTAFW/1.0
+kernel_offset=512
+rootfs_offset=184320
+rootfs_size=307200
+reserved_offset=495616</code></pre>
+      <p>按头部给的偏移切出 rootfs，7-Zip 能正常打开 squashfs。里面有几个配置文件和启动脚本，最重要的是一个叫 <code>flag_init</code> 的脚本——它其实就是出题人留的说明书：设备标识不在根文件系统里，而是追加在镜像后面的保留区，用两个标记夹住；编码方式是“ASCII 左移 1 位 → 按 8 位取反 → 按 3 位八进制输出”。</p>
+      <p>回到固件二进制里搜开始标记，拿到中间那串八进制数。逆着做：每 3 位八进制还原成一个字节 → 取反 → 右移 1 位 → 转 ASCII。得到一段可打印文本。这里还有一个细节：题目里的格式大小写和常规写法不完全一样，<strong>不要凭习惯改大小写</strong>，按解出来的原样保留。</p>
+      <p><strong>复核：</strong>用另一段独立脚本重算一次；检查结果长度、是否全部可打印、前后缀是否符合题意。如果只截到一半或某一步移位写反，输出会直接变成乱码。</p>
+      <p><strong>踩过的坑：</strong>把整个固件当 squashfs 从 0 偏移解；只跑 <code>strings</code> 就收工；拿到八进制直接转 ASCII，漏掉取反和右移；把启动脚本里的说明当成普通注释跳过。</p>
+      <p><strong>复盘：</strong>固件题先读自定义头部，按偏移切分区；进文件系统后先找 <code>init</code>、<code>S50*</code>、README 一类“说明书”，出题人常把算法写在这些地方。先读脚本，再动手算。</p>
+    </section>
+
+    <div class="callout"><p><strong>比赛之后：</strong>这 6 题里我最有感觉的不是“会哪个工具”，而是两次判断转向——WinRM 那题从“继续爆 AES”转成“先打便宜的哈希”，固件那题从“跑工具”转成“先读说明书”。这两次都不是更复杂的脚本，而是先回到结构和成本。</p></div>
+    <div class="cta"><p>想看同赛事的初赛复盘，或者去公开 writeup 里对一对别人的思路。</p><a href="jixin-2026-qualifier.html">看选拔赛复盘</a><a href="resources.html#writeups">公开 Writeup 推荐</a></div>
+  </article>
+  <div class="callout"><p><strong>公开版说明：</strong>本文来自个人赛后复盘。Flag、账号、主机名、IP、口令、哈希、token、完整 payload 和附件原文已删去或换成占位符；只保留思路、证据结构与本地复现方法，不提供可以直接打到线上靶机的攻击串。</p></div>
+  <p class="back"><a href="index.html">← 返回 CTF 笔记</a></p>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 先算再玩 · 作者：欧阳</span>
+    <span>免费使用 · <a href="../support.html">支持我</a> · <a href="https://github.com/5125927/5125927.github.io" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
