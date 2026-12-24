@@ -1,6 +1,6 @@
-# 欧阳先算 · 先算再玩
+# 先算再玩 · 先算
 
-个人站，纯静态多页面（`index.html` + `tools/*.html` + `data/*.js`），无外部依赖、无统计脚本、无字体 CDN。
+作者：欧阳。个人站，纯静态多页面（`index.html` + `tools/*.html` + `data/*.js`），无外部依赖、无统计脚本、无字体 CDN。
 
 线上地址：<https://5125927.github.io/>
 
@@ -37,7 +37,7 @@
 ```powershell
 git init
 git add index.html README.md .nojekyll
-git commit -m "init: 欧阳先算个人站 v1"
+git commit -m "init: 先算再玩个人站 v1"
 git branch -M main
 git remote add origin https://github.com/5125927/5125927.github.io.git
 git push -u origin main
@@ -59,7 +59,7 @@ git push -u origin main
 - 公开仓库只放页面、静态数据、`README.md`、`LICENSE`、`.nojekyll`，不放备份、配置、密钥、证件、聊天记录、本地插件代码。
 - Git 提交身份使用 GitHub 提供的 noreply 地址，不含真实邮箱。
 - 确认 GitHub 账号设置里已开启 **Keep my email addresses private**。
-- 页面里只出现网名“欧阳先算”和 GitHub 用户名 `5125927`，不出现真实姓名、单位、城市、手机号。
+- 页面里只出现品牌名“先算再玩”、作者名“欧阳”和 GitHub 用户名 `5125927`，不出现真实姓名、单位、城市、手机号。
 
 ## 工具口径与参考
 
@@ -86,5 +86,6 @@ git push -u origin main
 - [x] 第五个工具页：区选概率静态查询页（含匿名数据）
 - [x] 本机 HUD 连接页与本机 API（127.0.0.1:8765，录屏开关）
 - [x] 博客文章改为独立页面（`blog/`，6 篇 + 列表页）
+- [x] 品牌展示统一：主品牌「先算再玩」、简称「先算」、作者名「欧阳」
 - [ ] 注册 `xiansuan.fun` 并绑定
 - [ ] 加“支持我”入口（只挂 B 站充电 / 爱发电，不在站内放收款码）
