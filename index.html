@@ -75,8 +75,12 @@
   .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .tool h3{margin:10px 0 8px; font-size:17px}
   .tool p{margin:0 0 16px; color:#a9b9ca; font-size:14px; min-height:44px}
+  a.tool{display:block; transition:border-color .18s, transform .18s}
+  a.tool:hover{border-color:var(--accent); transform:translateY(-2px)}
+  a.tool:hover h3{color:var(--accent)}
   .tag{display:inline-block; font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
   .tag.soon{color:var(--accent-2); border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.06)}
+  .tag.live{color:var(--accent); border-color:rgba(94,234,212,.35); background:rgba(94,234,212,.07)}
   .tool-foot{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted)}
   .post{display:flex; gap:16px; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--line)}
   .post:last-child{border-bottom:0}
@@ -144,18 +148,18 @@
       <p>免费 · 开源 · 不读游戏内存</p>
     </div>
     <div class="grid">
-      <article class="card tool">
-        <span class="tag soon">制作中</span>
+      <a class="card tool" href="tools/treasure.html">
+        <span class="tag live">可用</span>
         <h3>第五人格 · 抽珍宝概率</h3>
         <p>输入当前保底与预算，算出出货概率和期望花费，抽之前先算一笔。</p>
-        <div class="tool-foot"><span>网页计算器</span><span>即将开源</span></div>
-      </article>
-      <article class="card tool">
-        <span class="tag soon">制作中</span>
+        <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
+      </a>
+      <a class="card tool" href="tools/dice.html">
+        <span class="tag live">可用</span>
         <h3>推理之径 · 步数计算</h3>
         <p>按每日任务和骰子收益，估算能不能拿到目标节点。</p>
-        <div class="tool-foot"><span>网页计算器</span><span>即将开源</span></div>
-      </article>
+        <div class="tool-foot"><span>网页计算器</span><span>打开 →</span></div>
+      </a>
       <article class="card tool">
         <span class="tag">计划中</span>
         <h3>更多游戏工具</h3>
