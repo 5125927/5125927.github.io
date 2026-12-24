@@ -1,19 +1,24 @@
-/* 先算再玩 · 红夫人 · 水镜
-   站内 AI 生成二创 2D 插画（非官方美术、非实拍照片）；
+/* 先算再玩 · 守夜人 · 雪鸽
+   微博用户 @若这苦痛是命运谱写的赠礼 公开分享的约稿同人 2D 插画
+   （帖主注明可自取、除商用和自印外随意；非官方美术）；
+   版权归原作者及画师，本站仅作非商业展示。
    《第五人格》名称、商标、角色与游戏美术归网易及权利方所有。 */
 
 .id5-gallery{display:block}
 
 .id5-feature{
   position:relative; margin:0; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr);
   border:1px solid var(--line); border-radius:18px;
   background:var(--panel);
   box-shadow:0 18px 42px rgba(0,0,0,.18);
 }
 :root[data-theme="light"] .id5-feature{box-shadow:0 16px 34px rgba(76,48,16,.12)}
 .id5-feature img{
-  display:block; width:100%; height:auto; aspect-ratio:16 / 9;
-  object-fit:cover; transition:transform .35s ease;
+  display:block; width:100%; height:100%;
+  aspect-ratio:3 / 4; object-fit:cover; object-position:center top;
+  transition:transform .35s ease;
+  border-right:1px solid var(--line);
 }
 .id5-feature:hover img{transform:scale(1.015)}
 .id5-feature::after{
@@ -21,42 +26,49 @@
   border-radius:11px; pointer-events:none;
 }
 .id5-feature figcaption{
-  position:absolute; left:0; right:0; bottom:0; z-index:1;
-  display:flex; flex-direction:column; gap:4px;
-  padding:64px 26px 20px;
-  color:#fff8ea;
-  background:linear-gradient(180deg, rgba(10,7,5,0) 0%, rgba(10,7,5,.72) 52%, rgba(10,7,5,.9) 100%);
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; justify-content:center; gap:12px;
+  padding:42px 40px;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb),.12), transparent 55%),
+    var(--panel);
 }
 .id5-feature figcaption strong{
   font-family:"Songti SC","STSong","Noto Serif SC",serif;
-  font-size:clamp(20px,2.6vw,27px); line-height:1.3; letter-spacing:.06em;
-  font-weight:800;
+  font-size:clamp(24px,2.8vw,36px); line-height:1.25; letter-spacing:.08em;
+  font-weight:800; color:var(--text-strong);
 }
-.id5-feature figcaption span:last-child{
-  max-width:660px; font-size:13.5px; line-height:1.7; color:rgba(255,247,232,.86);
-}
-
 .id5-art-tag{
   display:inline-flex; align-items:center; align-self:flex-start;
   font-size:11px; line-height:1.4; letter-spacing:.08em;
   padding:4px 9px; border-radius:999px;
-  border:1px solid rgba(255,222,160,.38);
-  background:rgba(24,14,6,.48); color:#ffe6b4;
-  backdrop-filter:blur(4px);
+  border:1px solid rgba(var(--accent-rgb),.35);
+  background:rgba(var(--accent-rgb),.07); color:var(--accent);
+}
+.id5-art-desc{
+  max-width:560px; font-size:14px; line-height:1.85; color:var(--muted-2);
+}
+.id5-art-credit{
+  max-width:560px; margin-top:4px; padding-top:12px;
+  border-top:1px solid var(--line);
+  font-size:11.5px; line-height:1.65; color:var(--muted-2);
+}
+.id5-art-credit a{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+
+@media (max-width:760px){
+  .id5-feature{grid-template-columns:1fr}
+  .id5-feature img{
+    height:auto; border-right:0; border-bottom:1px solid var(--line);
+  }
+  .id5-feature figcaption{padding:20px 18px 22px; gap:8px}
 }
 
 @media (max-width:640px){
   .id5-feature{border-radius:14px}
   .id5-feature::after{inset:7px; border-radius:8px}
-  .id5-feature figcaption{
-    position:static; padding:14px 15px 16px;
-    background:var(--panel); color:var(--text);
-    gap:5px;
-  }
-  .id5-feature figcaption strong{font-size:19px; color:var(--text-strong)}
-  .id5-feature figcaption span:last-child{font-size:12.5px; color:var(--muted-2)}
-  .id5-art-tag{
-    color:var(--accent); border-color:rgba(var(--accent-rgb),.35);
-    background:rgba(var(--accent-rgb),.07); backdrop-filter:none;
-  }
+  .id5-feature figcaption{padding:16px 15px 18px; gap:7px}
+  .id5-feature figcaption strong{font-size:21px; color:var(--text-strong)}
+  .id5-art-desc{font-size:13px; line-height:1.75}
+  .id5-art-credit{font-size:11px; line-height:1.6}
 }
