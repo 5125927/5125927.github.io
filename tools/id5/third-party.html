@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, noai, noimageai">
+<title>第三方素材与出处 · 先算再玩 ID5 通用计时</title>
+<style>
+:root{--bg:#0f0c09;--card:#1a1510;--gold:#e8aa3c;--ivory:#f7f3ea;--dim:#b8ad9c;--line:#3a3226}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ivory);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;padding:24px 16px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:1.5rem;color:var(--gold);margin:.2em 0 .6em}
+h2{font-size:1.1rem;color:var(--gold);margin:1.6em 0 .5em;border-left:3px solid var(--gold);padding-left:.6em}
+a{color:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6em 0}
+th,td{border:1px solid var(--line);padding:.5em .7em;text-align:left;word-break:break-all}
+th{color:var(--gold)}
+li{margin:.3em 0}
+.back{display:inline-block;margin-bottom:1em;font-size:.9rem}
+.dim{color:var(--dim);font-size:.85rem}
+hr{border:0;border-top:1px solid var(--line);margin:1.6em 0}
+@media (prefers-color-scheme: light){
+:root{--bg:#f7f3ea;--card:#fffdf7;--gold:#9a6b14;--ivory:#241d12;--dim:#6b6152;--line:#ddd2bd}
+}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./index.html">← 返回 ID5 通用计时</a>
+<h1>第三方素材与出处 / Third-Party Notices</h1>
+<p>本包（先算再玩 · ID5 通用计时）对外发布时不包含任何第三方地图美术素材。本页用于说明参考过的第三方数据、许可边界与署名要求。</p>
+<hr>
+<h2>1. 地图底图：本包不含</h2>
+<ul>
+<li><code>assets/</code> 下 9 张 WebP 均为<strong>空白占位图</strong>（约 76 字节），用于保持目录结构与加载逻辑。</li>
+<li>地图图面为本项目<strong>自绘线稿</strong>（1130×1000 矢量几何：墙线矩形与外框，经逐图仿射变换叠加），不复制任何第三方图面的绘制表现。</li>
+<li>仓库内不存放、不随任何发布形态提供第三方地图底图。</li>
+</ul>
+<h2>2. 点位坐标：客观事实数据</h2>
+<p>地图点位坐标（密码机、狂欢之椅、地窖、大门、地形的相对位置）与点位名称，属于游戏机制的客观事实：</p>
+<ul>
+<li>坐标按事实使用，不复制任何第三方图面的绘制表现；</li>
+<li>点位名称采用玩家通用叫法（如军工厂「侧门」记作「月亮门」、「工厂」记作「大房」），并在脚注说明官方原名。</li>
+</ul>
+<p>事实数据本身不构成著作权保护对象，因此这部分不受第三方许可约束。</p>
+<h2>3. 参考过的开源项目（署名）</h2>
+<p>作者在<strong>本地开发副本</strong>中曾参考以下项目的公开坐标数据，用于核对点位事实：</p>
+<table>
+<tr><th>项目</th><th>地址</th><th>许可</th></tr>
+<tr><td>Peking University Identity V League（pkuidv）</td><td><a href="https://github.com/Peking-University-Identity-V-League/pil-identity-v-tactical-friend" rel="noopener">pil-identity-v-tactical-friend</a></td><td>PolyForm Noncommercial 1.0.0</td></tr>
+</table>
+<p>说明：</p>
+<ol>
+<li>仅用于核对坐标事实，<strong>其美术底图未进入本包，也未随本包再分发</strong>。</li>
+<li>PolyForm Noncommercial 1.0.0 允许非商业使用并要求保留署名；本项目对上述项目的使用限于非商业的个人学习与研究目的。</li>
+<li>该许可允许修改与再分发修改版，且未对 AI 训练作限制；这些条件仅适用于该第三方内容本身，不影响本包其余部分按《先算再玩 · 非商业 · 禁止 AI 许可 1.0》授权的效力。</li>
+<li>本许可不对第三方内容作任何转授权，也不对其附加额外限制。</li>
+</ol>
+<h2>4. 游戏权利</h2>
+<p>《第五人格》的名称、商标、角色、游戏美术、游戏内文本与官方数据，归网易及其关联公司或原权利人所有。</p>
+<p>本项目为非官方、粉丝向的场外计时工具：</p>
+<ul>
+<li>不使用官方原版美术素材或实拍照片；</li>
+<li>不读游戏内存、不注入进程、不拦截输入；</li>
+<li>不声称获得网易或任何第三方的认可、赞助或授权。</li>
+</ul>
+<h2>5. 站内其他第三方内容</h2>
+<ul>
+<li>无第三方字体、无统计脚本、无广告脚本、无外部追踪。</li>
+<li>本站所有数值与坐标数据存于内联脚本，数据只写入访问者本机浏览器。</li>
+</ul>
+<hr>
+<p>如发现本包存在未署名的第三方内容，请联系作者更正：<a href="https://github.com/5125927" rel="noopener">github.com/5125927</a></p>
+<p class="dim">© 2026 欧阳 · 先算再玩｜非商业 · 禁止 AI 使用｜最后更新：2026-12-25</p>
+</main>
+</body>
+</html>

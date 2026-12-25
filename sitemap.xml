@@ -46,6 +46,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://5125927.github.io/tools/id5/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://5125927.github.io/tools/id5/third-party.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://5125927.github.io/blog/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
