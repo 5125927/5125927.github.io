@@ -1,4 +1,4 @@
-/* 先算再玩 · 三模式配色系统（自动 / 白天 / 黑夜）
+/* 先算再玩 · 四模式配色系统（自动 / 白天 / 黑夜 / 定时）
    脚本会把解析后的主题写到 <html data-theme="dark|light">，模式写到 data-theme-mode="auto|light|dark"。 */
 :root{
   color-scheme:dark;
@@ -136,7 +136,7 @@
 .mark{overflow:hidden; flex:0 0 auto}
 .mark img{width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block}
 
-/* 页眉里的三模式切换控件 */
+/* 页眉里的四模式切换控件 */
 .theme-pick{position:relative; display:inline-flex; align-items:center; flex:0 0 auto}
 .theme-select{
   font:inherit; font-size:12.5px; font-weight:600; line-height:1.3;

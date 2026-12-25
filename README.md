@@ -32,7 +32,7 @@
 - `blog/*.html`：发刊词、HUD 连接页、区选概率、角色卡与技能库、抽珍宝保底、做工具三条规矩（共 6 篇）
 - `blog/blog.css`：博客列表与文章共用样式（纯本地 CSS，无外部依赖）
 - `theme.css`：全站配色变量与主题切换控件样式（暖墨黑暗色 / 暖宣纸亮色）
-- `theme.js`：三模式主题切换（自动跟随系统 / 白天 / 黑夜），在 `<head>` 同步加载避免闪烁
+- `theme.js`：四模式主题切换（跟随系统 / 白天 / 黑夜 / 定时按钟点），在 `<head>` 同步加载避免闪烁
 - `404.html`：GitHub Pages 自定义 404 页（根路径引用主题资源与首页）
 - `robots.txt` / `sitemap.xml`：搜索引擎抓取与 22 个页面站点地图；robots.txt 另显式拒绝主流 AI 爬虫
 - `data/characters.json` / `data/characters.js`：90 个角色的静态数据与浏览器包装
@@ -63,13 +63,15 @@ git push -u origin main
 3. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main` / 目录 `/ (root)`，保存。
 4. 几分钟后访问 `https://5125927.github.io`。
 
-## 配色模式（自动 / 白天 / 黑夜）
+## 配色模式（自动 / 白天 / 黑夜 / 定时）
 
-- 页眉右侧的下拉框可随时切换三档：
-  - **自动**：跟随系统 `prefers-color-scheme`，系统切换深浅色时页面实时跟随。
+- 页眉右侧的下拉框可随时切换四档（内部值仍是 `auto`，旧设置不受影响）：
+  - **跟随系统**：读 `prefers-color-scheme`，系统切深浅色时页面实时跟随；它不看钟点，系统是浅色就一直是白天。
   - **白天**：暖宣纸底 + 近白卡片 + 深琥珀墨色，适合亮环境和打印截图。
   - **黑夜**：暖墨黑底 + 象牙白文字 + 琥珀金主色，即原站配色。
-- 选择保存在浏览器 `localStorage` 的 `xs-theme-mode`，全站页面共用，跨标签同步；首次访问默认「自动」。
+  - **定时**：按钟点自动换，默认 18:30 起进黑夜、06:30 回白天（窗口跨零点）；改 `theme.js` 顶部 `TIMED` 的两个时间就能换区间。
+- 选择保存在浏览器 `localStorage` 的 `xs-theme-mode`，全站页面共用，跨标签同步；首次访问默认「跟随系统」。
+- 定时模式每分钟对一次表，跨过切换点自动变；后台切回来的标签页会补判一次（手机端休眠容易漏整点）。
 - `theme.js` 在 `<head>` 中先于页面样式同步执行，主题属性在首屏绘制前写入 `<html data-theme="...">`，避免先白后黑的闪烁；`<meta name="theme-color">` 也会随主题更新。
 - 所有页面颜色统一走 `theme.css` 的语义变量，区选热力图与角色卡阵营色单独适配亮色，不依赖硬编码十六进制色值。
 
@@ -78,7 +80,7 @@ git push -u origin main
 - 第二版头像定为「算字骰子」（暖墨黑底 + 琥珀金「算」字与骰子），源图 2048×2048；站点派生图放 `assets/avatar/`。
 - `avatar-1024.jpg` / `avatar-512.jpg`：高清头像与分享图；`avatar-180.png`：`apple-touch-icon`；`avatar-64.png` / `avatar-32.png`：页头 mark 与 favicon。
 - 全站 24 个 HTML 已统一接文件型 favicon 与 `apple-touch-icon`；23 个公开页补 `og:image` / `twitter:image`（绝对地址 `https://5125927.github.io/assets/avatar/avatar-1024.jpg`），404 也保留 `og:image` 作为兜底。
-- 页头品牌 mark 由文字「算」改成头像图；`theme.css` 统一 `.mark img` 的填充与圆角规则，三模式主题与 390px 移动端头部布局已复验。
+- 页头品牌 mark 由文字「算」改成头像图；`theme.css` 统一 `.mark img` 的填充与圆角规则，四模式主题与 390px 移动端头部布局已复验。
 
 ## 免费路线与支持我
 
@@ -102,7 +104,7 @@ git push -u origin main
 - `tools/index.html` 的「庄园同人 · 角色留影」区块（`#gallery`）：首图守夜人 3:4 竖版 editorial 卡片，下方 5 张不同角色同人图（园丁、小女孩、入殓师、佣兵、约瑟夫）采用 3 列错落网格，≤900px 两列、≤620px 单列；来源与帖主说明写在图注、页底与许可页；不含三次元照片、Cosplay 或展会实拍。
 - 第三方插画说明：`nightwatch.jpg` 来自 @若这苦痛是命运谱写的赠礼（除商用和自印外随意）；`gardener.jpg` 来自 @匹马貂裘（除商用外随意使用）；`little-girl.jpg` 来自 @·RUM（买断公开稿件，除自印商用随意）；`embalmer.jpg` 来自 @别舟FUNE 优化、原版授权 @将注销22（水印已关，除商用外取用随意）；`mercenary.jpg` 来自 @约瑟夫美神降临（除商用外请随意）；`photographer.jpg` 来自 @Aotsuki__（除商用二改自印之外随意）。本站仅非商业展示并署名，不将图片纳入本站许可证，也不授予商用、自印、二改或 AI 使用许可。
 - `tools/treasure.html`：首屏加入原创珍宝匣与星芒徽记，结果卡加四角线框；`tools/characters.html`：首屏加入双牌面徽记，角色卡加入牌背纹与宋体角色名。
-- `tools/dice.html`、`skills.html`、`zone.html`、`hud.html` 共用固定齿轮水印、标题星饰与统一底纹；全部装饰跟随三模式主题变量。
+- `tools/dice.html`、`skills.html`、`zone.html`、`hud.html` 共用固定齿轮水印、标题星饰与统一底纹；全部装饰跟随主题变量。
 - 装饰说明写在 `tools/index.html` 底部与 `license.html`，避免被误认为官方素材或官方合作。
 
 ## 使用许可（非开源，保留商用权并禁止 AI）
@@ -162,7 +164,7 @@ git push -u origin main
 - [x] 本机 HUD 连接页与本机 API（127.0.0.1:8765，录屏开关）
 - [x] 博客文章改为独立页面（`blog/`，6 篇 + 列表页）
 - [x] 品牌展示统一：主品牌「先算再玩」、简称「先算」、作者名「欧阳」
-- [x] 全站配色三模式：自动跟随系统 / 白天（暖宣纸）/ 黑夜（暖墨黑）
+- [x] 全站配色四模式：跟随系统 / 白天（暖宣纸）/ 黑夜（暖墨黑）/ 定时（默认 18:30–06:30 黑夜）
 - [x] 免费发布底座：`robots.txt`、`sitemap.xml`、自定义 `404.html`、全站 canonical / Open Graph 元数据
 - [x] 「支持我」页面与全站入口：免费支持已开放，打赏入口标注「暂未开通」
 - [x] 全站导航加「CTF 笔记」入口，首页改为第五人格工具 + CTF 笔记双主线
@@ -176,4 +178,5 @@ git push -u origin main
 - [x] 第五人格栏目原创装饰：Hub 主视觉与六卡徽记、珍宝/角色卡页主视觉、全站第五人格页齿轮水印与主题自适应
 - [x] 许可收口：MIT → 非商业 · 禁止 AI 源可见许可，新增 `license.html`、全站 `noai` 元标记、AI 爬虫 Disallow 与旧版 MIT 例外说明
 - [x] 工具口径与功能补全（2026-12-25）：新增 `tools/reference.html` 总览；抽珍宝加紫保底 / 免费抽数；推理之径加胜平负 / 冲刺 / 自然周 / 额外骰；角色卡加详情弹窗和基础数值展示；技能 / 区选 / HUD 补全口径与参考
+- [x] 配色加第四档「定时」（2026-12-25）：`theme.js` 顶部 `TIMED` 定义 18:30 进黑夜、06:30 回白天，每分钟对表、切回前台补判；24 个页面下拉框同步加项
 - [ ] B 站充电 / 爱发电账号开通后，把两个外链按钮填进 `support.html`（只放平台外链，不放收款码）
