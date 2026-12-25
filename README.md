@@ -1,8 +1,33 @@
-# 先算再玩 · 先算
+# 先算再玩
 
-作者：欧阳。个人站，纯静态多页面（`index.html` + `tools/*.html` + `blog/*.html` + `ctf/*.html` + `support.html` + `404.html` + `data/*.js`），无外部依赖、无统计脚本、无字体 CDN。两条主线：第五人格场外工具 / CTF 与网络安全笔记。
+欧阳的个人站。两条主线：**第五人格场外工具**、**CTF 与网络安全笔记**。
 
-线上地址：<https://5125927.github.io/>
+- 线上站点：<https://5125927.github.io/>
+- 国内镜像：<https://gitee.com/xiansuanfun/site>
+- 支持我：<https://afdian.com/a/xiansuanfun>
+
+## 有什么
+
+| 工具 | 页面 | 说明 |
+|---|---|---|
+| 抽珍宝保底计算 | `tools/treasure.html` | 200 / 250 抽保底、回声花费、出货概率 |
+| 推理之径步数 | `tools/dice.html` | 胜平负、签到、月卡、赛季冲刺 |
+| 角色卡抽取 | `tools/characters.html` | 90 角色、求生 / 监管分池 |
+| 技能数值查询 | `tools/skills.html` | 293 条 CD、冷却、持续时间 |
+| 区选概率 | `tools/zone.html` | 1311 场样本、9 张排位图 |
+| 本机 HUD 连接 | `tools/hud.html` | 连本机 exe，开关对局录屏 |
+
+数据整理自第五人格公开 Wiki（S46，2026-12-23）。
+
+## 边界
+
+个人业余项目，非官方辅助。工具只做场外计算与展示，不读内存、不注入、不改客户端，与游戏厂商无关。许可为「非商业 · 禁止 AI」，细则见 `LICENSE`。
+
+---
+
+## 技术说明
+
+纯静态多页面（`index.html` + `tools/*.html` + `blog/*.html` + `ctf/*.html` + `support.html` + `404.html` + `data/*.js`），无外部依赖、无统计脚本、无字体 CDN。
 
 ## 本地预览
 
@@ -40,7 +65,7 @@
 - `data/zones.json` / `data/zones.js`：1311 场匿名区选样本（仅地图、监管名、监管区号、4 个求生区号）
 - `assets/avatar/`：第二版头像「算字骰子」派生图（`avatar-1024.jpg` / `avatar-512.jpg`、`avatar-180.png`、`avatar-64.png`、`avatar-32.png`）
 - `docs/先算再玩-社交资料包.md`：B 站简介、账号名候选与爱发电文案草稿，注册/开通时直接取用
-- `support.html`：支持我页面（公开访问，免费支持已开放，B 站充电 / 爱发电打赏入口待开通；不放收款码）
+- `support.html`：支持我页面（免费支持已开放，爱发电入口已接上；不放收款码）
 - `license.html`：中文版使用许可说明（非商业 · 禁止 AI；保留作者全部商用权利）
 - `LICENSE`：先算再玩 · 非商业 · 禁止 AI 源可见许可 1.0（不是 OSI 开源协议；旧版 MIT 不撤回）
 - `.nojekyll`：告诉 GitHub Pages 不要走 Jekyll
@@ -86,7 +111,7 @@ git push -u origin main
 
 - 当前不买独立域名，站点统一使用免费地址 <https://5125927.github.io/>（GitHub Pages 托管、HTTPS、仓库均 0 元）。
 - 免费支持入口已上线在 `support.html`：分享给朋友、GitHub Star、关注「先算再玩」；全站页脚和首页关于区都有「支持我」链接。
-- B 站充电 / 爱发电打赏入口暂未开通，页面上明确标注「暂未开通」；以后只加平台官方外链按钮，不放收款码、不接私下转账。
+- 爱发电入口已接上（<https://afdian.com/a/xiansuanfun>），B 站充电陆续开；只放平台官方外链按钮，不放收款码、不接私下转账。
 - 每个页面已补 `canonical`、`og:url`、`og:site_name`、`og:locale` 与 `twitter:card`；本轮又补了 `og:image` / `twitter:image`、`apple-touch-icon` 与文件型 favicon；`sitemap.xml` 收录首页、第五人格 Hub、6 个工具页、7 个博客页、CTF 栏目 5 页、支持页与许可页共 22 个 URL。
 
 ## 信息架构（两大主线）
@@ -166,7 +191,7 @@ git push -u origin main
 - [x] 品牌展示统一：主品牌「先算再玩」、简称「先算」、作者名「欧阳」
 - [x] 全站配色四模式：跟随系统 / 白天（暖宣纸）/ 黑夜（暖墨黑）/ 定时（默认 18:30–06:30 黑夜）
 - [x] 免费发布底座：`robots.txt`、`sitemap.xml`、自定义 `404.html`、全站 canonical / Open Graph 元数据
-- [x] 「支持我」页面与全站入口：免费支持已开放，打赏入口标注「暂未开通」
+- [x] 「支持我」页面与全站入口：免费支持已开放，爱发电入口已接上
 - [x] 全站导航加「CTF 笔记」入口，首页改为第五人格工具 + CTF 笔记双主线
 - [x] CTF 栏目首批 9 篇：开篇 + SQL 注入、PHP 反序列化、图片隐写、EVTX、MQTT、binlog、RSA 交叉对、ret2text（公开脱敏版）
 - [x] 官网宣传口径收敛：去掉「全部开源 / 纯本地计算」等过度表述，改为谦虚、可验证的说法
@@ -179,4 +204,5 @@ git push -u origin main
 - [x] 许可收口：MIT → 非商业 · 禁止 AI 源可见许可，新增 `license.html`、全站 `noai` 元标记、AI 爬虫 Disallow 与旧版 MIT 例外说明
 - [x] 工具口径与功能补全（2026-12-25）：新增 `tools/reference.html` 总览；抽珍宝加紫保底 / 免费抽数；推理之径加胜平负 / 冲刺 / 自然周 / 额外骰；角色卡加详情弹窗和基础数值展示；技能 / 区选 / HUD 补全口径与参考
 - [x] 配色加第四档「定时」（2026-12-25）：`theme.js` 顶部 `TIMED` 定义 18:30 进黑夜、06:30 回白天，每分钟对表、切回前台补判；24 个页面下拉框同步加项
-- [ ] B 站充电 / 爱发电账号开通后，把两个外链按钮填进 `support.html`（只放平台外链，不放收款码）
+- [x] 爱发电入口填进 `support.html` 与首页（2026-12-25，只放平台外链，不放收款码）
+- [ ] B 站充电开通后，把充电按钮补进 `support.html`
