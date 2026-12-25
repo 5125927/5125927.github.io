@@ -98,3 +98,6 @@
     inDarkWindow: inDarkWindow
   };
 })();
+
+/* 先算再玩 · 构建版本戳（发布管线会覆写 build/channel/stamp） */
+window.__XS_BUILD__ = { site: "xiansuan", version: "1.0.0", build: "dev", channel: "source", stamp: "XS-DEV" };

@@ -1,0 +1,15 @@
+{
+  "name": "xiansuan-release-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "先算再玩站点：源码/发布仓分离 + JS 混淆/压缩构建管线（本地管线目录，不入库发布仓）",
+  "scripts": {
+    "build": "node build.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "javascript-obfuscator": "^4.1.1",
+    "terser": "^5.37.0"
+  }
+}
