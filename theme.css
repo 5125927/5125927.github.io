@@ -1,4 +1,4 @@
-/* 先算再玩 · 四模式配色系统（自动 / 白天 / 黑夜 / 定时）
+/* 先算再玩 · 四模式配色系统（跟随系统 / 白天 / 黑夜 / 定时）
    脚本会把解析后的主题写到 <html data-theme="dark|light">，模式写到 data-theme-mode="auto|light|dark"。 */
 :root{
   color-scheme:dark;
