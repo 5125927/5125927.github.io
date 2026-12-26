@@ -1,0 +1,4 @@
+# Cloudflare Pages 响应头规则（仅镜像生效；GitHub Pages 忽略本文件）
+# 镜像全站 noindex：可访问、可统计，但搜索引擎不收录，收录信号归并主站 5125927.github.io
+/*
+  X-Robots-Tag: noindex
